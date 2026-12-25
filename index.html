@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <title>Mesa de Valdehondo</title>
 <meta name="description" content="Mesa de rol en español: cada jugador con su móvil, dados y reglas automáticos, sonido y una aventura para principiantes.">
-<meta name="theme-color" content="#0c2c2b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff9a68' d='M32 2l27 15v30L32 62 5 47V17z'/%3E%3Cpath fill='%23231008' d='M32 12l20 34H12z'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#120c09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23e6d6b0' d='M32 2l27 15v30L32 62 5 47V17z'/%3E%3Cpath fill='%23231008' d='M32 12l20 34H12z'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze+Gotisch:wght@600&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#123b38;--hondo:#0c2c2b;--panel:#1b524c;--alto:#26675e;--ink:#f4f8ec;--sub:#b9d9cb;--patina:#9fdccb;--cobre:#ff9a68;--tinta:#231008;--mal:#ff8f86;--linea:#3a7a70}
+:root{color-scheme:dark;--bg:#0d0907;--hondo:#120c09;--panel:#1b130e;--alto:#33251a;--ink:#eee1c4;--sub:#b7a684;--patina:#d9b36c;--cobre:#b3352a;--tinta:#fff3dc;--mal:#f08a78;--linea:#58452f}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Grenze Gotisch","Alegreya Sans",serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
@@ -27,18 +27,18 @@ svg{display:block}.sub{color:var(--sub)}small{display:inline-block;font-size:15p
 <body>
 <style>
 #dado{position:sticky;top:0;z-index:5;background:var(--hondo);width:100%;border-radius:0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:10px max(16px,calc((100% - 1208px)/2));min-height:88px}
-#dado svg{width:64px;height:64px}#dado .cara1{fill:#d9f5e6}#dado text{font:800 30px "Alegreya Sans",sans-serif;fill:#0c2c2b;text-anchor:middle}
+#dado svg{width:64px;height:64px}#dado .cara1{fill:#fff8e4}#dado text{font:800 30px "Alegreya Sans",sans-serif;fill:#1a0f0a;text-anchor:middle}
 #dado b{display:block;font-size:18px;line-height:1.2}#dado .r{font-size:16px;line-height:1.3;color:var(--sub)}#dado .r strong{color:var(--ink)}
-#dado.ok .poli{fill:#7fe0b4}#dado.no .poli{fill:#a9b9b3}#dado.crit .poli{fill:#ffb45e}#dado.pifia .poli{fill:#ff8f86}
+#dado.ok .poli{fill:#e0b866}#dado.no .poli{fill:#8d8373}#dado.crit .poli{fill:#ffcf5a}#dado.pifia .poli{fill:#c2453a}
 #dado.gira svg{animation:gira .6s cubic-bezier(.2,.7,.3,1)}@keyframes gira{0%{transform:rotate(-300deg) scale(.6)}70%{transform:rotate(20deg) scale(1.12)}100%{transform:none}}
 #aviso{position:fixed;left:50%;translate:-50% 0;bottom:84px;z-index:9;width:min(440px,calc(100% - 32px));display:grid;gap:8px;pointer-events:none}
 #aviso div{background:var(--cobre);color:var(--tinta);border-radius:12px;padding:12px 16px;font-weight:700;box-shadow:0 6px 0 #0006;animation:sube .25s}@keyframes sube{from{transform:translateY(30px);opacity:0}}
 </style>
-<button id="dado" type="button" aria-live="polite" aria-label="Última tirada" data-a="dadoSig"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="poli" fill="#9fdccb" d="M32 2l27 15v30L32 62 5 47V17z"/><path d="M32 2l27 15v30L32 62z" fill="#04191b" opacity=".16"/><path class="cara1" d="M32 12l20 34H12z"/><path d="M32 2v10M5 17l27-5 27 5M5 47l7-1M59 47l-7-1M12 46l20 16 20-16M5 17l7 29M59 17l-7 29" stroke="#0c2c2b" stroke-width="1.500" fill="none"/><text x="32" y="42" id="dnum">20</text></svg><span><b id="dtit">Los dados están listos</b><span class="r" id="dtxt">Aquí veréis cada tirada, explicada.</span></span></button>
+<button id="dado" type="button" aria-live="polite" aria-label="Última tirada" data-a="dadoSig"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="poli" fill="#e6d6b0" d="M32 2l27 15v30L32 62 5 47V17z"/><path d="M32 2l27 15v30L32 62z" fill="#050302" opacity=".16"/><path class="cara1" d="M32 12l20 34H12z"/><path d="M32 2v10M5 17l27-5 27 5M5 47l7-1M59 47l-7-1M12 46l20 16 20-16M5 17l7 29M59 17l-7 29" stroke="#1a0f0a" stroke-width="1.500" fill="none"/><text x="32" y="42" id="dnum">20</text></svg><span><b id="dtit">Los dados están listos</b><span class="r" id="dtxt">Aquí veréis cada tirada, explicada.</span></span></button>
 <style>
 #app{max-width:1240px;margin:auto;padding:16px 16px 100px;display:grid;gap:16px}
 .lienzo{position:relative;border-radius:16px;overflow:hidden;background:var(--hondo)}.arte{width:100%;height:clamp(190px,38vw,340px)}
-.lienzo .tit{position:absolute;inset:auto 0 0;padding:50px 20px 14px;background:linear-gradient(#0000,#04191bd9)}
+.lienzo .tit{position:absolute;inset:auto 0 0;padding:50px 20px 14px;background:linear-gradient(#0000,#0d0907e6)}
 .carga{padding:60px 0;text-align:center}
 .pan{background:var(--panel);border-radius:16px;padding:16px;display:grid;gap:12px;align-content:start}
 .dos{display:grid;gap:16px}@media(min-width:900px){.dos>.pan>.rej{grid-template-columns:repeat(3,minmax(0,1fr))}.dos{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}}
@@ -47,13 +47,13 @@ svg{display:block}.sub{color:var(--sub)}small{display:inline-block;font-size:15p
 .cla{padding:0;overflow:hidden;display:grid;grid-template-rows:auto 1fr;background:var(--hondo)}.cla .cara{width:100%;aspect-ratio:1.35}.cla span{padding:10px 12px 12px;display:block}.cla b{font-size:20px;display:block;line-height:1.15}.cla[aria-pressed=true]{outline:4px solid var(--cobre)}
 .cara{border-radius:10px;flex:none}.cla .cara{border-radius:0}.mini{display:flex;gap:10px;align-items:center;background:var(--hondo);border-radius:12px;padding:8px;width:100%;text-align:start}.mini .cara{width:56px;height:56px}.mini>span{flex:1}.mini b{line-height:1.15;display:block}
 .mini.toca{outline:3px solid var(--patina)}.mini.obj{outline:3px solid var(--cobre)}.mini.ko .cara{filter:grayscale(1);opacity:.5}
-.vida{height:9px;border-radius:5px;background:#04191b;overflow:hidden;margin-top:5px}.vida i{display:block;height:100%;background:#7fe0b4;transition:width .5s}.vida i.m{background:#ffc36b}.vida i.b{background:#ff7d72}
+.vida{height:9px;border-radius:5px;background:#050302;overflow:hidden;margin-top:5px}.vida i{display:block;height:100%;background:#c9a24c;transition:width .5s}.vida i.m{background:#c9702f}.vida i.b{background:#b3352a}
 .chip{display:inline-block;background:var(--alto);border-radius:6px;padding:1px 7px;font-size:14px;margin:4px 4px 0 0}
 .op{display:grid;gap:2px;width:100%}.op b{font-size:18px;line-height:1.25}.op em{font-style:normal;font-weight:700;color:var(--patina);font-size:15px}.op.sel{outline:3px solid var(--cobre)}
 .ops{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
-.guia{background:var(--patina);color:#0c2c2b;border-radius:12px;padding:12px 14px;font-weight:500}.guia b{font-weight:800}
+.guia{background:#d9c69a;color:#1a0f0a;border-radius:12px;padding:12px 14px;font-weight:500}.guia b{font-weight:800}
 .relato{border-radius:12px;background:var(--hondo);padding:12px 14px}.relato p:last-child{margin:0}
-.diario{display:grid;gap:2px;max-height:520px;overflow:auto}.diario div{padding:7px 0;border-bottom:1px solid var(--linea);font-size:16px;line-height:1.35}.diario .bien{color:#a5efcb}.diario .mal{color:var(--mal)}.diario .botin{color:#ffcf8f}.diario .relato{border-radius:8px;margin:4px 0;padding:9px 12px;border:0}
+.diario{display:grid;gap:2px;max-height:520px;overflow:auto}.diario div{padding:7px 0;border-bottom:1px solid var(--linea);font-size:16px;line-height:1.35}.diario .bien{color:#e3bf72}.diario .mal{color:var(--mal)}.diario .botin{color:#f0cf8a}.diario .relato{border-radius:8px;margin:4px 0;padding:9px 12px;border:0}
 nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--hondo);display:flex;justify-content:center;padding:6px 8px;gap:4px;border-top:1px solid var(--linea)}nav[hidden]{display:none}nav button{flex:0 1 130px;background:none;text-align:center;padding:8px 4px;font-weight:700;color:var(--sub)}nav button[aria-current=true]{background:var(--cobre);color:var(--tinta)}
 .num{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.num div{background:var(--hondo);border-radius:12px;padding:8px 4px}.num b{display:block;font-size:26px;line-height:1.1}.num.seis{grid-template-columns:repeat(6,minmax(0,1fr))}.num.seis b{font-size:21px}.num small{font-size:14px}@media(max-width:480px){.num.seis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .hab{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}.hab button{display:flex;justify-content:space-between;gap:6px;background:var(--hondo)}.hab .buena{background:var(--alto);font-weight:700}
@@ -70,15 +70,45 @@ details{background:var(--hondo);border-radius:12px;padding:4px 14px}summary{curs
 #pson{position:fixed;top:76px;right:14px;z-index:8;width:min(310px,calc(100% - 28px));background:var(--hondo);border:1px solid var(--linea);border-radius:14px;padding:14px;display:grid;gap:8px}#pson[hidden],#red[hidden]{display:none}
 #pson label{display:flex;gap:10px;align-items:center;min-height:44px}#pson input[type=radio]{width:22px;min-height:22px;accent-color:var(--cobre);flex:none}#pson input[type=range]{accent-color:var(--cobre);padding:0;border:0}
 #red{position:fixed;top:92px;left:50%;translate:-50% 0;z-index:8;width:min(460px,calc(100% - 28px));background:#7a2530;border-radius:12px;padding:12px 14px;display:grid;gap:8px;font-weight:500}#red button{background:var(--ink);color:#231008;text-align:center;font-weight:800}
-.sala{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--hondo);border-radius:12px;padding:12px}.qr{width:128px;border-radius:8px}.cod{display:block;font-size:32px;line-height:1.1;letter-spacing:.08em;color:var(--cobre)}.sala .gris{margin-top:6px}
-.pro{display:block;font-weight:700;font-size:15px;line-height:1.3;color:#ffcf8f}
+.sala{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--hondo);border-radius:12px;padding:12px}.qr{width:128px;border-radius:8px}.cod{display:block;font-size:32px;line-height:1.1;letter-spacing:.08em;color:var(--patina)}.sala .gris{margin-top:6px}
+.pro{display:block;font-weight:700;font-size:15px;line-height:1.3;color:#f0cf8a}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}.flash{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:0;animation:fl .45s}@keyframes fl{0%{opacity:.4}100%{opacity:0}}
-.flota{position:fixed;z-index:9;pointer-events:none;translate:-50% -50%;font-size:34px;font-weight:800;text-shadow:0 3px 0 #04191b,0 0 12px #04191b;animation:flota 1.4s forwards}.flota.gr{font-size:60px}@keyframes flota{0%{transform:scale(.3)}18%{transform:scale(1.25)}30%{transform:none}100%{transform:translateY(-70px);opacity:0}}
+.flota{position:fixed;z-index:9;pointer-events:none;translate:-50% -50%;font-size:34px;font-weight:800;text-shadow:0 3px 0 #050302,0 0 12px #050302;animation:flota 1.4s forwards}.flota.gr{font-size:60px}@keyframes flota{0%{transform:scale(.3)}18%{transform:scale(1.25)}30%{transform:none}100%{transform:translateY(-70px);opacity:0}}
 .golpeado{animation:golpe .4s}@keyframes golpe{0%,100%{transform:none;filter:none}20%{transform:translateX(-9px) rotate(-1deg);filter:brightness(2)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
 .tiembla{animation:tiembla .45s}@keyframes tiembla{0%,100%{transform:none}20%{transform:translate(-7px,4px)}40%{transform:translate(6px,-5px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,3px)}}
 .entra{animation:entra .5s}@keyframes entra{from{opacity:0}}
-.gran{position:fixed;left:50%;top:44%;translate:-50% -50%;z-index:9;pointer-events:none;width:168px;filter:drop-shadow(0 14px 0 #0006);animation:gran .56s cubic-bezier(.2,.7,.3,1)}.gran svg{width:100%}.gran text{font:800 26px "Alegreya Sans",sans-serif;fill:#0c2c2b;text-anchor:middle}.gran .cara1{fill:#d9f5e6}@keyframes gran{0%{transform:translate(-60vw,40vh) rotate(-900deg) scale(.4)}100%{transform:none}}
-.gran.para{animation:fin .75s forwards}.gran.para.crit .poli{fill:#ffb45e}.gran.para.pifia .poli{fill:#ff8f86}.gran.para.no .poli{fill:#a9b9b3}.gran.para.ok .poli{fill:#7fe0b4}@keyframes fin{0%{transform:scale(1.22)}25%{transform:none}70%{opacity:1}100%{opacity:0;transform:scale(.8)}}
+.gran{position:fixed;left:50%;top:44%;translate:-50% -50%;z-index:9;pointer-events:none;width:168px;filter:drop-shadow(0 14px 0 #0006);animation:gran .56s cubic-bezier(.2,.7,.3,1)}.gran svg{width:100%}.gran text{font:800 26px "Alegreya Sans",sans-serif;fill:#1a0f0a;text-anchor:middle}.gran .cara1{fill:#fff8e4}@keyframes gran{0%{transform:translate(-60vw,40vh) rotate(-900deg) scale(.4)}100%{transform:none}}
+.gran.para{animation:fin .75s forwards}.gran.para.crit .poli{fill:#ffcf5a}.gran.para.pifia .poli{fill:#c2453a}.gran.para.no .poli{fill:#8d8373}.gran.para.ok .poli{fill:#e0b866}@keyframes fin{0%{transform:scale(1.22)}25%{transform:none}70%{opacity:1}100%{opacity:0;transform:scale(.8)}}
+/* ---- aspecto oscuro, cartas y creador ---- */
+.oro{color:var(--patina);font-size:1.25em}button{border-radius:6px}.pan{border:1px solid #3a2c1e;border-radius:8px}.lienzo{border-radius:8px;border:1px solid #3a2c1e}
+.arte{display:block;object-fit:cover;height:clamp(230px,50vw,520px);cursor:zoom-in}
+.lam{display:block;width:100%;height:auto;aspect-ratio:5/7;object-fit:cover}
+.cara{display:block;background-size:210%;background-repeat:no-repeat;background-color:#050302;border:1px solid var(--linea);border-radius:6px}
+.cla{border:1px solid var(--linea);border-radius:8px}.cla .lam{aspect-ratio:1;object-position:50% 12%}.cla .fila{padding:8px 0 0}.cla .fila button{flex:1;text-align:center;padding:8px}
+.t-ceniza{filter:grayscale(.95) contrast(1.12)}.t-sangre{filter:sepia(.75) hue-rotate(-32deg) saturate(2.1)}.t-musgo{filter:sepia(.6) hue-rotate(42deg) saturate(1.35)}.t-abismo{filter:sepia(.55) hue-rotate(165deg) saturate(1.5)}.t-oro{filter:sepia(.85) saturate(1.7) brightness(1.08)}
+.mini.carta{display:block;padding:0;overflow:hidden;border:1px solid var(--linea)}.pelea .mini.carta .cara,.mini.carta .cara{width:100%;height:auto;aspect-ratio:1.25;border:0;border-radius:0;background-size:125%}.mini.carta>span:last-child{display:block;padding:8px 10px 10px}.mini.carta.ko{opacity:.6}
+@media(min-width:760px){.pelea.malos{grid-template-columns:repeat(auto-fill,minmax(190px,230px))}}
+.cabe{display:grid;grid-template-columns:minmax(130px,42%) minmax(0,1fr);gap:16px;align-items:end}.cabe .lam{border-radius:6px;border:1px solid var(--linea)}
+/* creador */
+.editor{display:grid;gap:16px}.lat{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--linea)}.lat .lam{aspect-ratio:1.5;object-position:50% 14%}.lat>div{position:absolute;inset:auto 0 0;padding:44px 16px 12px;background:linear-gradient(#0000,#0d0907ee)}
+@media(min-width:900px){.editor{grid-template-columns:minmax(0,430px) minmax(0,1fr);align-items:start}.lat{position:sticky;top:104px}.lat .lam{aspect-ratio:5/7;max-height:calc(100vh - 130px)}}
+.pasos{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.pasos button{flex:1 0 auto;background:none;border-bottom:3px solid var(--linea);border-radius:0;text-align:center;color:var(--sub);padding:9px 10px}.pasos [aria-current=step]{border-color:var(--cobre);color:var(--ink);font-weight:800}
+.reparto{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:10px}.reparto>div{background:var(--hondo);border:1px solid var(--linea);border-radius:8px;padding:10px 12px;display:grid;gap:6px}.reparto .clave{border:2px solid var(--cobre)}.reparto .mas{justify-content:space-between}.reparto .mas b{font-size:28px}
+.op{border:1px solid #0000}.op.sel{border-color:var(--cobre);outline-width:2px;background:#3a1812}.rej.tres{grid-template-columns:repeat(3,minmax(0,1fr))}.ops.tonos{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.tonos .op{padding:8px;text-align:center;gap:6px}.tonos .cara{width:100%;aspect-ratio:1}
+.pieed{position:sticky;bottom:0;background:var(--panel);padding:10px 0;margin-bottom:-6px;z-index:2}
+/* galería */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}.gal.e{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.naipe{padding:6px;background:#0b0705;border:1px solid var(--linea);border-radius:8px;text-align:center;display:grid;gap:4px;align-content:start}.naipe img{display:block;width:100%;height:auto;border-radius:3px}.naipe b{font:600 21px/1.15 "Grenze Gotisch",serif;padding:4px 2px}.naipe.tapada{opacity:1}.naipe.tapada img{filter:brightness(.05)}.naipe.tapada b{font:500 15px/1.3 "Alegreya Sans",sans-serif;color:var(--sub)}
+.abanico{display:flex;justify-content:center;padding:14px 0 26px}.abanico .lam{width:36%;border:5px solid #0b0705;outline:1px solid var(--linea);border-radius:6px}.abanico .lam:first-child{transform:rotate(-8deg) translate(16%,6%)}.abanico .lam:last-child{transform:rotate(8deg) translate(-16%,6%)}.abanico .lam:nth-child(2){z-index:1}
+#visor{position:fixed;inset:0;z-index:20;background:#070403f5;overflow:auto;display:grid;place-items:center;padding:14px;animation:entra .5s}.marco{display:grid;gap:18px;width:min(100%,470px);margin:auto}
+.vent{overflow:hidden;border:1px solid var(--linea);border-radius:6px;outline:6px solid #0b0705}.vent img{display:block;width:100%;height:auto;max-height:64vh;object-fit:cover;object-position:50% 20%;animation:mira 26s ease-in-out infinite alternate}@keyframes mira{from{transform:none}to{transform:scale(1.14)}}
+.ancha .marco{width:min(100%,1180px)}.leyenda{display:grid;gap:10px;text-align:center;justify-items:center}.leyenda p{font-size:20px;line-height:1.4;max-width:44ch;margin:0;text-wrap:balance}.leyenda .fila{justify-content:center}
+.punt{display:grid;gap:4px;width:min(100%,340px)}.punt span{display:grid;grid-template-columns:70px 1fr 34px;gap:10px;align-items:center;text-align:start}.punt i{height:7px;background:#2a1e15;display:block}.punt u{display:block;height:100%;background:var(--cobre)}.punt b{text-align:end}
+@media(min-width:820px){#visor:not(.ancha) .marco{width:min(100%,980px);grid-template-columns:1fr 1fr;align-items:center}#visor:not(.ancha) .vent img{max-height:86vh}}
+.presenta{position:fixed;inset:0;z-index:12;pointer-events:none;display:flex;gap:14px;align-items:center;justify-content:center;background:#070403d9;padding:18px;animation:pres 2.9s forwards}.presenta figure{margin:0;flex:0 1 330px;text-align:center}.presenta img{width:100%;height:auto;display:block;border:1px solid var(--linea);outline:6px solid #0b0705;border-radius:6px;animation:surge 1s cubic-bezier(.2,.8,.2,1)}.presenta figcaption{font:600 30px/1.1 "Grenze Gotisch",serif;padding-top:14px}
+@keyframes pres{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}@keyframes surge{from{transform:perspective(900px) rotateY(80deg) scale(.8);filter:brightness(0)}}
+@media(max-width:480px){nav button{font-size:15px;padding:8px 2px}.rej{grid-template-columns:repeat(2,minmax(0,1fr))}.rej.tres{grid-template-columns:repeat(3,minmax(0,1fr))}.cabe h1{font-size:34px}}
+.mini>.cara{flex:none}.mini.carta>.cara{flex:initial}
 </style>
 <button id="bson" type="button" class="mudo" aria-label="Sonido" aria-expanded="false" aria-controls="pson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="o" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="x" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button>
 <div id="pson" hidden><b>Sonido en este aparato</b><label><input type="radio" name="son" value="todo" id="s1">Todo, con ambiente</label><label><input type="radio" name="son" value="mias" id="s2">Solo mis tiradas</label><label><input type="radio" name="son" value="nada" id="s3">Nada</label><label>Volumen<input type="range" id="vol" min="0" max="1" step="0.05"></label><small>Si estáis juntos, poned «Todo» solo en uno, mejor con un altavoz.</small><button class="pri" id="psonok" type="button">Listo</button></div>
@@ -2414,25 +2444,57 @@ const SK = {
 const PROF = 2;
 
 const CLS = {
-  guerrero: { n: 'Guerrero', raza: 'Humano', ej: 'Ruy', facil: 'Muy fácil', lema: 'Aguanta golpes y pega siempre. Ideal para empezar.',
+  guerrero: { rz: 'humano', base: [15, 13, 14, 8, 12, 10], nsk: 2, lsk: 'acrobacias animales atletismo historia perspicacia intimidacion percepcion supervivencia'.split(' '), n: 'Guerrero', raza: 'Humano', ej: 'Ruy', facil: 'Muy fácil', lema: 'Aguanta golpes y pega siempre. Ideal para empezar.',
     st: [16, 12, 14, 10, 13, 10], hd: 10, hp: [12, 20], ca: 18, caTxt: 'cota de malla y escudo', sv: ['fue', 'con'], sk: ['atletismo', 'percepcion', 'intimidacion'], ex: [], pos: 'del',
     op: ['espadaLarga', 'jabalina', 'vigor'], op2: ['oleada'] },
-  barbaro: { n: 'Bárbaro', raza: 'Semiorco', ej: 'Urka', facil: 'Muy fácil', lema: 'Entra en furia, resiste la mitad del daño y parte cosas.',
+  barbaro: { rz: 'semiorco', base: [15, 14, 14, 8, 12, 8], nsk: 2, lsk: 'animales atletismo intimidacion naturaleza percepcion supervivencia'.split(' '), n: 'Bárbaro', raza: 'Semiorco', ej: 'Urka', facil: 'Muy fácil', lema: 'Entra en furia, resiste la mitad del daño y parte cosas.',
     st: [16, 14, 16, 8, 12, 10], hd: 12, hp: [15, 25], ca: 15, caTxt: 'sin armadura, pura resistencia', sv: ['fue', 'con'], sk: ['atletismo', 'supervivencia', 'intimidacion'], ex: [], pos: 'del',
     op: ['granHacha', 'jabalina', 'furia'], op2: ['temerario'] },
-  picaro: { n: 'Pícaro', raza: 'Mediano', ej: 'Nela', facil: 'Fácil', lema: 'Se esconde, apuñala por la espalda y abre cerraduras.',
+  picaro: { rz: 'mediano', base: [8, 15, 14, 13, 12, 10], nsk: 4, lsk: 'acrobacias atletismo engano perspicacia intimidacion investigacion percepcion interpretacion persuasion manos sigilo'.split(' '), n: 'Pícaro', raza: 'Mediano', ej: 'Nela', facil: 'Fácil', lema: 'Se esconde, apuñala por la espalda y abre cerraduras.',
     st: [8, 16, 14, 13, 12, 12], hd: 8, hp: [10, 17], ca: 14, caTxt: 'cuero', sv: ['des', 'int'], sk: ['sigilo', 'manos', 'acrobacias', 'investigacion', 'percepcion', 'engano'], ex: ['sigilo', 'manos'], pos: 'det',
     op: ['espadaCorta', 'arcoCorto', 'segundaHoja', 'esconderse'], op2: ['esconderseRapido'] },
-  clerigo: { n: 'Clérigo', raza: 'Enano', ej: 'Berta', facil: 'Media', lema: 'Cura, protege y también reparte. El grupo os lo agradecerá.',
+  clerigo: { rz: 'enano', base: [14, 8, 14, 8, 15, 12], nsk: 2, lsk: 'historia perspicacia medicina persuasion religion'.split(' '), n: 'Clérigo', raza: 'Enano', ej: 'Berta', facil: 'Media', lema: 'Cura, protege y también reparte. El grupo os lo agradecerá.',
     st: [14, 8, 14, 10, 16, 12], hd: 8, hp: [11, 19], ca: 18, caTxt: 'cota de malla y escudo', sv: ['sab', 'car'], sk: ['medicina', 'religion', 'perspicacia', 'persuasion'], ex: [], pos: 'del', mag: 'sab', sl: [2, 3],
     op: ['maza', 'llamaSagrada', 'palabraCuracion', 'curarHeridas', 'saetaGuia', 'bendicion'], op2: ['preservarVida'] },
-  mago: { n: 'Mago', raza: 'Elfo', ej: 'Ilse', facil: 'Media', lema: 'Frágil, pero barre grupos enteros con un conjuro.',
+  mago: { rz: 'elfo', base: [8, 14, 14, 15, 12, 8], nsk: 2, lsk: 'arcanos historia perspicacia investigacion medicina religion'.split(' '), n: 'Mago', raza: 'Elfo', ej: 'Ilse', facil: 'Media', lema: 'Frágil, pero barre grupos enteros con un conjuro.',
     st: [8, 14, 14, 16, 12, 10], hd: 6, hp: [8, 14], ca: 12, caTxt: 'sin armadura', sv: ['int', 'sab'], sk: ['arcanos', 'investigacion', 'historia', 'percepcion'], ex: [], pos: 'det', mag: 'int', sl: [2, 3],
     op: ['rayoFuego', 'proyectil', 'manosArdientes', 'dormir', 'armaduraMago'], op2: [] },
-  bardo: { n: 'Bardo', raza: 'Semielfo', ej: 'Teo', facil: 'Media', lema: 'Insulta con magia, anima a los suyos y convence a cualquiera.',
+  bardo: { rz: 'semielfo', base: [8, 14, 14, 10, 10, 15], nsk: 3, lsk: null, n: 'Bardo', raza: 'Semielfo', ej: 'Teo', facil: 'Media', lema: 'Insulta con magia, anima a los suyos y convence a cualquiera.',
     st: [8, 14, 14, 12, 10, 16], hd: 8, hp: [10, 17], ca: 13, caTxt: 'cuero', sv: ['des', 'car'], sk: ['persuasion', 'engano', 'interpretacion', 'animales', 'sigilo', 'historia'], ex: [], pos: 'det', mag: 'car', sl: [2, 3],
     op: ['estoque', 'burla', 'inspirar', 'palabraCuracion', 'ondaTrueno', 'fuegoFeerico'], op2: [] }
 };
+
+const RAZA = {
+  humano: { n: 'Humano', st: [1, 1, 1, 1, 1, 1], d: 'Un poco mejor en todo. No destaca, no falla.' },
+  enano: { n: 'Enano', st: [0, 0, 2, 0, 1, 0], d: 'Un punto de golpe más por nivel. Resiste el veneno: mitad de daño y ventaja para librarse.' },
+  elfo: { n: 'Elfo', st: [0, 2, 0, 1, 0, 0], sk: ['percepcion'], d: 'Sentidos agudos: sabe Percepción.' },
+  mediano: { n: 'Mediano', st: [0, 2, 0, 0, 0, 1], d: 'Suerte: cuando saca un 1 en el d20, vuelve a tirar solo.' },
+  semiorco: { n: 'Semiorco', st: [2, 0, 1, 0, 0, 0], sk: ['intimidacion'], d: 'Una vez al día, en lugar de caer se queda a 1 punto de golpe. Sus críticos cuerpo a cuerpo tiran un dado más.' },
+  semielfo: { n: 'Semielfo', st: [0, 1, 1, 0, 0, 2], sk: ['persuasion', 'percepcion'], d: 'Encantador y atento: sabe Persuasión y Percepción.' },
+  draconido: { n: 'Dracónido', st: [2, 0, 0, 0, 0, 1], op: ['aliento'], d: 'Escupe fuego: 2d6 a un máximo de 3 enemigos. Una vez por descanso.' }
+};
+const PASADO = {
+  enterrador: { n: 'Enterrador', sk: ['medicina', 'religion'], o: 'Pala con nombres grabados', d: 'Conoces a los muertos por su nombre.' },
+  desertor: { n: 'Desertor', sk: ['atletismo', 'intimidacion'], o: 'Insignia arrancada', d: 'Corriste. Los demás no.' },
+  novicio: { n: 'Novicio expulsado', sk: ['religion', 'perspicacia'], o: 'Rosario al que le falta una cuenta', d: 'Hiciste una pregunta de más.' },
+  copista: { n: 'Copista', sk: ['arcanos', 'historia'], o: 'Página que no logras traducir', d: 'Copiaste un libro que no debía copiarse.' },
+  comico: { n: 'Cómico ambulante', sk: ['acrobacias', 'interpretacion'], o: 'Máscara de repuesto', d: 'Una noche nadie aplaudió. Ni se movió.' },
+  contrabandista: { n: 'Contrabandista', sk: ['engano', 'sigilo'], o: 'Llave de una casa quemada', d: 'Sabes qué hay debajo de los suelos.' },
+  pastor: { n: 'Pastor', sk: ['animales', 'supervivencia'], o: 'Cencerro sin badajo', d: 'Un día contaste una oveja de más.' },
+  ladronzuelo: { n: 'Niño de la calle', sk: ['manos', 'percepcion'], o: 'Zapato pequeño', d: 'Aprendiste a no despertar a nadie.' }
+};
+const COSTE = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 };
+const puntos = b => b.reduce((s, v) => s + COSTE[v], 0);
+const ARTES = ['guerrero', 'barbaro', 'picaro', 'clerigo', 'mago', 'bardo'], TONOS = ['original', 'ceniza', 'sangre', 'musgo', 'abismo', 'oro'];
+function diseno(d) { // deja un personaje personalizado dentro de las reglas, venga de donde venga
+  if (!d || !CLS[d.cls]) return null; const C = CLS[d.cls], raza = RAZA[d.raza] ? d.raza : C.rz, pas = PASADO[d.pasado] ? d.pasado : 'desertor';
+  let base = Array.isArray(d.base) && d.base.length === 6 && d.base.every(v => v in COSTE) ? d.base.map(Number) : C.base; if (puntos(base) > 27) base = C.base;
+  const fijas = [...new Set((RAZA[raza].sk || []).concat(PASADO[pas].sk))], posibles = (C.lsk || Object.keys(SK)).filter(k => !fijas.includes(k));
+  let sk = [...new Set((d.sk || []).filter(k => posibles.includes(k)))].slice(0, C.nsk);
+  const t = (x, n) => String(x || '').slice(0, n);
+  return { cls: d.cls, raza, pasado: pas, base, sk, fijas, posibles, arte: ARTES.includes(d.arte) ? d.arte : d.cls, tono: TONOS.includes(d.tono) ? d.tono : 'original', nombre: t(d.nombre, 20), perdida: t(d.perdida, 120), miedo: t(d.miedo, 120) };
+}
+function sugeridas(d) { const D = diseno(d), C = CLS[d.cls]; return C.sk.concat(D.posibles).filter((k, i, a) => D.posibles.includes(k) && a.indexOf(k) === i).slice(0, C.nsk); }
 
 // Bestiario (datos del SRD 5.1, salvo «Campanero ahogado», propio de esta aventura)
 const MON = {
@@ -2447,7 +2509,7 @@ const MON = {
   arana: { n: 'Araña gigante', ca: 14, hp: 26, px: 200, sv: { des: 3, con: 1, sab: 0 }, at: [{ n: 'Mordisco', b: 5, d: '1d8+3', t: 'perforante', veneno: [11, '2d8'] }] },
   osgo: { n: 'Osgo', ca: 16, hp: 27, px: 200, sv: { des: 2, con: 1, sab: 0 }, at: [{ n: 'Maza de armas', b: 4, d: '2d8+2', t: 'perforante' }] },
   ogro: { n: 'Ogro', ca: 11, hp: 59, px: 450, sv: { des: -1, con: 3, sab: -2 }, at: [{ n: 'Garrote', b: 6, d: '2d8+4', t: 'contundente' }, { n: 'Jabalina', b: 6, d: '2d6+4', t: 'perforante', r: 1 }] },
-  campanero: { n: 'Campanero ahogado', ca: 13, hp: 18, porHeroe: 1, px: 450, sv: { des: 0, con: 3, sab: 2 }, at: [{ n: 'Badajo de bronce', b: 5, d: '1d8+3', t: 'contundente' }], multi: 2, campana: [12, '2d6'], muerto: 1, solo: 1 }
+  campanero: { n: 'Campanero ahogado', ca: 13, hp: 16, porHeroe: 1, px: 450, sv: { des: 0, con: 3, sab: 2 }, at: [{ n: 'Badajo de bronce', b: 5, d: '1d8+3', t: 'contundente' }], multi: 2, campana: [12, '2d6'], muerto: 1, solo: 1 }
 };
 
 // Objetos. ca/ataque/ventaja/tanido son efectos que se aplican solos mientras se llevan encima
@@ -2482,10 +2544,16 @@ const signo = n => (n < 0 ? '−' + -n : '+' + n);
 const vivo = m => m.hp > 0;
 const enPie = h => h.hp > 0 && !h.muerto;
 const cls = h => CLS[h.cls];
-const ab = (h, a) => mod(cls(h).st[Object.keys(AB).indexOf(a)]);
+const ab = (h, a) => mod((h.st || cls(h).st)[Object.keys(AB).indexOf(a)]);
+const raza = h => h.raza || cls(h).rz;
+const vidaMax = (h, l) => { const C = cls(h), c = ab(h, 'con') + (raza(h) === 'enano' ? 1 : 0); return Math.max(1, C.hd + c + (l - 1) * (C.hd / 2 + 1 + c)); };
+const sabe = (h, s) => (h.sk || cls(h).sk).includes(s);
+const maestro = (h, s) => h.sk ? h.cls === 'picaro' && (['sigilo', 'manos'].every(k => h.sk.includes(k)) ? ['sigilo', 'manos'] : h.sk.slice(0, 2)).includes(s) : cls(h).ex.includes(s);
+const caBase = h => { const d = ab(h, 'des'); return h.cls === 'barbaro' ? 10 + d + ab(h, 'con') : h.cls === 'mago' ? 10 + d : h.cls === 'picaro' || h.cls === 'bardo' ? 11 + d : cls(h).ca; };
+const dn = (f, n) => f + (n ? (n < 0 ? '-' + -n : '+' + n) : '');
 const cd = h => 8 + PROF + ab(h, cls(h).mag);
-const ca = h => (h.cond.armadura ? 13 + ab(h, 'des') : cls(h).ca) + (h.cond.escudo ? 5 : 0) + (tiene(h, 'anillo') ? 1 : 0);
-const bonHab = (h, s) => { const c = cls(h); return ab(h, SK[s][1]) + (c.ex.includes(s) ? 2 * PROF : c.sk.includes(s) ? PROF : h.cls === 'bardo' && h.lvl > 1 ? 1 : 0); };
+const ca = h => (h.cond.armadura ? 13 + ab(h, 'des') : caBase(h)) + (h.cond.escudo ? 5 : 0) + (tiene(h, 'anillo') ? 1 : 0);
+const bonHab = (h, s) => { return ab(h, SK[s][1]) + (maestro(h, s) ? 2 * PROF : sabe(h, s) ? PROF : h.cls === 'bardo' && h.lvl > 1 ? 1 : 0); };
 const heroe = (st, id) => st.heroes.find(h => h.id === id);
 const quien = (st, id) => heroe(st, id) || (st.combate && st.combate.mon.find(m => m.id === id));
 const esHeroe = x => !!x.cls;
@@ -2497,7 +2565,7 @@ function tirar(f, crit) { // '2d6+3'
   return { dice, mod: b, tot: Math.max(0, dice.reduce((s, d) => s + d.v, 0) + b), f };
 }
 function d20(x, ven, des) {
-  const uno = () => { let v = rnd(20); if (v === 1 && x && x.cls === 'picaro') v = rnd(20); return v; }; // suerte de mediano
+  const uno = () => { let v = rnd(20); if (v === 1 && x && x.cls && raza(x) === 'mediano') v = rnd(20); return v; }; // suerte de mediano
   const a = uno(); if (!!ven === !!des) return { v: a, dice: [{ f: 20, v: a }], m: 0 };
   const b = uno(), v = ven ? Math.max(a, b) : Math.min(a, b), i = v === a ? 1 : 0;
   return { v, dice: [{ f: 20, v: a, x: i === 0 }, { f: 20, v: b, x: i === 1 }], m: ven ? 1 : -1 };
@@ -2506,11 +2574,14 @@ function apunta(st, e) { e.id = st.nlog = (st.nlog || 0) + 1; st.log.push(e); if
 const info = (st, txt, k, fx, t) => apunta(st, Object.assign({ k: k || 'info', txt }, fx && { fx }, t && { t }));
 
 function partida() { return { v: 1, rev: 0, fase: 'inicio', dm: null, auto: true, heroes: [], escena: null, flags: {}, usado: {}, combate: null, pide: [], log: [], nlog: 0 }; }
-function crear(st, c, nombre, dueno) {
+function crear(st, c, nombre, dueno, dis) {
+  const D = dis ? diseno(dis) : null; if (D) { c = D.cls; nombre = D.nombre || nombre; }
   const C = CLS[c], lvl = Math.max(1, ...st.heroes.map(h => h.lvl));
   let n = 1; while (st.heroes.some(h => h.id === 'h' + n)) n++;
   const h = { id: 'h' + n, cls: c, nombre: (nombre || C.ej).slice(0, 20), dueno: dueno || null, lvl, hp: C.hp[lvl - 1], max: C.hp[lvl - 1], slots: C.sl ? C.sl[lvl - 1] : 0, dg: lvl, gasto: {}, inv: { pocion: 1 }, cosas: [], oro: 10, cond: {}, pos: C.pos, muerte: null, muerto: false };
-  st.heroes.push(h); info(st, `${h.nombre} (${C.raza}, ${C.n}) se une al grupo.`); return h;
+  if (D) { Object.assign(h, { raza: D.raza, st: D.base.map((v, i) => v + RAZA[D.raza].st[i]), sk: D.fijas.concat(D.sk), pasado: D.pasado, arte: D.arte, tono: D.tono, perdida: D.perdida, miedo: D.miedo }); h.cosas.push({ n: PASADO[D.pasado].o, q: 1 }); }
+  h.max = h.hp = vidaMax(h, lvl);
+  st.heroes.push(h); info(st, `${h.nombre} (${RAZA[raza(h)].n}, ${C.n}) se une al grupo.`); return h;
 }
 
 // ---- tiradas de característica y salvación
@@ -2519,7 +2590,8 @@ function salva(st, x, a, dc, motivo) {
   if (!hero && x.cond.dormido && (a === 'fue' || a === 'des')) { apunta(st, { k: 'salva', de: x.nombre, t: x.id, acto: `Salvación de ${AB[a]} ${motivo}`, ok: false, nota: 'Está dormido: falla sin tirar.' }); return false; }
   let b = hero ? ab(x, a) + (cls(x).sv.includes(a) ? PROF : 0) + (tiene(x, 'anillo') ? 1 : 0) : (MON[x.k].sv[a] || 0), nota = [];
   const cera = hero && motivo.includes('tañido') && tiene(x, 'cera'); if (cera) nota.push('Ventaja: cera en los oídos');
-  const r = d20(x, cera || (a === 'des' && x.cond.esquiva)), extra = [];
+  const tox = hero && motivo.includes('veneno') && raza(x) === 'enano'; if (tox) nota.push('Ventaja: sangre enana');
+  const r = d20(x, cera || tox || (a === 'des' && x.cond.esquiva)), extra = [];
   if (x.cond.bendito) { const q = rnd(4); extra.push({ f: 4, v: q }); b += q; nota.push('Bendición +' + q); }
   if (x.cond.insp && r.v + b < dc && r.v + b + 6 >= dc) { const q = rnd(6); extra.push({ f: 6, v: q }); b += q; delete x.cond.insp; nota.push('Inspiración +' + q); }
   const ok = r.v + b >= dc;
@@ -2549,10 +2621,11 @@ function herir(st, x, n, tipo, o) {
   o = o || {}; let nota = '';
   if (n <= 0) return { n: 0, nota };
   if (esHeroe(x)) {
+    if (tipo === 'veneno' && raza(x) === 'enano') { n = Math.floor(n / 2); nota = 'La sangre enana lo reduce a la mitad.'; }
     if (x.cond.furia && FIS.includes(tipo)) { n = Math.floor(n / 2); nota = 'La furia lo reduce a la mitad.'; }
     const antes = x.hp; x.hp = Math.max(0, x.hp - n);
     if (antes > 0 && x.hp === 0) {
-      if (x.cls === 'barbaro' && !x.gasto.aguante) { x.hp = 1; x.gasto.aguante = 1; return { n, nota: 'Aguante incansable: se queda a 1 punto de golpe en vez de caer.' }; }
+      if (raza(x) === 'semiorco' && !x.gasto.aguante) { x.hp = 1; x.gasto.aguante = 1; return { n, nota: 'Aguante incansable: se queda a 1 punto de golpe en vez de caer.' }; }
       return { n, cae: 1, nota };
     }
     if (x.cond.conc && x.hp > 0) return { n, nota, conc: Math.max(10, Math.floor(n / 2)) };
@@ -2575,6 +2648,7 @@ function trasHerir(st, x, res) {
   if (res.conc && !salva(st, x, 'con', res.conc, 'para no perder la concentración')) sueltaConc(st, x);
 }
 function curar(st, de, x, r, con) {
+  r.tot = Math.max(1, r.tot);
   const caido = x.hp === 0, antes = x.hp; x.hp = Math.min(x.max, x.hp + r.tot); x.muerte = null;
   apunta(st, { k: 'cura', de: de.nombre, h: de.id, t: x.id, acto: `${con} → ${x.nombre}`, dano: { dice: r.dice, mod: r.mod, tot: r.tot, t: 'cura' }, ok: true, nota: `${x.nombre} recupera ${x.hp - antes} y queda a ${x.hp} de ${x.max}.${caido ? ' ¡Vuelve a estar en pie!' : ''}` });
 }
@@ -2620,7 +2694,7 @@ function atacar(st, A, T, w, o) { // w: {n,b,d,t,r(distancia),magia}
   let res = null;
   if (ok) {
     const D = tirar(w.d, crit); let extraD = [];
-    if (hA && A.cls === 'barbaro' && crit && !w.r) extraD.push({ f: 12, v: rnd(12) });
+    if (hA && raza(A) === 'semiorco' && crit && !w.r && !w.magia) { const f = D.dice[0].f; extraD.push({ f, v: rnd(f) }); }
     if (hA && A.cond.furia && !w.r) { D.mod += 2; nota.push('Furia +2'); }
     if (hA && A.cls === 'picaro' && !w.magia && !C.turno.furtivo && r.m >= 0 && (r.m > 0 || st.heroes.some(h => h !== A && enPie(h) && h.pos === 'del'))) {
       C.turno.furtivo = 1; for (let i = 0; i < (crit ? 2 : 1); i++) extraD.push({ f: 6, v: rnd(6) }); nota.push('Ataque furtivo +' + extraD.reduce((s, d) => s + d.v, 0));
@@ -2650,11 +2724,11 @@ function area(st, A, Ts, sv, dc, dado, tipo, motivo, nada) {
 }
 
 // ---- opciones de los héroes. tipo: accion | adicional | libre. obj: malo | amigo | yo | malosN
-const arma = (n, a, d, t, r) => h => ({ n, b: ab(h, a) + PROF, d: d + signo(ab(h, a)).replace('−', '-'), t, r });
+const arma = (n, a, d, t, r) => h => ({ n, b: ab(h, a) + PROF, d: dn(d, ab(h, a)), t, r });
 const gastaS = h => { h.slots--; };
 const sinS = h => h.slots < 1 && 'Sin espacios de conjuro: se recuperan descansando';
 const OP = {
-  espadaLarga: { n: 'Espada larga', tipo: 'accion', obj: 'malo', arma: h => ({ n: 'Espada larga', b: 5, d: '1d8+5', t: 'cortante' }), txt: 'Tu ataque de siempre, cuerpo a cuerpo.' },
+  espadaLarga: { n: 'Espada larga', tipo: 'accion', obj: 'malo', arma: h => ({ n: 'Espada larga', b: ab(h, 'fue') + PROF, d: dn('1d8', ab(h, 'fue') + 2), t: 'cortante' }), txt: 'Tu ataque de siempre, cuerpo a cuerpo.' },
   jabalina: { n: 'Jabalina', tipo: 'accion', obj: 'malo', arma: arma('Jabalina', 'fue', '1d6', 'perforante', 1), txt: 'Lánzala si estás en retaguardia.' },
   granHacha: { n: 'Gran hacha', tipo: 'accion', obj: 'malo', arma: arma('Gran hacha', 'fue', '1d12', 'cortante'), txt: 'El golpe más bestia del grupo.' },
   espadaCorta: { n: 'Espada corta', tipo: 'accion', obj: 'malo', arma: arma('Espada corta', 'des', '1d6', 'perforante'), txt: 'Si un aliado está en primera línea, suma ataque furtivo.' },
@@ -2662,7 +2736,7 @@ const OP = {
   maza: { n: 'Maza', tipo: 'accion', obj: 'malo', arma: arma('Maza', 'fue', '1d6', 'contundente'), txt: 'Los esqueletos la odian: daño doble.' },
   estoque: { n: 'Estoque', tipo: 'accion', obj: 'malo', arma: arma('Estoque', 'des', '1d8', 'perforante'), txt: 'Cuerpo a cuerpo.' },
   rayoFuego: { n: 'Rayo de fuego', tipo: 'accion', obj: 'malo', truco: 1, arma: h => ({ n: 'Rayo de fuego', b: ab(h, 'int') + PROF, d: '1d10', t: 'fuego', r: 1, magia: 1 }), txt: 'Truco: gratis, tantas veces como quieras.' },
-  segundaHoja: { n: 'Segunda hoja', tipo: 'adicional', obj: 'malo', arma: h => ({ n: 'Segunda hoja', b: 5, d: '1d6', t: 'perforante' }), no: (h, st) => !(st.combate && st.combate.turno.hoja) && 'Antes ataca con la espada corta', txt: 'Otro ataque después de usar la espada corta.' },
+  segundaHoja: { n: 'Segunda hoja', tipo: 'adicional', obj: 'malo', arma: h => ({ n: 'Segunda hoja', b: ab(h, 'des') + PROF, d: '1d6', t: 'perforante' }), no: (h, st) => !(st.combate && st.combate.turno.hoja) && 'Antes ataca con la espada corta', txt: 'Otro ataque después de usar la espada corta.' },
   vigor: { n: 'Recuperar el aliento', tipo: 'adicional', obj: 'yo', fuera: 1, no: h => h.gasto.vigor && 'Ya usado: vuelve tras un descanso', txt: 'Te curas 1d10 + tu nivel.', run(st, h) { h.gasto.vigor = 1; curar(st, h, h, tirar('1d10+' + h.lvl), 'Recuperar el aliento'); } },
   oleada: { n: 'Oleada de acción', tipo: 'libre', obj: 'yo', no: (h, st) => h.gasto.oleada ? 'Ya usada: vuelve tras un descanso' : st.combate && st.combate.turno.ac > 0 && 'Gasta primero tu acción', txt: 'Una acción extra en este turno.', run(st, h) { h.gasto.oleada = 1; st.combate.turno.ac = 1; info(st, `${h.nombre} usa Oleada de acción: ¡actúa otra vez!`, 'bien'); } },
   furia: { n: 'Entrar en furia', tipo: 'adicional', obj: 'yo', no: h => h.cond.furia ? 'Ya estás en furia' : (h.gasto.furia || 0) > 1 && 'Sin furias: vuelven tras el descanso largo', txt: 'Todo el combate: +2 al daño y la mitad del daño de golpes y armas. Úsala pronto.', run(st, h) { h.gasto.furia = (h.gasto.furia || 0) + 1; h.cond.furia = 1; info(st, `${h.nombre} entra en furia.`, 'bien', 'furia', h.id); } },
@@ -2670,8 +2744,8 @@ const OP = {
   esconderse: { n: 'Esconderte', tipo: 'accion', obj: 'yo', no: h => h.lvl > 1 ? 'Ahora lo haces con la acción adicional' : h.cond.oculto && 'Ya estás escondido', oculta: h => h.lvl > 1, txt: 'Si sale bien, tu próximo ataque tiene ventaja y no te verán.', run: esconder },
   esconderseRapido: { n: 'Esconderte', tipo: 'adicional', obj: 'yo', no: h => h.cond.oculto && 'Ya estás escondido', txt: 'Acción astuta: escóndete y ataca con ventaja en el mismo turno.', run: esconder },
   llamaSagrada: { n: 'Llama sagrada', tipo: 'accion', obj: 'malo', truco: 1, txt: 'Truco: 1d8 radiante si el enemigo falla Destreza. Ideal contra muertos vivientes.', run(st, h, [t]) { area(st, h, [t], 'des', cd(h), '1d8', 'radiante', 'contra Llama sagrada', 1); } },
-  palabraCuracion: { n: 'Palabra de curación', tipo: 'adicional', obj: 'amigo', con: 1, fuera: 1, no: sinS, txt: 'Curas a distancia y aún puedes atacar. Lo mejor para levantar a alguien.', run(st, h, [t]) { gastaS(h); curar(st, h, t, tirar('1d4+' + (ab(h, cls(h).mag) + (h.cls === 'clerigo' ? 3 : 0))), 'Palabra de curación'); } },
-  curarHeridas: { n: 'Curar heridas', tipo: 'accion', obj: 'amigo', con: 1, fuera: 1, no: sinS, txt: 'La cura más potente: 1d8 + 6.', run(st, h, [t]) { gastaS(h); curar(st, h, t, tirar('1d8+' + (ab(h, 'sab') + 3)), 'Curar heridas'); } },
+  palabraCuracion: { n: 'Palabra de curación', tipo: 'adicional', obj: 'amigo', con: 1, fuera: 1, no: sinS, txt: 'Curas a distancia y aún puedes atacar. Lo mejor para levantar a alguien.', run(st, h, [t]) { gastaS(h); curar(st, h, t, tirar(dn('1d4', ab(h, cls(h).mag) + (h.cls === 'clerigo' ? 3 : 0))), 'Palabra de curación'); } },
+  curarHeridas: { n: 'Curar heridas', tipo: 'accion', obj: 'amigo', con: 1, fuera: 1, no: sinS, txt: 'La cura más potente: 1d8 + 3 + tu Sabiduría.', run(st, h, [t]) { gastaS(h); curar(st, h, t, tirar(dn('1d8', ab(h, 'sab') + 3)), 'Curar heridas'); } },
   saetaGuia: { n: 'Saeta guía', tipo: 'accion', obj: 'malo', con: 1, no: sinS, arma: h => ({ n: 'Saeta guía', b: ab(h, 'sab') + PROF, d: '4d6', t: 'radiante', r: 1, magia: 1, marca: 1 }), txt: '4d6 de daño y el siguiente ataque contra ese enemigo tiene ventaja.' },
   bendicion: { n: 'Bendición', tipo: 'accion', obj: 'amigos3', con: 1, no: h => sinS(h) || (h.cond.conc && 'Ya estás concentrado'), txt: 'Hasta 3 aliados suman 1d4 a ataques y salvaciones mientras te concentres.', run(st, h) { gastaS(h); const t = [h].concat(st.heroes.filter(x => x !== h && enPie(x))).slice(0, 4); const q = t.length > 3 ? t.slice(1, 4) : t; q.forEach(x => x.cond.bendito = 1); h.cond.conc = 'Bendición'; info(st, `${h.nombre} bendice a ${lista(q.map(x => x.nombre))}: +1d4 a ataques y salvaciones.`, 'bien'); } },
   preservarVida: { n: 'Preservar la vida', tipo: 'accion', obj: 'yo', fuera: 1, no: h => h.gasto.canal && 'Ya usado: vuelve tras un descanso', txt: 'Reparte 10 puntos de curación entre los más heridos, sin gastar espacios.', run(st, h) {
@@ -2683,11 +2757,12 @@ const OP = {
   dormir: { n: 'Dormir', tipo: 'accion', obj: 'malosT', con: 1, no: sinS, txt: 'Duerme a los enemigos más débiles, sin tirada de salvación. No afecta a muertos vivientes.', run(st, h) {
     gastaS(h); const D = tirar('5d8'); let q = D.tot; const d = []; st.combate.mon.filter(m => vivo(m) && !m.cond.dormido && !MON[m.k].muerto).sort((a, b) => a.hp - b.hp).every(m => { if (m.hp > q) return false; q -= m.hp; m.cond.dormido = 1; d.push(m.nombre); return true; });
     apunta(st, { k: 'area', de: h.nombre, h: h.id, acto: 'Dormir', ok: d.length > 0, dano: { dice: D.dice, mod: 0, tot: D.tot, t: 'puntos de sueño' }, nota: d.length ? `Se duerme ${lista(d)}. Pegarles cuerpo a cuerpo es crítico seguro.` : 'Nadie cae dormido.' }); } },
-  armaduraMago: { n: 'Armadura de mago', tipo: 'accion', obj: 'yo', con: 1, fuera: 1, no: h => h.cond.armadura ? 'Ya la llevas puesta' : sinS(h), txt: 'Tu CA sube a 15 hasta el descanso largo.', run(st, h) { gastaS(h); h.cond.armadura = 1; info(st, `${h.nombre} se envuelve en una armadura mágica (CA 15).`, 'bien'); } },
+  armaduraMago: { n: 'Armadura de mago', tipo: 'accion', obj: 'yo', con: 1, fuera: 1, no: h => h.cond.armadura ? 'Ya la llevas puesta' : sinS(h), txt: 'Tu CA sube 3 puntos hasta el descanso largo.', run(st, h) { gastaS(h); h.cond.armadura = 1; info(st, `${h.nombre} se envuelve en una armadura mágica (CA ${ca(h)}).`, 'bien'); } },
   burla: { n: 'Burla cruel', tipo: 'accion', obj: 'malo', truco: 1, txt: 'Truco: 1d4 y el enemigo ataca peor la próxima vez.', run(st, h, [t]) { const a = st.nlog; area(st, h, [t], 'sab', cd(h), '1d4', 'psíquico', 'contra Burla cruel', 1); const s = st.log.find(e => e.id > a && e.k === 'salva'); if (s && !s.ok && vivo(t)) { t.cond.burlado = 1; s.nota = [s.nota, 'Tendrá desventaja en su próximo ataque'].filter(Boolean).join('. '); } } },
   inspirar: { n: 'Inspirar a un aliado', tipo: 'adicional', obj: 'amigo', otro: 1, no: h => (h.gasto.insp || 0) > 2 && 'Sin inspiraciones: vuelven tras el descanso largo', fuera: 1, txt: 'Le das 1d6 que se suma solo cuando convierta un fallo en acierto.', run(st, h, [t]) { h.gasto.insp = (h.gasto.insp || 0) + 1; t.cond.insp = 1; info(st, `${h.nombre} inspira a ${t.nombre}: +1d6 cuando más falta haga.`, 'bien'); } },
   ondaTrueno: { n: 'Onda atronadora', tipo: 'accion', obj: 'malos3', con: 1, no: sinS, txt: '2d8 de trueno a un máximo de 3 enemigos. Sales a primera línea.', run(st, h) { gastaS(h); h.pos = 'del'; area(st, h, st.combate.mon.filter(vivo).slice(0, 3), 'con', cd(h), '2d8', 'trueno', 'contra Onda atronadora'); } },
   fuegoFeerico: { n: 'Fuego feérico', tipo: 'accion', obj: 'malosT', con: 1, no: h => sinS(h) || (h.cond.conc && 'Ya estás concentrado'), txt: 'Los enemigos que fallen brillan: todos los atacáis con ventaja.', run(st, h) { gastaS(h); h.cond.conc = 'Fuego feérico'; st.combate.mon.filter(vivo).forEach(m => { if (!salva(st, m, 'des', cd(h), 'contra Fuego feérico')) m.cond.brillo = 1; }); } },
+  aliento: { n: 'Aliento de fuego', tipo: 'accion', obj: 'malos3', no: h => h.gasto.aliento && 'Ya usado: vuelve tras un descanso', txt: '2d6 de fuego a un máximo de 3 enemigos. Sales a primera línea.', run(st, h) { h.gasto.aliento = 1; h.pos = 'del'; area(st, h, st.combate.mon.filter(vivo).slice(0, 3), 'des', 8 + PROF + ab(h, 'con'), '2d6', 'fuego', 'contra el aliento'); } },
   // comunes
   pocion: { n: 'Beber o dar poción', tipo: 'accion', obj: 'amigo', fuera: 1, comun: 1, no: h => !h.inv.pocion && 'No te quedan pociones', txt: 'Cura 2d4 + 2. Sirve para levantar a un caído.', run(st, h, [t]) { h.inv.pocion--; curar(st, h, t, tirar('2d4+2'), 'Poción de curación'); } },
   agua: { n: 'Agua bendita', tipo: 'accion', obj: 'malo', comun: 1, oculta: h => !h.inv.agua, no: h => !h.inv.agua && 'No te queda', arma: h => ({ n: 'Agua bendita', b: ab(h, 'des') + PROF, d: '2d6', t: 'radiante', r: 1, magia: 1 }), soloMuertos: 1, txt: '2d6 radiante. Solo daña a muertos vivientes.' },
@@ -2704,7 +2779,7 @@ function esconder(st, h) {
 }
 function opciones(st, h) { // lista con motivo de bloqueo en «no»
   const C = cls(h), c = st.combate, t = c && c.turno;
-  const ids = C.op.concat(h.lvl > 1 ? C.op2 : [], c ? ['mover', 'pocion', 'agua', 'esquivar', 'ayudar', 'estabilizar'] : ['pocion']);
+  const ids = C.op.concat(h.lvl > 1 ? C.op2 : [], RAZA[raza(h)].op || [], c ? ['mover', 'pocion', 'agua', 'esquivar', 'ayudar', 'estabilizar'] : ['pocion']);
   return ids.map(k => OP[k]).filter(o => !(o.oculta && o.oculta(h, st)) && (c || o.fuera)).map(o => {
     let no = o.no && o.no(h, st) || '';
     if (c) {
@@ -2844,13 +2919,13 @@ function descanso(st, largo) {
   if (largo) { st.heroes.filter(h => !h.muerto).forEach(h => { h.hp = h.max; h.slots = cls(h).sl ? cls(h).sl[h.lvl - 1] : 0; h.gasto = {}; h.dg = h.lvl; h.cond = {}; h.muerte = null; }); info(st, 'Descanso largo: recuperáis todos los puntos de golpe, los conjuros y las habilidades.', 'bien'); return true; }
   const p = [];
   st.heroes.filter(h => !h.muerto).forEach(h => {
-    delete h.gasto.vigor; delete h.gasto.oleada; delete h.gasto.canal;
+    delete h.gasto.vigor; delete h.gasto.aliento; delete h.gasto.oleada; delete h.gasto.canal;
     if (h.cls === 'mago' && !h.gasto.recupera && h.slots < cls(h).sl[h.lvl - 1]) { h.gasto.recupera = 1; h.slots++; p.push(h.nombre + ' recupera un espacio'); }
     if (h.dg > 0 && h.hp < h.max) { h.dg--; const a = h.hp; h.hp = Math.min(h.max, h.hp + Math.max(1, rnd(cls(h).hd) + ab(h, 'con')) + (bardo ? rnd(6) : 0)); p.push(`${h.nombre} +${h.hp - a} PG`); }
   });
   info(st, 'Descanso corto (una hora). ' + (p.length ? lista(p) + '.' : 'Nadie necesitaba curarse o no quedan dados de golpe.'), 'bien'); return true;
 }
-function subir(st) { st.heroes.filter(h => h.lvl < 2).forEach(h => { h.lvl = 2; h.max = cls(h).hp[1]; }); descanso(st, true); info(st, '¡Subís a nivel 2! Más vida y habilidades nuevas: mirad vuestra ficha.', 'bien', 'nivel'); }
+function subir(st) { st.heroes.filter(h => h.lvl < 2).forEach(h => { h.lvl = 2; h.max = vidaMax(h, 2); }); descanso(st, true); info(st, '¡Subís a nivel 2! Más vida y habilidades nuevas: mirad vuestra ficha.', 'bien', 'nivel'); }
 
 // ---- aventura
 function aplica(st, r, h) {
@@ -2875,7 +2950,7 @@ function elige(st, i, hid) {
   aplica(st, ok ? c.ok : c.ko, h); return true;
 }
 
-const API = { pronostico, AB, SK, OBJ, dar, pasar, CLS, MON, OP, PROF, partida, crear, prueba, usar, opciones, objetivos, luchar, siguiente, finTurno, salvaMuerte, monstruo, cierra, descanso, subir, elige, visible, turnoDe, quien, heroe, dificultad, ab, ca, cd, bonHab, signo, mod, copia, enPie, vivo, esHeroe, info, curar, tirar, apunta, lista, presas, aplica, setRnd: f => rnd = f };
+const API = { pronostico, RAZA, PASADO, ARTES, TONOS, COSTE, puntos, diseno, sugeridas, raza, sabe, vidaMax, caBase, AB, SK, OBJ, dar, pasar, CLS, MON, OP, PROF, partida, crear, prueba, usar, opciones, objetivos, luchar, siguiente, finTurno, salvaMuerte, monstruo, cierra, descanso, subir, elige, visible, turnoDe, quien, heroe, dificultad, ab, ca, cd, bonHab, signo, mod, copia, enPie, vivo, esHeroe, info, curar, tirar, apunta, lista, presas, aplica, setRnd: f => rnd = f };
 root.MOTOR = API; if (typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -2899,38 +2974,38 @@ plaza: { titulo: 'La plaza de Valdehondo', arte: 'pueblo',
   dm: 'Brígida es seca, cansada y honrada. Deja que cada jugador presente a su personaje: cómo es y por qué necesita el dinero. Si preguntan cosas que no están aquí, invéntalas: casi todo vale.',
   op: [
     { t: 'Preguntar a los vecinos por la campana', prueba: { s: 'persuasion', cd: 12 }, ok: { txt: 'Una anciana os abre: «El último campanero se llamaba Anselmo. Cuando cerraron la presa siguió tocando para avisar a la gente. Nadie bajó a decirle que ya podía parar». Recordad ese nombre.', set: ['nombre'] }, ko: { txt: 'Portazos y contraventanas. Solo un niño grita desde una ventana: «¡Buscad a Tomé, el del molino!».' } },
-    { t: 'Examinar las huellas junto al agua', prueba: { s: 'investigacion', cd: 12 }, ok: { txt: 'Pies descalzos de vecinos. Y, detrás, pisadas pequeñas con garras: goblins que los siguen por el pinar.', set: ['huellas'] }, ko: { txt: 'Barro, barro y más barro. Ahora también en vuestras botas.' } },
-    { t: 'Pedir a Brígida algo de equipo', r: { txt: 'Brígida resopla y vuelve con una caja de la botica: una poción de curación para cada uno. «Y las quiero de vuelta si no las usáis.»', items: [['pocion', 1]], todos: 1 } },
+    { t: 'Examinar las huellas junto al agua', prueba: { s: 'investigacion', cd: 12 }, ok: { txt: 'Pies descalzos de vecinos. Y, detrás, pisadas pequeñas con garras: goblins que los siguen por el pinar.', set: ['huellas'] }, ko: { txt: 'El barro se cierra despacio sobre cada huella, como si no quisiera enseñarlas.' } },
+    { t: 'Pedir a Brígida algo de equipo', r: { txt: 'Brígida trae la caja de la botica: una poción para cada uno. «Eran para mi hijo. Fue el primero en bajar.»', items: [['pocion', 1]], todos: 1 } },
     { t: 'Salir hacia la presa', fin: 1, r: { txt: 'Brígida os presta su farol y tomáis el camino del pinar.', items: [['farol', 1]], a: 'pinar' } } ] },
 pinar: { titulo: 'El pinar', arte: 'bosque',
-  txt: ['El camino baja entre pinos. No hay grillos. Hay un carro volcado en mitad del sendero y, dentro, solo zapatos.', 'Algo cuchichea entre la maleza. Varias voces agudas discuten quién se queda con vuestras botas.'],
-  dm: 'Son goblins asustados que roban a los sonámbulos. No quieren morir por unas botas: si caen la mitad, puedes hacer que huyan. Pon voces ridículas, funciona siempre.',
+  txt: ['El camino baja entre pinos. No hay grillos. Hay un carro volcado en mitad del sendero y, dentro, solo zapatos.', 'De las ramas cuelgan más, atados por los cordones. Cientos. Algunos son muy pequeños. Alguien, arriba, cuenta los vuestros en voz baja.'],
+  dm: 'Son goblins asustados que roban a los sonámbulos. No quieren morir por unas botas: si caen la mitad, puedes hacer que huyan. Susurra sus voces: da más miedo que gritar.',
   op: [
     { t: 'Acercarse con los ojos bien abiertos', prueba: { s: 'percepcion', cd: 13, ven: 'huellas', porque: 'habíais visto las huellas' }, ok: { txt: 'Los veis antes que ellos a vosotros.', lucha: 'goblins', sorpresa: 'heroes' }, ko: { txt: 'Una red cae del árbol. Era una trampa.', lucha: 'goblins', sorpresa: 'malos' } },
     { t: 'Rodearlos en silencio', prueba: { s: 'sigilo', cd: 14 }, ok: { txt: 'Pasáis a dos metros de ellos sin partir una rama. Al fondo se ve un molino.', a: 'molino' }, ko: { txt: 'Crac. Todos los cuchicheos se callan a la vez.', lucha: 'goblins' } },
     { t: 'Salir a hablar con ellos', prueba: { s: 'persuasion', cd: 14 }, ok: { txt: '«¡La campana también llama a los nuestros!», gimotea el jefe. Os cambia el paso libre por la promesa de callarla, y añade un frasco de agua bendita que a él le quema las manos.', items: [['agua', 1]], a: 'molino' }, ko: { txt: '«Bonitas botas», dice el jefe. Y desenvaina.', lucha: 'goblins' } },
-    { t: 'Asustarlos a gritos', prueba: { s: 'intimidacion', cd: 14 }, ok: { txt: 'El eco multiplica el rugido. Los goblins huyen dejando atrás una poción, unas botas ajenas y su dignidad.', items: [['pocion', 1], ['botas', 1]], a: 'molino' }, ko: { txt: 'Hay un silencio. Luego, risitas. Luego, flechas.', lucha: 'goblins' } } ] },
+    { t: 'Asustarlos a gritos', prueba: { s: 'intimidacion', cd: 14 }, ok: { txt: 'El eco multiplica el rugido. Los goblins huyen dejando atrás una poción y unas botas que no eran suyas.', items: [['pocion', 1], ['botas', 1]], a: 'molino' }, ko: { txt: 'Hay un silencio. Luego, alguien repite vuestro grito con vuestra misma voz. Luego, flechas.', lucha: 'goblins' } } ] },
 molino: { titulo: 'El molino de Tomé', arte: 'molino',
-  txt: ['El molino gira sin viento. La puerta está arañada desde fuera, a la altura de la rodilla.', 'Una voz grita desde el altillo: «¡No tengo grano! ¡Díselo a las ratas!». Dentro se mueven bultos del tamaño de un perro.'],
+  txt: ['El molino gira sin viento. Lo que cuelga de las aspas parecen sábanas, hasta que una da la vuelta. La puerta está arañada desde fuera, a la altura de la rodilla.', 'Una voz grita desde el altillo: «¡No tengo grano! ¡Díselo a las ratas!». Dentro se mueven bultos del tamaño de un perro.'],
   dm: 'Las ratas solo tienen hambre. Cualquier idea sensata (comida, fuego, ruido) merece una tirada con dificultad 12.',
   op: [
     { t: 'Entrar y limpiar el molino', r: { txt: 'Empujáis la puerta. Un montón de ojos rojos se gira hacia vosotros.', lucha: 'ratas' } },
-    { t: 'Sacarlas fuera con comida', prueba: { s: 'animales', cd: 12 }, ok: { txt: 'Un rastro de cecina hasta el río y el molino queda vacío. Os quedáis sin merienda, eso sí.', a: 'tome' }, ko: { txt: 'Les gusta la cecina. Pero les gustáis más vosotros.', lucha: 'ratas' } } ] },
+    { t: 'Sacarlas fuera con comida', prueba: { s: 'animales', cd: 12 }, ok: { txt: 'Un rastro de cecina hasta el río. Salen en fila, sin prisa. La última lleva una vela.', a: 'tome' }, ko: { txt: 'Olfatean la cecina. Después os miran las manos.', lucha: 'ratas' } } ] },
 tome: { titulo: 'El altillo', arte: 'molino',
   txt: ['Tomé baja con las orejas taponadas de cera. «Por eso no me llamó. Es la campana de la iglesia vieja. El que la oye, va.»', 'Os da una llave de hierro. «Abre la cripta. Con el embalse tan bajo, se llega andando por la presa.»'],
   dm: 'Buen momento para respirar. Recuerda al grupo que el descanso corto cura y devuelve habilidades. Si nadie consiguió el nombre de Anselmo, Tomé lo sabe: que lo ganen hablando o curándole.',
   op: [
-    { t: 'Curarle los mordiscos y charlar', prueba: { s: 'medicina', cd: 10 }, sino: 'nombre', ok: { txt: '«Mi bisabuelo lo conocía. Anselmo, el campanero. Se quedó tocando para que los demás salieran. Buen hombre.»', set: ['nombre'] }, ko: { txt: 'Tomé aúlla, os llama matasanos y se venda él solo.' } },
+    { t: 'Curarle los mordiscos y charlar', prueba: { s: 'medicina', cd: 10 }, sino: 'nombre', ok: { txt: '«Mi bisabuelo lo conocía. Anselmo, el campanero. Se quedó tocando para que los demás salieran. Buen hombre.»', set: ['nombre'] }, ko: { txt: 'Tomé aparta el brazo. «Déjalo. Mientras duele, sé que no me ha llamado.»' } },
     { t: 'Descansar una hora junto a la muela', r: { descanso: 'corto' } },
     { t: 'Coger la llave y bajar a la presa', fin: 1, r: { cera: 1, txt: 'Tomé os da la llave y un taco de cera para cada uno. «Tapaos los oídos si suena.»', items: [['llave', 1]], set: ['llave'], a: 'presa' } } ] },
 presa: { titulo: 'El pueblo bajo el agua', arte: 'presa',
-  txt: ['El embalse está tan bajo que asoman los tejados del pueblo viejo. Una escalera de piedra, verde y resbaladiza, baja hasta la iglesia.', 'Por el barro avanzan huellas de pies descalzos. Tres pares.'],
+  txt: ['El embalse está tan bajo que asoman los tejados del pueblo viejo. Una escalera de piedra, verde y resbaladiza, baja hasta la iglesia.', 'Por el barro avanzan huellas de pies descalzos. Tres pares de ida. Ninguno de vuelta.'],
   dm: 'Es una escena corta de paisaje. Describe el silencio, los peces en los charcos, un columpio cubierto de algas. Que tire quien vaya primero.',
   op: [
-    { t: 'Asegurar una cuerda y bajar todos', prueba: { s: 'atletismo', cd: 12 }, ok: { txt: 'La cuerda aguanta y llegáis abajo secos y enteros.', a: 'puerta' }, ko: { txt: 'La cuerda se escurre y bajáis los últimos metros de culo.', dano: ['1d4', 'contundente', 1], a: 'puerta' } },
-    { t: 'Saltar de tejado en tejado', prueba: { s: 'acrobacias', cd: 13 }, ok: { txt: 'Tres saltos y una reverencia. En una chimenea encontráis una poción olvidada.', items: [['pocion', 1]], a: 'puerta' }, ko: { txt: 'El tercer tejado no era un tejado. Era musgo.', dano: ['1d6', 'contundente'], a: 'puerta' } } ] },
+    { t: 'Asegurar una cuerda y bajar todos', prueba: { s: 'atletismo', cd: 12 }, ok: { txt: 'La cuerda aguanta y llegáis abajo secos y enteros.', a: 'puerta' }, ko: { txt: 'La cuerda se escurre y el pueblo viejo os recibe de golpe.', dano: ['1d4', 'contundente', 1], a: 'puerta' } },
+    { t: 'Saltar de tejado en tejado', prueba: { s: 'acrobacias', cd: 13 }, ok: { txt: 'Tres saltos. En una chimenea encontráis una poción y, debajo, un plato todavía puesto.', items: [['pocion', 1]], a: 'puerta' }, ko: { txt: 'El tercer tejado cede. Abajo hay una cuna llena de agua.', dano: ['1d6', 'contundente'], a: 'puerta' } } ] },
 puerta: { titulo: 'La puerta de la cripta', arte: 'cripta',
-  txt: ['Junto a la iglesia hundida hay una puerta de bronce sin pomo. Tiene unas palabras grabadas:', '«Sin lengua hablo y sin pies convoco. Quien me oye viene; yo nunca voy.»'],
+  txt: ['Junto a la iglesia hundida hay una puerta de bronce sin pomo. Tiene unas palabras grabadas:', '«Sin lengua hablo y sin pies convoco. Quien me oye viene; yo nunca voy.»', 'El relieve es un rostro enorme con los ojos cerrados. No le han hecho boca.'],
   dm: 'La respuesta es la campana. Déjales pensar en voz alta. La llave de Tomé también sirve, así que nadie se queda atascado.',
   op: [
     { t: 'Responder: «La muerte»', r: { txt: 'El bronce se enfría de golpe y os muerde la mano. No era eso.', dano: ['1d4', 'necrótico'] } },
@@ -2947,10 +3022,10 @@ capilla: { titulo: 'La capilla seca', arte: 'capilla',
   txt: ['Una vela arde sin gastarse. El aire es tibio y, por primera vez en toda la noche, no se oye nada.', 'Más allá, una escalera de caracol sube al campanario hundido. Falta para la medianoche: hay tiempo de dormir.'],
   dm: 'Descanso largo y subida a nivel 2. Dedicad cinco minutos a leer las habilidades nuevas de cada ficha antes del final.',
   op: [
-    { t: 'Registrar el altar', prueba: { s: 'investigacion', cd: 12 }, ok: { txt: 'Bajo el mantel hay una pila con agua bendita para llenar dos frascos.', items: [['agua', 2]] }, ko: { txt: 'Polvo, cera y una araña muy digna.' } },
+    { t: 'Registrar el altar', prueba: { s: 'investigacion', cd: 12 }, ok: { txt: 'Bajo el mantel hay una pila con agua bendita para llenar dos frascos.', items: [['agua', 2]] }, ko: { txt: 'Polvo y cera. En el banco de delante hay un hábito arrodillado. Dentro no hay nadie.' } },
     { t: 'Dormir y subir a nivel 2', fin: 1, r: { txt: 'Soñáis con un hombre que toca una campana mientras el agua le llega a la cintura.', nivel: 1, a: 'campana' } } ] },
 campana: { titulo: 'El campanario hundido', arte: 'campana',
-  txt: ['La campana es más grande que una casa. Dos vecinos con los ojos en blanco tiran de la cuerda, y entre ellos hay un hombre hinchado de agua y cubierto de algas, con un badajo de bronce en la mano.', '«Hay que… avisar», gorgotea. «Todavía queda… gente abajo.» Levanta el brazo para el cuarto toque.'],
+  txt: ['La campana es más grande que una casa, y alguien le ha grabado una cara que duerme. Dos vecinos con los ojos en blanco tiran de la cuerda, y entre ellos hay un hombre hinchado de agua y cubierto de algas, con un badajo de bronce en la mano.', '«Hay que… avisar», gorgotea. «Todavía queda… gente abajo.» Levanta el brazo para el cuarto toque.'],
   dm: 'Anselmo no es un villano: es alguien a quien no relevaron. Si el grupo encuentra una forma bonita de decirle que ya terminó, acéptala aunque no esté en la lista. Los vecinos no luchan.',
   op: [
     { t: 'Llamarle Anselmo y decirle que ya están todos a salvo', si: 'nombre', prueba: { s: 'persuasion', cd: 13, ven: 'nombre', porque: 'conocéis su nombre y su historia' }, ok: { txt: '«¿Todos?», pregunta. Mira a los vecinos, os mira a vosotros y suelta la cuerda. «Entonces… me voy a casa.» Se deshace en agua limpia y la campana calla. Antes de irse os da su medalla.', items: [['medalla', 1]], set: ['paz'], a: 'final' }, ko: { txt: 'Duda un momento. Pero la campana puede más que él.', lucha: 'campanero' } },
@@ -2965,58 +3040,41 @@ if (typeof module !== 'undefined') module.exports = root.AVENTURA;
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
-<!-- Dibujos -->
+<!-- Ilustraciones -->
 <script>
-// Dibujos: escenas, retratos y criaturas (SVG)
+// Ilustraciones (carpeta arte/) y textos de las cartas. at: miedo, fuerza, astucia, pena. y: altura de la cabeza en la imagen, en %
 (function (root) {
-const esc = {
-  pueblo: ['#0e3440', '#3f8a80', '#f1d9a8'], bosque: ['#0b2b2c', '#2f6f5a', '#d9efc2'], molino: ['#1a3046', '#5d8f93', '#ffd9a0'], presa: ['#12324a', '#5aa39c', '#e9f3dc'],
-  cripta: ['#0a1f27', '#1f5552', '#9fdccb'], capilla: ['#2b2030', '#8a5548', '#ffd08a'], campana: ['#071c26', '#17605e', '#9fdccb'], amanecer: ['#e8805a', '#ffd59a', '#fff3cf']
+const ESC = {
+  pueblo: ['Valdehondo', 'Nadie vive en las casas de arriba. Mirad las de abajo.'], bosque: ['El pinar de los zapatos', 'Cada par llegó andando hasta aquí. Después siguió sin ellos.'],
+  molino: ['El molino', 'Lleva cien años moliendo. Nadie le trae grano.'], presa: ['La presa', 'Van en fila porque así se lo enseñaron de niños.'],
+  cripta: ['La puerta', 'Le hicieron ojos para que os viera llegar. Boca no le hicieron.'], capilla: ['La capilla seca', 'Los hábitos siguen rezando. Ya no hace falta nadie dentro.'],
+  campana: ['El campanario hundido', 'Solo quería tocarla una vez más, para estar seguro.'], amanecer: ['Amanece', 'Estuvieron mirando el agua hasta que dejó de parecerles un sitio al que ir.']
 };
-const casa = (x, y, w, h, c, l) => `<path d="M${x} ${y}h${w}v${-h}l${-w / 2} ${-h * .7}l${-w / 2} ${h * .7}z" fill="${c}"/><path d="M${x + w} ${y}v${-h}l${-w / 2} ${-h * .7}v${h * 1.7}z" fill="#061a1e" opacity=".28"/>${l ? `<path d="M${x + w * .2} ${y - h * .75}h${w * .2}v${h * .3}h${-w * .2}z" fill="#ffc36b"/>` : ''}`;
-const pino = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-5 0h10v-22h-10z" fill="#1b1a16"/><path d="M0-150C10-120 24-104 34-96C24-98 20-96 16-94C28-70 42-58 52-52C38-54 28-52 24-50C36-32 50-22 62-16C30-8-30-8-62-16C-50-22-36-32-24-50C-28-52-38-54-52-52C-42-58-28-70-16-94C-20-96-24-98-34-96C-24-104-10-120 0-150z" fill="${c}"/><path d="M0-150C10-120 24-104 34-96C24-98 20-96 16-94C28-70 42-58 52-52C38-54 28-52 24-50C36-32 50-22 62-16C40-11 20-10 0-10z" fill="#041517" opacity=".3"/></g>`;
-const campana = (x, y, s, o) => `<g transform="translate(${x} ${y}) scale(${s})" opacity="${o || 1}"><path d="M-9-108h18v16h-18z" fill="#7a4a2c"/><path d="M0-96C40-96 44-60 48-30C51-8 62 4 74 14H-74C-62 4-51-8-48-30C-44-60-40-96 0-96z" fill="#c98a4e"/><path d="M0-96C40-96 44-60 48-30C51-8 62 4 74 14H10C24-20 20-70 0-96z" fill="#5f8f7c"/><path d="M-30-70C-36-50-38-30-42-12" stroke="#f3cf94" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-70 14h140v9h-140z" fill="#8f5a33"/><circle cy="32" r="13" fill="#7a4a2c"/></g>`;
-const monte = (y, c, d) => `<path d="M0 ${y}C120 ${y - 70 - d} 210 ${y - 20} 320 ${y - 60 - d}S560 ${y - 10} 640 ${y - 70}S760 ${y - 30} 800 ${y - 50}V360H0z" fill="${c}"/>`;
-const agua = (y, c) => `<path d="M0 ${y}H800V360H0z" fill="${c}"/>` + [[80, 12, 120], [330, 26, 170], [560, 14, 90], [180, 50, 90], [470, 58, 210], [60, 78, 150], [620, 84, 120]].map(a => `<path d="M${a[0]} ${y + a[1]}h${a[2]}" stroke="#d9f5e6" stroke-width="2.5" opacity=".28" stroke-linecap="round"/>`).join('');
-const DIB = {
-  pueblo: () => `<circle cx="610" cy="78" r="40" fill="#f6e8c6"/><circle cx="626" cy="68" r="36" fill="#2b6f6e" opacity=".35"/>` + monte(210, '#24625e', 20) + monte(236, '#184b4b', 0) + casa(70, 236, 54, 40, '#8fb5a0', 1) + casa(118, 240, 70, 56, '#c9d6b8', 1) + casa(196, 240, 48, 36, '#7aa492', 0) + casa(250, 242, 60, 44, '#b7cbb0', 1) + `<path d="M322 242v-100l16-34 16 34v100z" fill="#dbe3c8"/><path d="M338 108l16 34v100h-16z" fill="#061a1e" opacity=".25"/><path d="M331 158h14v22h-14z" fill="#123b38"/>` + agua(240, '#0f4246') + `<g opacity=".5">${casa(430, 340, 60, 40, '#2f7d75')}<path d="M520 344v-62l14-26 14 26v62z" fill="#2f7d75"/></g>` + campana(620, 322, .5, .75) + [70, 95, 120].map(q => `<ellipse cx="620" cy="296" rx="${q}" ry="${q / 3.4}" fill="none" stroke="#ff9a68" stroke-width="2.5" opacity="${.9 - q / 170}"/>`).join(''),
-  bosque: () => `<circle cx="400" cy="120" r="60" fill="#e6f2c9" opacity=".85"/>` + monte(260, '#1f5a4d', 0) + [40, 130, 240, 560, 680, 770].map((x, i) => pino(x, 290, 1.1 + (i % 3) * .2, '#1b4d44')).join('') + `<path d="M330 360C370 300 390 290 400 262C414 292 450 312 520 360z" fill="#b5a778"/><path d="M0 330C200 296 330 330 400 326S700 300 800 330V360H0z" fill="#0c2a29"/>` + [-10, 100, 700, 815].map((x, i) => pino(x, 362, 1.9 + (i % 2) * .3, '#0d3632')).join('') + `<g transform="translate(400 300) rotate(-14)"><path d="M-54-20h100l-10 30h-80z" fill="#8c5a38"/><path d="M-54-20h100l-3 9h-94z" fill="#c08350"/><circle cx="-28" cy="20" r="19" fill="none" stroke="#5b3823" stroke-width="7"/><circle cx="34" cy="-36" r="19" fill="none" stroke="#5b3823" stroke-width="7"/></g>` + [[214, 268], [596, 276], [628, 250]].map(p => `<path d="M${p[0]} ${p[1]}l9 4 M${p[0] + 24} ${p[1] + 4}l9-4" stroke="#ffd34d" stroke-width="5" stroke-linecap="round"/>`).join(''),
-  molino: () => monte(230, '#2f6d6c', 10) + `<path d="M0 260C200 236 420 262 800 240V360H0z" fill="#17443f"/><path d="M330 290l16-170h108l16 170z" fill="#d6cfae"/><path d="M400 120h54l16 170h-70z" fill="#061a1e" opacity=".25"/><path d="M328 124l72-66 72 66z" fill="#a34f38"/><path d="M400 58l72 66h-72z" fill="#5f2a22"/><path d="M378 290v-44c0-26 44-26 44 0v44z" fill="#2b1a14"/><path d="M386 164h26v28h-26z" fill="#ffc36b"/><g transform="translate(400 112)" stroke="#5b3823" stroke-width="6">${[20, 110, 200, 290].map(a => `<g transform="rotate(${a})"><path d="M0 0V-104"/><path d="M4-100h26v72H4z" fill="#efe6c6" stroke="none"/><path d="M4-76h26M4-52h26" stroke-width="2.5"/></g>`).join('')}</g>` + [[250, 312], [520, 306], [575, 322]].map(p => `<path d="M${p[0]} ${p[1]}c4-22 40-24 50-2 10-2 20 4 34-6" fill="#22312f" stroke="#22312f" stroke-width="4"/><circle cx="${p[0] + 7}" cy="${p[1] - 7}" r="3" fill="#ff5d4d"/>`).join(''),
-  presa: () => `<circle cx="160" cy="86" r="34" fill="#f6e8c6"/>` + monte(200, '#2d706c', 20) + `<path d="M470 90h330v200H500z" fill="#a9b7a4"/><path d="M470 90h330v18H473z" fill="#d8dfca"/>${[560, 640, 720].map(x => `<path d="M${x} 108l6 182" stroke="#7f9384" stroke-width="5"/>`).join('')}` + agua(240, '#11484c') + casa(70, 268, 80, 34, '#4f8f80') + casa(210, 290, 90, 38, '#5da08d') + casa(350, 262, 60, 26, '#3f7d73') + `<path d="M420 330v-130l22-44 22 44v130z" fill="#6bb09b"/><path d="M442 156l22 44v130h-22z" fill="#061a1e" opacity=".3"/><path d="M432 214h20v30h-20z" fill="#0b2b2c"/>` + [0, 1, 2, 3, 4, 5].map(i => `<path d="M${560 - i * 16} ${290 + i * 12}h${130 + i * 10}v12h${-130 - i * 10}z" fill="${i % 2 ? '#7f9b86' : '#98b39b'}"/>`).join(''),
-  cripta: () => `<path d="M0 0h800v360H0z" fill="#0f2f34"/>${[0, 1, 2, 3, 4, 5].map(r => [0, 1, 2, 3, 4, 5, 6, 7].map(c => `<path d="M${c * 110 - (r % 2) * 55 + 4} ${r * 62 + 4}h102v54h-102z" fill="${(r * 3 + c * 5) % 4 ? '#17434a' : '#1d5055'}"/>`).join('')).join('')}<path d="M270 360V170a130 130 0 0 1 260 0v190z" fill="#7fae95"/><path d="M296 360V174a104 104 0 0 1 208 0v186z" fill="#8a5a34"/><path d="M400 70a104 104 0 0 1 104 104v186H400z" fill="#5c3a22"/><path d="M400 70v290" stroke="#2c1a10" stroke-width="5"/><g fill="#5f9c88">${[130, 200, 270, 340].map(y => [325, 366, 434, 475].map(x => `<circle cx="${x}" cy="${y}" r="7"/>`).join('')).join('')}</g>${campana(400, 236, .62)}<path d="M0 334H800V360H0z" fill="#1f6a68"/>${[150, 650].map(x => `<path d="M${x - 5} 200h10v50h-10z" fill="#3b2417"/><path d="M${x} 150c22 26 14 50 0 50s-22-24 0-50z" fill="#ff8a5c"/><path d="M${x} 172c10 12 7 26 0 26s-10-14 0-26z" fill="#ffe08a"/>`).join('')}`,
-  capilla: () => `<path d="M0 0h800v360H0z" fill="#4b3140"/><path d="M120 360V180C120 60 300 20 400 10C500 20 680 60 680 180V360z" fill="#7a4a48"/><path d="M340 200v-90c0-44 60-70 60-70s60 26 60 70v90z" fill="#2b5b66"/><path d="M400 40v160M340 130h120" stroke="#4b3140" stroke-width="7"/><path d="M366 88h26v36h-26zM408 88h26v36h-26z" fill="#9fdccb"/><path d="M250 270h300v26H250z" fill="#e9d8b6"/><path d="M270 296h260v64H270z" fill="#b48d76"/><path d="M400 296h130v64H400z" fill="#2b2030" opacity=".3"/><ellipse cx="400" cy="226" rx="120" ry="80" fill="#ffd08a" opacity=".22"/><path d="M390 226h20v44h-20z" fill="#fff3d6"/><path d="M400 188c14 18 9 36 0 36s-14-18 0-36z" fill="#ffb347"/>` + [[60, 300], [640, 300]].map(p => `<path d="M${p[0]} ${p[1]}h110v14h-110z" fill="#2f1f26"/><path d="M${p[0] + 8} ${p[1] + 14}h12v46h-12zM${p[0] + 90} ${p[1] + 14}h12v46h-12z" fill="#2f1f26"/>`).join(''),
-  campana: () => `<path d="M0 0h800v360H0z" fill="#0c3238"/><path d="M60 0h50v360H60zM690 0h50v360h-50z" fill="#1d5a59"/><path d="M0 40h800v26H0z" fill="#6b4328"/>${[150, 205, 260].map((q, i) => `<ellipse cx="400" cy="176" rx="${q}" ry="${q * .55}" fill="none" stroke="#9fdccb" stroke-width="3" opacity="${.42 - i * .1}"/>`).join('')}${campana(400, 226, 1.62)}<path d="M560 60V286" stroke="#d9c79a" stroke-width="6"/>` + agua(296, '#14585a') + [[596, 300], [644, 304]].map(p => `<circle cx="${p[0]}" cy="${p[1] - 58}" r="12" fill="#e7c6a3"/><path d="M${p[0] - 16} ${p[1] + 6}l6-52h20l8 52z" fill="#e9efe0"/><path d="M${p[0] - 6} ${p[1] - 40}L560 ${p[1] - 60}" stroke="#e7c6a3" stroke-width="6" stroke-linecap="round"/>`).join('') + `<g transform="translate(168 218)">${'<path d="M-40 90C-44 20-22-8 0-8S44 20 40 90z" fill="#2f7a6c"/><path d="M0-8C22-8 44 20 40 90H4z" fill="#0c3238" opacity=".45"/><circle cy="-22" r="24" fill="#9cc7ae"/><circle cx="-8" cy="-24" r="4" fill="#fff"/><circle cx="9" cy="-24" r="4" fill="#fff"/><path d="M-26-30c4-26 50-26 54 2-8-8-46-10-54-2z" fill="#1c4f45"/><path d="M34 14L76-34" stroke="#9cc7ae" stroke-width="12" stroke-linecap="round"/><path d="M66-22l18-22" stroke="#c98a4e" stroke-width="9" stroke-linecap="round"/><circle cx="90" cy="-50" r="13" fill="#c98a4e"/>'}</g>`,
-  amanecer: () => `<circle cx="400" cy="190" r="74" fill="#fff3cf"/>` + monte(220, '#cf7f62', 20) + monte(244, '#7f6a62', 0) + casa(120, 246, 60, 44, '#f3dcb8', 0) + casa(176, 250, 76, 58, '#fff0d2', 0) + casa(262, 250, 52, 40, '#e8c79f', 0) + `<path d="M560 250v-108l17-36 17 36v108z" fill="#fff0d2"/><path d="M577 106l17 36v108h-17z" fill="#8a4a3c" opacity=".35"/>` + agua(248, '#4f8f8b') + `<path d="M330 250h140l60 110H270z" fill="#ffe7b0" opacity=".5"/>`
-};
-function escena(k) { const c = esc[k] || esc.pueblo; return `<svg class="arte" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="ci-${k}" x2="0" y2="1"><stop stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="M0 0h800v360H0z" fill="url(#ci-${k})"/>${(DIB[k] || DIB.pueblo)()}</svg>`; }
-
-const cara = (piel, pelo, ropa, extra, fondo) => `<path d="M0 0h100v100H0z" fill="${fondo}"/><path d="M14 100c2-26 18-34 36-34s34 8 36 34z" fill="${ropa}"/><path d="M50 66c18 0 34 8 36 34H50z" fill="#04191b" opacity=".25"/><path d="M42 56h16v16c-4 5-12 5-16 0z" fill="${piel}"/><path d="M42 62c5 5 11 5 16 0v5c-5 4-11 4-16 0z" fill="#04191b" opacity=".25"/><path d="M30 40c0-34 40-34 40 0 0 16-10 25-20 25S30 56 30 40z" fill="${piel}"/><path d="M50 14c14 0 20 10 20 26 0 16-10 25-20 25 8-8 12-20 10-30-1-9-4-16-10-21z" fill="#04191b" opacity=".13"/><path d="M40 41v4M60 41v4" stroke="#1d1613" stroke-width="4.5" stroke-linecap="round"/><path d="M44 55c4 2.500 8 2.500 12 0" stroke="#1d1613" stroke-width="2.500" fill="none" stroke-linecap="round"/>${extra(pelo)}`;
-const HER = {
-  guerrero: () => cara('#e2ae86', '#5b3823', '#8fa7a6', p => `<path d="M26 44C22 10 78 10 74 44l-7-1c0-8-3-12-8-13H41c-5 1-8 5-8 13z" fill="#c4d3cf"/><path d="M50 18c18 0 26 10 24 26l-7-1c0-8-3-12-8-13h-9z" fill="#7f9896"/><path d="M47 6h6v26h-6z" fill="#ff8a5c"/><path d="M36 58c8 8 20 8 28 0l-3 9c-6 5-16 5-22 0z" fill="${p}"/>`, '#2f7d75'),
-  barbaro: () => cara('#8fae7c', '#241a1a', '#7a4a34', p => `<path d="M27 42c-4-34 50-34 46 0-4-10-10-15-23-15s-19 5-23 15z" fill="${p}"/><path d="M42 58l3-8 3 8zM52 58l3-8 3 8z" fill="#fff6dc"/><path d="M34 34l11 4M66 34l-11 4" stroke="#241a1a" stroke-width="4" stroke-linecap="round"/><path d="M58 24l5 24" stroke="#ff8a5c" stroke-width="5"/><path d="M10 100c0-20 12-28 26-30l-4 30zM90 100c0-20-12-28-26-30l4 30z" fill="#d6c3a0"/>`, '#a8503c'),
-  picaro: () => cara('#e8bd97', '#a14a2c', '#2b3f4a', p => `<path d="M20 74C14 10 86 10 80 74c-6-6-8-14-9-30C68 26 32 26 29 44c-1 16-3 24-9 30z" fill="#2b3f4a"/><path d="M50 26c12 0 20 6 21 18 1 16 3 24 9 30C84 24 66 20 50 20z" fill="#182830"/><path d="M34 38c4-12 18-14 28-8l6 6c-10-4-22-2-34 2z" fill="${p}"/>`, '#c9a24c'),
-  clerigo: () => cara('#d99f7c', '#e6d9c0', '#e9efe0', p => `<path d="M27 44c-4-34 50-34 46 0-6-12-12-14-23-14s-17 2-23 14z" fill="${p}"/><circle cx="26" cy="52" r="8" fill="${p}"/><circle cx="74" cy="52" r="8" fill="${p}"/><path d="M22 58h8v22h-8zM70 58h8v22h-8z" fill="${p}"/><circle cx="50" cy="84" r="8" fill="#ffc36b"/><path d="M50 78v12M44 84h12" stroke="#8a5a34" stroke-width="2.500"/>`, '#5a7fa0'),
-  mago: () => cara('#efd2b4', '#d8dfe6', '#3e4f94', p => `<path d="M30 46l-14-9 15-1zM70 46l14-9-15-1z" fill="#efd2b4"/><path d="M26 74C20 8 80 8 74 74c-6-8-6-20-7-32-10-2-18-6-22-12-4 8-8 10-12 12 0 12-1 24-7 32z" fill="${p}"/><path d="M32 34c12-5 24-5 36 0" stroke="#ffc36b" stroke-width="4" fill="none"/><circle cx="50" cy="30" r="5" fill="#ff8a5c"/>`, '#6d5a9c'),
-  bardo: () => cara('#b67f5c', '#2b1a17', '#b0425a', p => `<path d="M28 48c-6-32 48-36 44 0-4-10-8-12-14-14-8 2-20 4-30 14z" fill="${p}"/><path d="M16 26C30 14 66 8 88 20c-14 8-56 14-72 6z" fill="#2f6f6a"/><path d="M34 20c4-14 28-16 34-4z" fill="#3f8a80"/><path d="M66 14C78-4 92 2 96 8 86 6 76 10 70 18z" fill="#ff8a5c"/><path d="M44 52c4 3 8 3 12 0" stroke="${p}" stroke-width="4" fill="none"/>`, '#e0a05a')
-};
-const o = (x, y, c) => `<circle cx="${x}" cy="${y}" r="5" fill="${c}"/>`;
 const CRI = {
-  rata: `<path d="M84 74C104 60 92 44 98 34" stroke="#d99a92" stroke-width="5" fill="none"/><path d="M12 66C22 44 40 44 52 40c26-6 40 14 36 36H26C16 76 8 72 12 66z" fill="#7d7268"/><path d="M52 40c26-6 40 14 36 36H52c14-10 14-26 0-36z" fill="#04191b" opacity=".25"/><circle cx="38" cy="44" r="10" fill="#d99a92"/><circle cx="26" cy="60" r="4" fill="#ff4d3d"/><path d="M14 70l4 9 4-8z" fill="#fff"/><circle cx="11" cy="67" r="4" fill="#d99a92"/>`,
-  goblin: `<path d="M20 100c0-26 14-34 30-34s30 8 30 34z" fill="#7a4a34"/><path d="M4 32l28 6v16zM96 32l-28 6v16z" fill="#7fa14a"/><path d="M26 42c0-32 48-32 48 0 0 20-12 32-24 32S26 62 26 42z" fill="#93b856"/><path d="M50 18c18 0 24 12 24 24 0 20-12 32-24 32 14-14 14-40 0-56z" fill="#04191b" opacity=".2"/><path d="M33 42l12 4-10 5zM67 42l-12 4 10 5z" fill="#ffd34d"/><path d="M38 60h24l-4 6-4-5-4 5-4-5-4 5z" fill="#fff6dc"/><path d="M28 30c12-14 32-14 44 0l-4-14-10 4-8-12-8 12-10-4z" fill="#3b2a22"/>`,
-  esqueleto: `<path d="M26 100c0-18 8-26 24-26s24 8 24 26z" fill="#33504e"/><path d="M36 80h28M34 90h32" stroke="#efe9d2" stroke-width="5"/><path d="M24 42c0-36 52-36 52 0 0 12-6 16-8 20v12H32V62c-2-4-8-8-8-20z" fill="#efe9d2"/><path d="M50 14c18 0 26 12 26 28 0 12-6 16-8 20v12H56c8-20 8-42-6-60z" fill="#04191b" opacity=".18"/><circle cx="39" cy="44" r="8" fill="#16282a"/><circle cx="61" cy="44" r="8" fill="#16282a"/>${o(39, 45, '#7df0c8').replace('5"', '3"')}${o(61, 45, '#7df0c8').replace('5"', '3"')}<path d="M50 54l4 8h-8z" fill="#16282a"/><path d="M40 66v8M47 66v8M54 66v8M61 66v8" stroke="#16282a" stroke-width="2.500"/>`,
-  zombi: `<path d="M12 100c2-28 18-36 38-36s36 8 38 36z" fill="#5b5a6e"/><path d="M28 42c0-32 46-32 46 0 0 18-10 28-22 28S28 62 28 42z" fill="#a9b98f"/><path d="M52 18c16 0 22 12 22 24 0 18-10 28-22 28 12-14 12-38 0-52z" fill="#04191b" opacity=".2"/><circle cx="41" cy="42" r="7" fill="#fff"/><circle cx="62" cy="44" r="5" fill="#fff"/><circle cx="42" cy="43" r="2.500"/><circle cx="61" cy="45" r="2"/><path d="M40 60c8-6 16-6 22 0-6 6-16 6-22 0z" fill="#3a1f22"/><path d="M30 28c8-14 20-10 26-14 6 4 12 6 16 16-14-6-28-6-42-2z" fill="#3b3a30"/>`,
-  campanero: `<path d="M8 100c0-34 18-42 42-42s42 8 42 42z" fill="#2f7a6c"/><path d="M50 58c24 0 42 8 42 42H50z" fill="#04191b" opacity=".35"/><path d="M26 40c0-34 48-34 48 0 0 20-12 30-24 30S26 60 26 40z" fill="#9cc7ae"/><path d="M50 14c16 0 24 12 24 26 0 20-12 30-24 30 14-14 14-42 0-56z" fill="#04191b" opacity=".18"/>${o(40, 42, '#fff')}${o(60, 42, '#fff')}<path d="M43 58c4-3 10-3 14 0" stroke="#16282a" stroke-width="3" fill="none"/><path d="M24 40c0-40 54-36 52 2-4 10-2 22-8 28 2-14 0-24-6-34-10 4-22 2-30-4-2 14 2 26-4 36-6-6-2-18-4-28z" fill="#1c5247"/><path d="M80 98V50" stroke="#8a5a34" stroke-width="6"/><circle cx="80" cy="44" r="11" fill="#c98a4e"/>`,
-  lobo: `<path d="M14 100c2-26 16-36 36-36s34 10 36 36z" fill="#5d6a70"/><path d="M20 10l22 20h16l22-20 2 36-20 22-12 20-12-20-20-22z" fill="#83929a"/><path d="M50 30h8l22-20 2 36-20 22-12 20z" fill="#04191b" opacity=".25"/><path d="M32 44l12 5-9 4zM68 44l-12 5 9 4z" fill="#ffd34d"/><path d="M44 72h12l-6 9z" fill="#16282a"/>`,
-  arana: `<g stroke="#2f2836" stroke-width="6" fill="none">${[[4, 30], [2, 56], [8, 84]].map(p => `<path d="M40 56L${p[0] + 18} ${p[1] - 14}L${p[0]} ${p[1]}M60 56L${82 - p[0]} ${p[1] - 14}L${100 - p[0]} ${p[1]}"/>`).join('')}</g><ellipse cx="50" cy="38" rx="25" ry="23" fill="#51405c"/><path d="M42 24l8 9 8-9-4 22h-8z" fill="#ff8a5c"/><circle cx="50" cy="66" r="16" fill="#3d3046"/>${[[42, 64], [50, 61], [58, 64]].map(p => o(p[0], p[1], '#ff4d3d').replace('5"', '3.5"')).join('')}<path d="M44 80l3 9M56 80l-3 9" stroke="#efe9d2" stroke-width="4"/>`
+  campanero: { l: 'Siguió tocando para que los demás salieran. Nadie bajó a decirle que ya estaban todos fuera.', at: [91, 74, 38, 100], y: 24 },
+  goblin: { l: 'Te saluda porque así saludaban los dueños de los zapatos.', at: [62, 30, 71, 44], y: 25 },
+  esqueleto: { l: 'Hay un hueco vacío en la pared. Lleva un siglo intentando recordar si es el suyo.', at: [55, 41, 20, 83], y: 23 },
+  zombi: { l: 'No se la robó a nadie. Pone su nombre y le da miedo que la borre el agua.', at: [48, 63, 8, 95], y: 28 },
+  rata: { l: 'Ha aprendido a sujetar una vela. Todavía no sabe para quién.', at: [57, 22, 66, 52], y: 24 },
+  kobold: { l: 'Debajo del cráneo reza para que nadie mire debajo del cráneo.', at: [44, 18, 79, 60], y: 33 },
+  bandido: { l: 'Se quita la capucha. Debajo hay otra capucha. Ha dejado de comprobarlo.', at: [68, 47, 74, 49], y: 28 },
+  lobo: { l: 'De lejos parece un lobo. Procura que siga estando lejos.', at: [77, 69, 63, 27], y: 25 },
+  hobgoblin: { l: 'Cada mano votó a favor de la guerra.', at: [73, 78, 58, 35], y: 26 },
+  arana: { l: 'La cara duerme. Si despierta, llama a su madre con tu voz.', at: [96, 58, 82, 64], y: 41 },
+  osgo: { l: 'No ha venido a hacerte nada. Lleva todas las noches de tu vida al pie de la cama, decidiéndolo.', at: [99, 85, 70, 31], y: 33 },
+  ogro: { l: 'Se llevó el pueblo entero salvo una casa. Aún hay luz dentro. No sabe cómo pedir perdón.', at: [70, 98, 12, 90], y: 25 }
 };
-const tinte = (piel, extra) => `<path d="M12 100c2-28 18-36 38-36s36 8 38 36z" fill="#5a4334"/><path d="M26 42c0-32 48-32 48 0 0 20-12 32-24 32S26 62 26 42z" fill="${piel}"/><path d="M50 18c18 0 24 12 24 24 0 20-12 32-24 32 14-14 14-40 0-56z" fill="#04191b" opacity=".2"/><path d="M34 38l12 6M66 38l-12 6" stroke="#1d1613" stroke-width="4" stroke-linecap="round"/>${o(41, 48, '#ffe9a8').replace('5"', '4"')}${o(59, 48, '#ffe9a8').replace('5"', '4"')}<path d="M40 62h20" stroke="#1d1613" stroke-width="4" stroke-linecap="round"/>${extra}`;
-CRI.kobold = tinte('#b8603c', '<path d="M30 24L18 4l20 12zM70 24L82 4 62 16z" fill="#efe9d2"/><path d="M40 58l10 14 10-14z" fill="#8f4228"/>');
-CRI.bandido = tinte('#d9a57c', '<path d="M24 40C22 8 78 8 76 40c-10-8-42-8-52 0z" fill="#39424a"/><path d="M26 54h48c-2 14-12 22-24 22S28 68 26 54z" fill="#a8503c"/>');
-CRI.hobgoblin = tinte('#c4643c', '<path d="M22 44C18 4 82 4 78 44l-8-8H30z" fill="#6f7f86"/><path d="M46 2h8v24h-8z" fill="#ffc36b"/>');
-CRI.osgo = tinte('#8d5b3a', '<path d="M22 46C14 6 86 6 78 46l-8-14-8 6-12-12-12 12-8-6z" fill="#5b3420"/><path d="M42 64l3-8 3 8zM54 64l3-8 3 8z" fill="#fff6dc"/><path d="M12 24l16 4-6 14zM88 24l-16 4 6 14z" fill="#8d5b3a"/>');
-CRI.ogro = tinte('#b9a77a', '<path d="M38 64l4-14 4 14zM54 64l4-14 4 14z" fill="#fff6dc"/><path d="M42 18l8-14 8 14z" fill="#3b2a22"/><path d="M84 100l10-62" stroke="#6b4328" stroke-width="12" stroke-linecap="round"/>');
-const retrato = (k, m) => `<svg class="cara" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${m ? `<path d="M0 0h100v100H0z" fill="${k === 'campanero' ? '#0c3238' : '#54303a'}"/>${CRI[k] || CRI.goblin}` : (HER[k] || HER.guerrero)()}</svg>`;
-root.ARTE = { escena, retrato };
+const HER = {
+  guerrero: { l: 'Juró defender una ciudad. Ya no recuerda cuál, así que las defiende todas.', y: 25 }, barbaro: { l: 'El oso se rindió primero. Él todavía le pide permiso para quitarse el cráneo.', y: 24 },
+  picaro: { l: 'Tiene la llave de todas las puertas menos la de su casa.', y: 28 }, clerigo: { l: 'Se cegó con cera para dejar de verlo. Ahora lo oye mejor.', y: 27 },
+  mago: { l: 'El libro solo se lee con los ojos cerrados. Los tres.', y: 27 }, bardo: { l: 'La máscara sonríe desde el estreno. El público, también.', y: 25 }
+};
+const s = t => String(t).replace(/[^a-z]/g, '');
+const escena = k => { const q = ESC[k] ? k : 'pueblo'; return `<img class="arte" src="arte/escena-${q}.webp" width="1280" height="640" decoding="sync" alt="${ESC[q][0]}" data-a="ver" data-x="e-${q}">`; };
+const dato = (k, m) => m ? CRI[k] || CRI.goblin : HER[k] || HER.guerrero, ruta = (k, m) => m ? `arte/criatura-${CRI[k] ? s(k) : 'goblin'}.webp` : `arte/heroe-${HER[k] ? s(k) : 'guerrero'}.webp`;
+const retrato = (k, m, tono) => `<span class="cara t-${s(tono || 'original')}" style="background-image:url(${ruta(k, m)});background-position:50% ${dato(k, m).y - 8}%" aria-hidden="true"></span>`;
+const lamina = (k, m, tono) => `<img class="lam t-${s(tono || 'original')}" src="${ruta(k, m)}" width="600" height="840" alt="" decoding="async">`;
+root.ARTE = { escena, retrato, lamina, ESC, CRI, HER, ruta };
 })(window);
 
 </script>
@@ -3242,13 +3300,15 @@ const sano = o => typeof o === 'string' ? o.replace(/[<>"]/g, c => ({ '<': '‹'
 function recibe(n) {
   n = n && sano(n);
   if (n && st && n.rev < st.rev && n.rev > 0) return;
-  const primera = visto === null; st = n || M.partida(); st.heroes = (st.heroes || []).filter(h => M.CLS[h.cls]);
+  const primera = visto === null, habia = !!(st && st.combate); st = n || M.partida(); st.heroes = (st.heroes || []).filter(h => M.CLS[h.cls]);
   let botin = false; const v = primera ? st.nlog : visto; st.log.filter(x => x.id > v).forEach(x => {
     if (x.dice || x.dano || x.fx) cola.push(x);
     if (x.k === 'botin') { const h = M.heroe(st, x.h); if (x.todos ? mios().length : h && h.dueno === yo.id) { avisa(`${x.todos ? 'Cada uno recibe' : h.nombre + ' guarda en su mochila'}: ${x.obj}${x.q > 1 ? ' ×' + x.q : ''}`); if (h) ui.nuevos[h.id + x.obj] = 1; botin = true; } }
   });
   if (!primera && v > st.nlog) cola = []; visto = st.nlog; if (cola.length > 14) cola = cola.slice(-14);
   if (primera) { const u = [...st.log].reverse().find(x => x.dice); if (u) dado(u, true); }
+  if (st.fase === 'juego' && A.escenas[st.escena]) marca(['e-' + A.escenas[st.escena].arte]);
+  if (st.combate) { const ks = [...new Set(st.combate.mon.map(m => m.k))].filter(k => M.MON[k]); marca(ks.map(k => 'c-' + k)); if (!primera && !habia && !ui.ed) aparece(ks); }
   let baja = false; const t = M.turnoDe(st), c = st.combate, clave = t ? c.ronda + '-' + c.i + '-' + t.id : '';
   if (clave !== turnoVisto) { ui.sel = null; ui.mm = null; turnoVisto = clave; if (t && t.dueno === yo.id) { mio = t.id; baja = true; if (!primera) { avisa(`¡Te toca, ${t.nombre}!`); FX.evento('turno', true); ui.tab = 'mesa'; try { navigator.vibrate(120); } catch {} } } }
   if (botin) FX.evento('botin', true); pinta(); saca();
@@ -3288,19 +3348,96 @@ const chips = x => Object.keys(COND).filter(k => x.cond[k]).map(k => `<span clas
 function ficha(x, o) {
   o = o || {}; const h = !!x.cls, t = M.turnoDe(st) === x, num = h || soyDm();
   const sub = h ? (x.muerto ? 'Muerto' : x.hp === 0 ? (x.muerte && x.muerte.ok ? 'Inconsciente y estable' : `Inconsciente: ${x.muerte ? `${x.muerte.e} éxitos, ${x.muerte.f} fallos` : ''}`) : `${x.hp} de ${x.max} PG · ${st.combate ? x.pos === 'del' ? 'delante' : 'detrás' : M.CLS[x.cls].n}`) : num ? `${x.hp} de ${x.max} PG · CA ${M.MON[x.k].ca}` : x.hp === 0 ? 'Derrotado' : x.hp === x.max ? 'Ileso' : x.hp > x.max / 2 ? 'Herido' : 'Muy malherido';
-  return `<${o.a ? `button data-a="${o.a}" data-x="${e(x.id)}"` : 'div'} data-q="${e(x.id)}" class="mini${t ? ' toca' : ''}${o.obj ? ' obj' : ''}${x.hp === 0 || x.muerto ? ' ko' : ''}">${R.retrato(h ? x.cls : x.k, !h)}<span><b>${e(x.nombre)}${o.tag ? ' ' + o.tag : ''}</b><small>${sub}</small>${o.pro ? `<span class="pro">${o.pro}</span>` : ''}${vida(x)}${chips(x)}</span></${o.a ? 'button' : 'div'}>`;
+  return `<${o.a ? `button data-a="${o.a}" data-x="${e(x.id)}"` : 'div'} data-q="${e(x.id)}" class="mini${o.carta ? ' carta' : ''}${t ? ' toca' : ''}${o.obj ? ' obj' : ''}${x.hp === 0 || x.muerto ? ' ko' : ''}">${R.retrato(h ? x.arte || x.cls : x.k, !h, x.tono)}<span><b>${e(x.nombre)}${o.tag ? ' ' + o.tag : ''}</b><small>${sub}</small>${o.pro ? `<span class="pro">${o.pro}</span>` : ''}${vida(x)}${chips(x)}</span></${o.a ? 'button' : 'div'}>`;
 }
 const linea = x => { if (x.txt) return `<div class="${e(x.k)}">${e(x.txt)}</div>`; const p = explica(x); return `<div><b>${e(x.de)}: ${e(x.acto)}.</b> ${e(p[0])}<b>${e(p[1] + p[2])}</b>${e(p[3])}</div>`; };
 const diario = n => `<div class="diario">${[...st.log].reverse().slice(0, n).map(linea).join('') || '<div class="sub">Aún no ha pasado nada.</div>'}</div>`;
 const prob = (n, ven) => { let p = Math.min(.95, Math.max(.05, (21 - n) / 20)); if (ven) p = 1 - (1 - p) ** 2; return Math.round(p * 100); };
 const pie = `<p class="pie">Esta obra incluye material del System Reference Document 5.1 («SRD 5.1») de Wizards of the Coast LLC, disponible en <a href="https://dnd.wizards.com/resources/systems-reference-document">dnd.wizards.com</a>, con licencia <a href="https://creativecommons.org/licenses/by/4.0/legalcode">Creative Commons Atribución 4.0</a>. Traducido y simplificado. La aventura es original. No es un producto oficial.</p>`;
 
+// ---- tus personajes, creador y cartas (se inserta dentro de app.js)
+const misDis = () => (lee('mesa-heroes', []) || []).map(d => { const D = M.diseno(d); return D && Object.assign(D, { id: String(d.id) }); }).filter(Boolean);
+const nomDis = d => d.nombre || M.CLS[d.cls].ej;
+function tusHeroes(suelto) {
+  const L = misDis();
+  return `<div class="fila"><h2 class="cre">Tus personajes</h2><button class="${L.length ? 'gris' : 'pri'}" data-a="editor">Crear personaje</button></div>${L.length ? `<div class="rej">${L.map(d => `<div class="cla">${R.lamina(d.arte, false, d.tono)}<span><b>${e(nomDis(d))}</b><small>${M.RAZA[d.raza].n}, ${M.CLS[d.cls].n}</small><span class="fila">${suelto ? '' : `<button class="pri" data-a="lleva" data-x="${e(d.id)}">Jugar</button>`}<button class="gris" data-a="editor" data-x="${e(d.id)}">Editar</button></span></span></div>`).join('')}</div>` : '<p class="sub">Créalos con calma: se quedan en este aparato y puedes llevarlos a cualquier sala.</p>'}`;
+}
+const PASOS = [['clase', 'Clase'], ['raza', 'Raza'], ['stats', 'Características'], ['hab', 'Pasado'], ['asp', 'Aspecto'], ['his', 'Historia']];
+const PERD = ['Un hermano que bajó a por agua.', 'La cara de mi madre. Recuerdo la voz.', 'Una casa. Sigo teniendo la llave.', 'Tres días enteros del invierno pasado.', 'El nombre que me pusieron.', 'La costumbre de dormir a oscuras.'];
+const MIED = ['Que me llamen desde otra habitación cuando estoy a solas.', 'Las puertas que se abren hacia dentro.', 'Que la culpa fuera mía.', 'Los pozos con la tapa puesta.', 'Que alguien me recuerde mejor que yo.', 'El silencio justo después de las campanas.'];
+const TON = { original: 'Original', ceniza: 'Ceniza', sangre: 'Sangre', musgo: 'Musgo', abismo: 'Abismo', oro: 'Oro' };
+const nuevoDis = c => { const d = { cls: c, raza: M.CLS[c].rz, pasado: 'desertor', base: M.CLS[c].base.slice(), sk: [], arte: c, tono: 'original', nombre: '', perdida: '', miedo: '' }; d.sk = M.sugeridas(d); return d; };
+function vEditor() {
+  const d = ui.ed, D = M.diseno(d), C = M.CLS[d.cls], Z = M.RAZA[D.raza], k = ui.paso, nom = Object.values(M.AB), total = d.base.map((v, i) => v + Z.st[i]), quedan = 27 - M.puntos(d.base);
+  const H = { cls: d.cls, raza: D.raza, st: total, cond: {}, inv: {} };
+  const op = (a, x, on, b, t) => `<button class="op${on ? ' sel' : ''}" data-a="${a}" data-x="${x}" aria-pressed="${!!on}"><b>${b}</b><small>${t}</small></button>`;
+  const V = {
+    clase: () => `<div class="ops">${Object.keys(M.CLS).map(c => op('edCls', c, c === d.cls, M.CLS[c].n, `${M.CLS[c].facil}. ${M.CLS[c].lema}`)).join('')}</div>`,
+    raza: () => `<div class="ops">${Object.keys(M.RAZA).map(r => { const q = M.RAZA[r]; return op('edSet', 'raza:' + r, r === D.raza, q.n, `${q.d} ${q.st.every(v => v === 1) ? '+1 a todas las características' : q.st.map((v, i) => v ? `+${v} ${nom[i]}` : '').filter(Boolean).join(', ')}.`); }).join('')}</div>`,
+    stats: () => `<p>Te quedan <b class="oro">${quedan}</b> de 27 puntos. Los marcados son los que más usa un ${C.n.toLowerCase()}. Subir de 13 cuesta el doble.</p><div class="reparto">${nom.map((n, i) => `<div class="${C.base[i] > 13 ? 'clave' : ''}"><b>${n}</b><span class="mas"><button data-a="edSt" data-x="${i}" data-y="-1" aria-label="Bajar ${n}" ${d.base[i] < 9 ? 'disabled' : ''}>−</button><b>${total[i]}</b><button data-a="edSt" data-x="${i}" data-y="1" aria-label="Subir ${n}" ${d.base[i] > 14 || M.COSTE[d.base[i] + 1] - M.COSTE[d.base[i]] > quedan ? 'disabled' : ''}>+</button></span><small>Bono ${M.signo(M.mod(total[i]))}${Z.st[i] ? `, incluye +${Z.st[i]} por raza` : ''}</small></div>`).join('')}</div><button class="gris" data-a="edRec">Usar el reparto recomendado</button>`,
+    hab: () => `<p>¿Quién eras antes? Tu pasado te da dos habilidades y un objeto.</p><div class="ops">${Object.keys(M.PASADO).map(p => { const P = M.PASADO[p]; return op('edSet', 'pasado:' + p, p === D.pasado, P.n, `${P.d} Sabes ${P.sk.map(q => M.SK[q][0]).join(' y ')}. Llevas: ${P.o.toLowerCase()}.`); }).join('')}</div><h3>Elige ${C.nsk} habilidades más</h3><p class="sub">Llevas ${D.sk.length} de ${C.nsk}. Para cambiar una, quítala antes.</p><div class="hab">${D.posibles.map(q => { const on = D.sk.includes(q); return `<button class="${on ? 'buena' : ''}" data-a="edSk" data-x="${q}" aria-pressed="${on}" ${!on && D.sk.length >= C.nsk ? 'disabled' : ''}><span>${M.SK[q][0]}</span><b>${on ? 'Sí' : ''}</b></button>`; }).join('')}</div>`,
+    asp: () => `<h3>Retrato</h3><div class="rej tres">${M.ARTES.map(a => `<button class="cla" data-a="edSet" data-x="arte:${a}" aria-pressed="${a === D.arte}" aria-label="Retrato de ${M.CLS[a].n}">${R.lamina(a, false, D.tono)}</button>`).join('')}</div><h3>Tono</h3><div class="ops tonos">${M.TONOS.map(t => `<button class="op${t === D.tono ? ' sel' : ''}" data-a="edSet" data-x="tono:${t}" aria-pressed="${t === D.tono}">${R.retrato(D.arte, false, t)}<b>${TON[t]}</b></button>`).join('')}</div>`,
+    his: () => `<label>Nombre<input id="edNombre" maxlength="20" placeholder="${C.ej}" autocomplete="off"></label><label>¿Qué has perdido?<textarea id="edPerdida" rows="2" maxlength="120"></textarea></label><button class="gris" data-a="edAzar" data-x="perdida">Sugerir algo perdido</button><label>¿A qué tienes miedo?<textarea id="edMiedo" rows="2" maxlength="120"></textarea></label><button class="gris" data-a="edAzar" data-x="miedo">Sugerir un miedo</button><small>Quien haga de máster puede leerlo en la pestaña Grupo. Úsalo en la historia.</small>`
+  };
+  const i = PASOS.findIndex(p => p[0] === k), aviso = (quedan > 0 ? `Te sobran ${quedan} puntos de características. ` : '') + (D.sk.length < C.nsk ? `Te faltan habilidades por elegir: llevas ${D.sk.length} de ${C.nsk}.` : '');
+  return `<div class="editor"><aside class="lat">${R.lamina(D.arte, false, D.tono)}<div><h2>${e(nomDis(d))}</h2><span class="sub">${Z.n}, ${C.n}<br>${M.vidaMax(H, 1)} puntos de golpe, CA ${M.ca(H)}</span></div></aside><section class="pan"><h1>${d.id ? 'Editar personaje' : 'Crear personaje'}</h1><div class="pasos">${PASOS.map(p => `<button data-a="edPaso" data-x="${p[0]}" aria-current="${p[0] === k ? 'step' : 'false'}">${p[1]}</button>`).join('')}</div>${V[k]()}
+  ${i === 5 && aviso ? `<div class="guia">${aviso}</div>` : ''}<div class="fila pieed"><button class="gris" data-a="${i ? 'edPaso' : 'edSal'}" data-x="${i ? PASOS[i - 1][0] : ''}">${i ? 'Atrás' : 'Cancelar'}</button>${i < 5 ? `<button class="gris" data-a="edGuarda">Guardar ya</button><button class="pri cre" data-a="edPaso" data-x="${PASOS[i + 1][0]}">Siguiente: ${PASOS[i + 1][1].toLowerCase()}</button>` : '<button class="pri cre" data-a="edGuarda">Guardar personaje</button>'}</div>${d.id ? `<button class="gris" data-a="edBorra">${ui.borraEd ? 'Pulsa otra vez para borrarlo' : 'Borrar personaje'}</button>` : ''}</section></div>`;
+}
+const recoge = () => { if (ui.ed && $('edNombre')) { ui.ed.nombre = $('edNombre').value.trim(); ui.ed.perdida = $('edPerdida').value.trim(); ui.ed.miedo = $('edMiedo').value.trim(); } };
+const rellena = () => { if (ui.ed && $('edNombre')) { $('edNombre').value = ui.ed.nombre || ''; $('edPerdida').value = ui.ed.perdida || ''; $('edMiedo').value = ui.ed.miedo || ''; } };
+function repinta() { if (st) { pinta(); rellena(); } else if (ui.ed || ui.fuera) { $('app').innerHTML = ui.ed ? vEditor() : vCartas(); rellena(); } else portada(); }
+
+// ---- cartas para mirar
+const vistas = () => lee('mesa-vistas', {}) || {}, ORD = () => Object.keys(R.CRI).map(k => 'c-' + k).concat(Object.keys(R.HER).map(k => 'h-' + k), Object.keys(R.ESC).map(k => 'e-' + k));
+const conoce = id => id[0] === 'h' || id === 'e-pueblo' || !!vistas()[id] || !!vistas().todo;
+function marca(ids) { const v = vistas(), n = ids.filter(i => !v[i]); if (n.length) { n.forEach(i => v[i] = 1); pon('mesa-vistas', v); } }
+const carta = id => { const t = id[0], k = id.slice(2); return t === 'e' ? { n: R.ESC[k][0], l: R.ESC[k][1], img: `arte/escena-${k}.webp` } : { n: t === 'c' ? M.MON[k].n : M.CLS[k].n, l: (t === 'c' ? R.CRI : R.HER)[k].l, at: t === 'c' && R.CRI[k].at, img: R.ruta(k, t === 'c') }; };
+function vCartas() {
+  const G = (t, tit, sub) => `<h2>${tit}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}<div class="gal ${t}">${ORD().filter(i => i[0] === t).map(i => { const c = carta(i), v = conoce(i); return `<button class="naipe${v ? '' : ' tapada'}" data-a="ver" data-x="${i}" ${v ? '' : 'disabled'}><img src="${c.img}" loading="lazy" alt="" width="${t === 'e' ? 1280 : 600}" height="${t === 'e' ? 640 : 840}"><b>${v ? c.n : 'Aún no la habéis visto'}</b></button>`; }).join('')}</div>`;
+  return `<section class="pan"><div class="fila"><h1 class="cre">Las cartas</h1>${ORD().some(i => !conoce(i)) ? '<button class="gris" data-a="todas">Descubrirlas todas</button>' : ''}${ui.fuera ? '<button class="gris" data-a="edSal">Volver</button>' : ''}</div><p class="sub">Toca una y quédate un rato.</p>${G('c', 'Criaturas', 'Se descubren al encontrarlas.')}${G('h', 'Héroes')}${G('e', 'Lugares')}</section>`;
+}
+function abreCarta(id) {
+  let v = $('visor'); if (!v) { ui.volver = document.activeElement; v = document.createElement('div'); v.id = 'visor'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', 'Carta'); document.body.append(v); }
+  const c = carta(id), L = ORD().filter(i => conoce(i) || i === id), i = L.indexOf(id);
+  v.className = id[0] === 'e' ? 'ancha' : '';
+  v.innerHTML = `<div class="marco"><div class="vent"><img src="${c.img}" alt="${e(c.n)}"></div><div class="leyenda"><h2>${c.n}</h2><p>${c.l}</p>${c.at ? `<div class="punt">${['Miedo', 'Fuerza', 'Astucia', 'Pena'].map((n, q) => `<span><small>${n}</small><i><u style="width:${c.at[q]}%"></u></i><b>${c.at[q]}</b></span>`).join('')}</div>` : ''}<div class="fila"><button class="gris" data-a="ver" data-x="${L[(i + L.length - 1) % L.length]}">Anterior</button><button class="gris" data-a="ver" data-x="${L[(i + 1) % L.length]}">Siguiente</button><button class="pri" data-a="cierraVisor">Cerrar</button></div></div></div>`;
+  v.querySelector('.pri').focus({ preventScroll: true });
+}
+function cierraVisor() { const v = $('visor'); if (v) v.remove(); if (ui.volver && ui.volver.isConnected) ui.volver.focus({ preventScroll: true }); ui.volver = null; }
+function teclaVisor(ev) {
+  const v = $('visor'); if (!v) return false; const b = v.querySelectorAll('[data-a=ver]');
+  if (ev.key === 'Escape') cierraVisor(); else if (ev.key === 'ArrowLeft') b[0].click(); else if (ev.key === 'ArrowRight') b[1].click();
+  else if (ev.key === 'Tab') { const q = [...v.querySelectorAll('button')], i = q.indexOf(document.activeElement); ev.preventDefault(); q[(i + (ev.shiftKey ? q.length - 1 : 1)) % q.length].focus(); }
+  return true;
+}
+function aparece(ks) { // presenta a los enemigos al empezar el combate
+  document.querySelectorAll('.presenta').forEach(n => n.remove()); const d = document.createElement('div'); d.className = 'presenta';
+  d.innerHTML = ks.slice(0, 3).map(k => `<figure><img src="${R.ruta(k, true)}" alt=""><figcaption>${M.MON[k].n}</figcaption></figure>`).join(''); document.body.append(d); setTimeout(() => d.remove(), 2900);
+}
+const ACC_CREADOR = {
+  editor(x) { const d = x && misDis().find(q => q.id === x); ui.ed = d ? { id: d.id, cls: d.cls, raza: d.raza, pasado: d.pasado, base: d.base.slice(), sk: d.sk.slice(), arte: d.arte, tono: d.tono, nombre: d.nombre, perdida: d.perdida, miedo: d.miedo } : nuevoDis('guerrero'); ui.paso = 'clase'; ui.borraEd = 0; repinta(); scrollTo(0, 0); },
+  edPaso(x) { recoge(); ui.paso = x; ui.borraEd = 0; repinta(); scrollTo(0, 0); }, edSal() { ui.ed = null; ui.fuera = 0; repinta(); scrollTo(0, 0); },
+  edCls(x) { const v = ui.ed, n = nuevoDis(x); ['id', 'pasado', 'nombre', 'perdida', 'miedo', 'tono'].forEach(k => { if (v[k] !== undefined) n[k] = v[k]; }); n.sk = M.sugeridas(n); ui.ed = n; repinta(); },
+  edSet(x) { const [k, v] = x.split(':'); ui.ed[k] = v; if (k === 'raza' || k === 'pasado') ui.ed.sk = M.diseno(ui.ed).sk; repinta(); },
+  edSt(x, y) { const i = +x, n = ui.ed.base.slice(); n[i] += +y; if (n[i] < 8 || n[i] > 15 || M.puntos(n) > 27) return; ui.ed.base = n; repinta(); }, edRec() { ui.ed.base = M.CLS[ui.ed.cls].base.slice(); repinta(); },
+  edSk(x) { const s = M.diseno(ui.ed).sk; ui.ed.sk = s.includes(x) ? s.filter(q => q !== x) : s.concat(x).slice(0, M.CLS[ui.ed.cls].nsk); repinta(); },
+  edAzar(x) { recoge(); const o = (x === 'miedo' ? MIED : PERD).filter(t => t !== ui.ed[x]); ui.ed[x] = o[Math.floor(Math.random() * o.length)]; repinta(); },
+  edGuarda() {
+    recoge(); const L = misDis(), d = Object.assign({}, ui.ed, { id: ui.ed.id || 'p' + Date.now().toString(36) }), i = L.findIndex(q => q.id === d.id); if (i < 0) L.push(d); else L[i] = d;
+    pon('mesa-heroes', L.map(({ fijas, posibles, ...q }) => q)); if (!misDis().some(q => q.id === d.id)) return avisa('Este navegador no deja guardar datos. Prueba fuera del modo privado.');
+    ui.ed = null; repinta(); scrollTo(0, 0); avisa(`${nomDis(d)} queda guardado en este aparato.`);
+  },
+  edBorra() { if (!ui.borraEd) { recoge(); ui.borraEd = 1; repinta(); return; } pon('mesa-heroes', misDis().filter(q => q.id !== ui.ed.id)); ui.ed = null; ui.borraEd = 0; repinta(); },
+  lleva(x) { const d = misDis().find(q => q.id === x); if (d) crea(d.cls, nomDis(d), Object.assign({}, d, { nombre: nomDis(d) })); },
+  ver(x) { abreCarta(x); }, cierraVisor, todas() { marca(['todo']); repinta(); }, galeria() { ui.fuera = 1; repinta(); scrollTo(0, 0); }
+};
+
 // ---- vistas
 function vInicio() {
   const g = st.heroes.map(h => { const m = h.dueno === yo.id; return `<div class="fila">${`<div class="cre">${ficha(h, { tag: m ? '(tuyo)' : '' })}</div>`}<button class="gris" data-a="${m ? 'quita' : 'toma'}" data-x="${h.id}">${m ? 'Quitar' : 'Llevarlo yo'}</button></div>`; }).join('');
   const C = ui.cls && M.CLS[ui.cls];
-  return `<section class="lienzo portada">${R.escena('pueblo')}<div class="tit"><h1>${A.titulo}</h1><p style="margin:6px 0 0">Una aventura para quien no ha jugado nunca. Elegid héroe y la mesa hace las cuentas.</p></div></section>
-  <div class="dos"><section class="pan"><h2>Elige tu héroe</h2><div class="rej">${Object.keys(M.CLS).map(k => { const c = M.CLS[k]; return `<button class="cla" data-a="cls" data-x="${k}" aria-pressed="${ui.cls === k}">${R.retrato(k)}<span><b>${c.n}</b><small>${c.facil}. ${c.lema}</small></span></button>`; }).join('')}</div>
+  return `<section class="lienzo portada">${R.escena('pueblo')}<div class="tit"><h1>${A.titulo}</h1><p style="margin:6px 0 0">Terror para quien no ha jugado nunca. Elegid héroe y la mesa hace las cuentas.</p></div></section>
+  <div class="dos"><section class="pan">${tusHeroes()}<h2>Héroes listos</h2><div class="rej">${Object.keys(M.CLS).map(k => { const c = M.CLS[k]; return `<button class="cla" data-a="cls" data-x="${k}" aria-pressed="${ui.cls === k}">${R.lamina(k)}<span><b>${c.n}</b><small>${c.facil}. ${c.lema}</small></span></button>`; }).join('')}</div>
   ${C ? `<div class="fila" id="nuevoHeroe"><label class="cre">Nombre de tu ${C.n.toLowerCase()} (${C.raza.toLowerCase()})<input id="nombre" maxlength="20" placeholder="${C.ej}" autocomplete="off"></label><button class="pri" style="align-self:end" data-a="crea">Unirme al grupo</button></div>` : ''}</section>
   <aside class="pan"><h2>El grupo</h2>${g || '<p class="sub">Todavía no hay nadie. Con dos héroes ya podéis empezar; tres o cuatro es lo ideal.</p>'}
   <h3>¿Quién narra?</h3><div class="fila"><button class="cre ${st.dm ? 'gris' : 'pri'}" data-a="sinDm">La app</button><button class="cre ${soyDm() ? 'pri' : 'gris'}" data-a="dm">${st.dm && !soyDm() ? 'Quitarle el puesto al máster' : 'Yo hago de máster'}</button></div>
@@ -3326,7 +3463,7 @@ function vEscena() {
   <div class="dos"><section class="pan">${rel.length ? `<div class="relato">${rel.map(x => `<p>${e(x.txt)}</p>`).join('')}</div>` : ''}
   ${lector ? (dm ? '<small>Lee esto en voz alta</small>' : '') + `<div>${E.txt.map(t => `<p>${t}</p>`).join('')}</div>` : `<p class="sub">${e(st.dm.nombre)} está narrando. Di en voz alta qué quiere hacer tu héroe; si hace falta tirar, el botón aparecerá aquí.</p>`}
   ${dm ? `<div class="guia"><b>Para ti:</b> ${E.dm}</div>` : ''}
-  ${fin ? '<h2>Fin</h2><p>Habéis callado la campana. Si alguien se ha picado, que haga de máster en la próxima: en su pestaña puede montar combates y pedir tiradas a su gusto.</p><div class="fila"><button data-a="escaramuza">Una pelea más</button><button class="gris" data-a="tab" data-x="grupo">Ver el diario completo</button></div>' : lector ? `<h3>${dm ? 'Qué puede pasar' : '¿Qué hacéis?'}</h3>${ops}` : ''}
+  ${fin ? '<h2>Fin</h2><p>Habéis callado la campana. Esta noche nadie bajará al agua. Si queréis seguir, quien haga de máster puede montar combates y pedir tiradas desde su pestaña.</p><div class="fila"><button data-a="escaramuza">Una pelea más</button><button class="gris" data-a="tab" data-x="grupo">Ver el diario completo</button></div>' : lector ? `<h3>${dm ? 'Qué puede pasar' : '¿Qué hacéis?'}</h3>${ops}` : ''}
   ${!st.dm && !h ? '<div class="guia">Este móvil no lleva a ningún héroe. En Grupo puedes tomar uno o crear otro.</div>' : ''}</section>
   <aside class="pan"><h3>El grupo</h3>${st.heroes.map(q => ficha(q, { a: q.dueno === yo.id ? 'activa' : '', tag: h === q && !dm ? '(tú)' : '' })).join('')}</aside></div>`;
 }
@@ -3341,12 +3478,12 @@ function vCombate() {
     const cd = st.heroes.find(x => x.hp === 0 && !x.muerto && !(x.muerte && x.muerte.ok));
     const pista = sel ? `Elige objetivo para <b>${sel.o.n}</b>.` : cd ? `<b>${e(cd.nombre)} está en el suelo.</b> Cúralo con un conjuro o una poción antes de que falle tres tiradas.` : c.turno.ac ? 'Tienes <b>una acción</b>, <b>una adicional</b> y puedes <b>cambiar de línea</b>. Lo normal: atacar.' : O.some(x => x.o.tipo === 'adicional' && !x.no) ? 'Ya has actuado. Te queda la <b>acción adicional</b>, si quieres.' : 'No te queda nada importante: <b>termina el turno</b>.';
     acc = `<div class="fila"><h2 class="cre">Tu turno, ${e(t.nombre)}</h2><button class="${c.turno.ac ? 'gris' : 'pri'}" data-a="finTurno" data-x="${t.id}">Terminar turno</button></div><div class="guia">${pista}</div>
-    ${sel ? `<div class="ops">${objs.map(x => ficha(x, { a: 'objetivo', obj: 1, pro: x.k ? M.pronostico(st, t, sel.o, x) : '' })).join('')}</div><button class="gris" data-a="nosel">Cancelar</button>` : q('accion', 'Acción', c.turno.ac ? 'Una por turno.' : 'Gastada.') + q('adicional', 'Acción adicional', c.turno.ad ? 'Rápida, además de la acción.' : 'Gastada.') + q('libre', 'Gratis', 'No gasta nada.')}`;
+    ${sel ? `<div class="ops">${objs.map(x => ficha(x, { a: 'objetivo', obj: 1, carta: x.k, pro: x.k ? M.pronostico(st, t, sel.o, x) : '' })).join('')}</div><button class="gris" data-a="nosel">Cancelar</button>` : q('accion', 'Acción', c.turno.ac ? 'Una por turno.' : 'Gastada.') + q('adicional', 'Acción adicional', c.turno.ad ? 'Rápida, además de la acción.' : 'Gastada.') + q('libre', 'Gratis', 'No gasta nada.')}`;
   } else if (t && !t.cls) acc = dm ? turnoDm(t) : `<h2>Turno de ${e(t.nombre)}</h2><p class="sub">Lo mueve el máster.</p>`;
   else if (t) acc = `<h2>Turno de ${e(t.nombre)}</h2><p class="sub">Lo está jugando otro móvil. Si no está, puedes llevarlo tú.</p><button class="gris" data-a="toma" data-x="${t.id}">Jugar yo con ${e(t.nombre)}</button>`;
   const ord = c.orden.map(o => M.quien(st, o.id)).filter(x => x && !x.muerto && (x.cls || x.hp > 0));
   return `<section class="pan"><div class="fila"><h2 class="cre">${e(c.titulo)}</h2><span class="sub">Ronda ${c.ronda}</span></div><small>Orden: ${ord.map(x => x === t ? `<b style="color:var(--cobre)">${e(x.nombre)}</b>` : e(x.nombre)).join(' → ')}</small>
-  <div class="pelea">${c.mon.map(x => ficha(x)).join('')}</div><div class="pelea">${st.heroes.map(x => ficha(x)).join('')}</div></section>
+  <div class="pelea malos">${c.mon.map(x => ficha(x, { carta: 1 })).join('')}</div><div class="pelea">${st.heroes.map(x => ficha(x)).join('')}</div></section>
   <div class="dos"><section class="pan" id="acciones">${acc}</section><aside class="pan"><div class="fila"><h3 class="cre">Diario</h3><button class="gris" data-a="deshaz" ${st.ant ? '' : 'disabled'}>Deshacer</button></div>${diario(16)}</aside></div>`;
 }
 function boton({ o, no }, h) {
@@ -3360,24 +3497,25 @@ function turnoDm(m) {
 }
 function vFicha() {
   const h = activo(); if (!h) return `<section class="pan"><h2>Sin héroe</h2><p>Este móvil no lleva a ningún personaje.</p><button class="pri" data-a="tab" data-x="grupo">Ir al grupo</button></section>`;
-  const C = M.CLS[h.cls], otros = st.heroes.filter(x => x !== h && !x.muerto), cs = st.combate, tr = !cs;
+  const C = M.CLS[h.cls], P = M.PASADO[h.pasado], otros = st.heroes.filter(x => x !== h && !x.muerto), cs = st.combate, tr = !cs;
   const obj = (k, n, d, q) => `<div class="obj${ui.nuevos[h.id + n] ? ' nuevo' : ''}"><span><b>${e(n)}${q > 1 ? ' ×' + q : ''}</b>${d ? `<br><small>${e(d)}</small>` : ''}</span>${otros.length ? `<select data-pasa="${e(k)}" aria-label="Dar ${e(n)} a otro"><option value="">Dárselo a…</option>${otros.map(o => `<option value="${o.id}">${e(o.nombre)}</option>`).join('')}</select>` : ''}</div>`;
   const cosas = Object.keys(M.OBJ).filter(k => h.inv[k] > 0).map(k => obj(k, M.OBJ[k].n, M.OBJ[k].d, h.inv[k])).join('') + (h.cosas || []).map(c => obj('*' + c.n, c.n, '', c.q)).join('');
   const sel = tr && ui.sel ? M.opciones(st, h).find(q => q.o.id === ui.sel && !q.no) : null;
   return `${mios().length > 1 ? `<div class="fila">${mios().map(x => `<button class="${x === h ? 'pri' : 'gris'}" data-a="activa" data-x="${x.id}">${e(x.nombre)}</button>`).join('')}</div>` : ''}
-  <div class="dos"><section class="pan"><div class="fila"><div style="width:104px">${R.retrato(h.cls)}</div><div class="cre"><h1>${e(h.nombre)}</h1><span class="sub">${C.raza}, ${C.n} de nivel ${h.lvl}</span>${vida(h)}${chips(h)}</div></div>
+  <div class="dos"><section class="pan"><div class="cabe">${R.lamina(h.arte || h.cls, false, h.tono)}<div><h1>${e(h.nombre)}</h1><span class="sub">${M.RAZA[M.raza(h)].n}, ${C.n} de nivel ${h.lvl}${P ? '. ' + P.n : ''}</span>${vida(h)}${chips(h)}</div></div>
+  ${h.perdida || h.miedo ? `<div class="relato">${h.perdida ? `<p><b>Ha perdido:</b> ${e(h.perdida)}</p>` : ''}${h.miedo ? `<p><b>Teme:</b> ${e(h.miedo)}</p>` : ''}</div>` : ''}<p class="sub">${M.RAZA[M.raza(h)].d}</p>
   <div class="num"><div><b>${h.hp}/${h.max}</b><small>Puntos de golpe</small></div><div><b>${M.ca(h)}</b><small>CA (defensa)</small></div><div><b>${h.oro}</b><small>Monedas de oro</small></div><div><b>${C.sl ? h.slots + '/' + C.sl[h.lvl - 1] : h.dg}</b><small>${C.sl ? 'Espacios de conjuro' : 'Dados de golpe'}</small></div></div>
   <div class="num seis">${Object.keys(M.AB).map(a => `<div><b>${M.signo(M.ab(h, a))}</b><small>${M.AB[a]}</small></div>`).join('')}</div>
   <h2>Mochila</h2>${cosas || '<p class="sub">Vacía. Lo que encontréis se guarda aquí solo.</p>'}</section>
   <section class="pan"><h2>Lo que sabe hacer</h2>${sel ? `<div class="guia">¿A quién? <b>${sel.o.n}</b></div>${M.objetivos(st, h, sel.o).map(x => ficha(x, { a: 'objetivo', obj: 1 })).join('')}<button class="gris" data-a="nosel">Cancelar</button>` : ''}
   ${(tr ? M.opciones(st, h) : []).map(x => boton(x, h)).join('')}
-  <details id="d-todas" ${tr ? '' : 'open'}><summary>En combate</summary>${C.op.concat(h.lvl > 1 ? C.op2 : []).map(k => { const o = M.OP[k]; return `<p><b>${o.n}</b> <small>(${o.tipo === 'accion' ? 'acción' : o.tipo === 'adicional' ? 'acción adicional' : 'gratis'}${o.con ? ', gasta espacio' : ''})</small><br>${o.txt}</p>`; }).join('')}</details>
+  <details id="d-todas" ${tr ? '' : 'open'}><summary>En combate</summary>${C.op.concat(h.lvl > 1 ? C.op2 : [], M.RAZA[M.raza(h)].op || []).map(k => { const o = M.OP[k]; return `<p><b>${o.n}</b> <small>(${o.tipo === 'accion' ? 'acción' : o.tipo === 'adicional' ? 'acción adicional' : 'gratis'}${o.con ? ', gasta espacio' : ''})</small><br>${o.txt}</p>`; }).join('')}</details>
   ${h.cls === 'mago' ? `<button class="gris" data-a="escudo" data-x="${h.id}">Escudo automático: ${h.autoEscudo === false ? 'no' : 'sí'}</button><small>Gasta un espacio cuando un golpe te daría y +5 a la CA lo evita.</small>` : ''}
-  <h3>Tirar una habilidad</h3><div class="hab">${Object.keys(M.SK).map(k => `<button class="${C.sk.includes(k) ? 'buena' : ''}" data-a="hab" data-x="${k}"><span>${M.SK[k][0]}</span><b>${M.signo(M.bonHab(h, k))}</b></button>`).join('')}</div></section></div>`;
+  <h3>Tirar una habilidad</h3><div class="hab">${Object.keys(M.SK).map(k => `<button class="${M.sabe(h, k) ? 'buena' : ''}" data-a="hab" data-x="${k}"><span>${M.SK[k][0]}</span><b>${M.signo(M.bonHab(h, k))}</b></button>`).join('')}</div></section></div>`;
 }
 function vGrupo() {
-  return `<div class="dos"><section class="pan"><h2>El grupo</h2>${st.heroes.map(h => `<div class="fila"><div class="cre">${ficha(h, { tag: h.dueno === yo.id ? '(tuyo)' : '' })}</div>${h.dueno === yo.id ? '' : `<button class="gris" data-a="toma" data-x="${h.id}">Llevarlo yo</button>`}</div>`).join('')}
-  ${st.combate ? '' : `<details id="d-otro"><summary>Añadir otro héroe</summary><div class="fila"><label class="cre">Clase<select id="otraCls">${Object.keys(M.CLS).map(k => `<option value="${k}">${M.CLS[k].n}</option>`).join('')}</select></label><label class="cre">Nombre<input id="otroNom" maxlength="20" autocomplete="off"></label><button class="pri" style="align-self:end" data-a="creaOtro">Añadir</button></div><p></p></details><button data-a="corto">Descanso corto</button><small>Una hora: gastáis un dado de golpe para curaros y vuelven algunas habilidades.</small>`}
+  return `<div class="dos"><section class="pan"><h2>El grupo</h2>${st.heroes.map(h => `<div class="fila"><div class="cre">${ficha(h, { tag: h.dueno === yo.id ? '(tuyo)' : '' })}</div>${h.dueno === yo.id ? '' : `<button class="gris" data-a="toma" data-x="${h.id}">Llevarlo yo</button>`}${h.perdida || h.miedo ? `<small style="flex:1 0 100%">${h.perdida ? `Ha perdido: ${e(h.perdida)} ` : ''}${h.miedo ? `Teme: ${e(h.miedo)}` : ''}</small>` : ''}</div>`).join('')}
+  ${st.combate ? '' : `<details id="d-otro"><summary>Añadir otro héroe</summary><div class="fila"><label class="cre">Clase<select id="otraCls">${Object.keys(M.CLS).map(k => `<option value="${k}">${M.CLS[k].n}</option>`).join('')}</select></label><label class="cre">Nombre<input id="otroNom" maxlength="20" autocomplete="off"></label><button class="pri" style="align-self:end" data-a="creaOtro">Añadir</button></div>${misDis().length ? `<p style="margin-top:12px">O uno de los tuyos:</p><div class="fila">${misDis().map(d => `<button class="gris" data-a="lleva" data-x="${e(d.id)}">${e(nomDis(d))}</button>`).join('')}</div>` : ''}<p></p></details><button data-a="corto">Descanso corto</button><small>Una hora: gastáis un dado de golpe para curaros y vuelven algunas habilidades.</small>`}
   <h3>Dados sueltos</h3><div class="fila">${[4, 6, 8, 10, 12, 20, 100].map(n => `<button data-a="suelto" data-x="${n}">d${n}</button>`).join('')}</div>
   ${salaHtml()}<h3>Mesa</h3><button class="gris" data-a="deshaz" ${st.ant ? '' : 'disabled'}>Deshacer la última acción</button>${soyDm() ? '' : `<button class="gris" data-a="dm">${st.dm ? 'Relevar al máster' : 'Hacer yo de máster'}</button>`}<button class="gris" data-a="borra">${ui.borrar ? 'Pulsa otra vez: se borra todo' : 'Empezar de cero'}</button></section>
   <section class="pan"><h2>Diario</h2>${diario(90)}</section></div>`;
@@ -3405,30 +3543,31 @@ function vMaster() {
   <button class="gris" data-a="sinDm">Dejar de ser máster</button></section></div>`;
 }
 function pinta() {
-  if (!st) return; const app = $('app'), act = document.activeElement, foco = act && app.contains(act) ? { id: act.id, s: act.selectionStart, a: act.dataset.a, x: act.dataset.x, y: act.dataset.y } : null, val = {}, ab = {};
+  if (!st) return; if (ui.ed) { if (ui.paso === 'his') recoge(); } const app = $('app'), act = document.activeElement, foco = act && app.contains(act) ? { id: act.id, s: act.selectionStart, a: act.dataset.a, x: act.dataset.x, y: act.dataset.y } : null, val = {}, ab = {};
   app.querySelectorAll('input[id],textarea[id],select[id]').forEach(i => val[i.id] = i.value); app.querySelectorAll('details[id]').forEach(d => ab[d.id] = d.open); Object.assign(ui.f, val);
   const juego = st.fase === 'juego' || st.combate; if (ui.tab === 'master' && !soyDm()) ui.tab = 'mesa';
-  app.innerHTML = !juego ? vInicio() : ui.tab === 'ficha' ? vFicha() : ui.tab === 'grupo' ? vGrupo() : ui.tab === 'reglas' ? vReglas() : ui.tab === 'master' ? vMaster() : st.combate ? vCombate() : vEscena();
+  app.innerHTML = ui.ed ? vEditor() : ui.fuera ? vCartas() : !juego ? vInicio() : ui.tab === 'cartas' ? vCartas() : ui.tab === 'ficha' ? vFicha() : ui.tab === 'grupo' ? vGrupo() : ui.tab === 'reglas' ? vReglas() : ui.tab === 'master' ? vMaster() : st.combate ? vCombate() : vEscena();
   app.querySelectorAll('input[id],textarea[id],select[id]').forEach(i => { if (ui.f[i.id] != null && i.id !== 'salta') { const p = i.value; i.value = ui.f[i.id]; if (i.tagName === 'SELECT' && i.selectedIndex < 0) i.value = p; } });
   app.querySelectorAll('details[id]').forEach(d => { if (d.id in ab) d.open = ab[d.id]; });
   if (foco) { const n = foco.id ? $(foco.id) : [...app.querySelectorAll('[data-a]')].find(b => b.dataset.a === foco.a && b.dataset.x === foco.x && b.dataset.y === foco.y); if (n) { n.focus({ preventScroll: true }); if (foco.id && foco.s != null) try { n.setSelectionRange(foco.s, foco.s); } catch {} } }
-  const nav = $('nav'); nav.hidden = !juego; const N = Object.keys(ui.nuevos).length;
-  const am = st.combate && !st.combate.fin ? 'combate' : juego && st.escena ? A.escenas[st.escena].arte : 'pueblo'; FX.ambiente(am, app.querySelector('.lienzo') ? (st.combate ? st.combate.fin === 'gana' ? 'amanecer' : 'cripta' : am) : null);
+  const nav = $('nav'); nav.hidden = !juego || !!ui.ed; const N = Object.keys(ui.nuevos).length;
+  const am = st.combate && !st.combate.fin ? 'combate' : juego && st.escena ? A.escenas[st.escena].arte : 'pueblo'; FX.ambiente(am, !ui.ed && app.querySelector('.lienzo') ? (st.combate ? st.combate.fin === 'gana' ? 'amanecer' : 'cripta' : am) : null);
   const clave = (juego ? st.escena : 'i') + !!st.combate; if (clave !== ui.clave) { ui.clave = clave; app.classList.remove('entra'); void app.offsetWidth; app.classList.add('entra'); }
-  nav.innerHTML = [['mesa', st.combate ? 'Combate' : 'Aventura'], ['ficha', N ? `Ficha (${N})` : 'Ficha'], ['grupo', 'Grupo'], ['reglas', 'Reglas']].concat(soyDm() ? [['master', 'Máster']] : []).map(t => `<button data-a="tab" data-x="${t[0]}" aria-current="${ui.tab === t[0]}">${t[1]}</button>`).join('');
+  nav.innerHTML = [['mesa', st.combate ? 'Combate' : 'Aventura'], ['ficha', N ? `Ficha (${N})` : 'Ficha'], ['grupo', 'Grupo'], ['cartas', 'Cartas'], ['reglas', 'Reglas']].concat(soyDm() ? [['master', 'Máster']] : []).map(t => `<button data-a="tab" data-x="${t[0]}" aria-current="${ui.tab === t[0]}">${t[1]}</button>`).join('');
 }
 
 // ---- acciones
 const limpiaCampo = (...k) => k.forEach(i => { ui.f[i] = ''; if ($(i)) $(i).value = ''; });
 const V = i => ($(i) ? $(i).value : '').trim();
-function crea(c, n) { return haz(s => { const h = M.crear(s, c, n, yo.id); mio = h.id; }); }
+function crea(c, n, d) { return haz(s => { const h = M.crear(s, c, n, yo.id, d); mio = h.id; }); }
 const ACC = {
+  ...ACC_CREADOR,
   crearSala() { entra(SALA.nuevoCod(), true); }, unirse() { const c = SALA.limpiaCod($('cod').value); if (c.length !== 6) return avisa('El código tiene seis letras o números.'); entra(c, false); }, solo() { quitaSala(); modo = 'local'; almacen = enLocal; ponModo('todo'); enLocal.escucha(recibe); },
   cede() { entra(sala.cod, false); },
   releva() { const c = sala.cod, s = sala.x.estado(); if (!s) return; sala.x.cierra(); almacen = null; entra(c, true, s); }, salir() { quitaSala(); pon('mesa-sala', null); location.hash = ''; location.reload(); },
   copia() { const u = enlace(); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => avisa('Enlace copiado.'), () => avisa(u)); },
   dadoSig() { if (cola.length) { clearTimeout(reloj); reloj = 0; saca(); } },
-  tab(x) { if (ui.tab === 'ficha' && x !== 'ficha') ui.nuevos = {}; ui.tab = x; ui.sel = null; pinta(); scrollTo(0, 0); },
+  tab(x) { ui.fuera = 0; if (ui.tab === 'ficha' && x !== 'ficha') ui.nuevos = {}; ui.tab = x; ui.sel = null; pinta(); scrollTo(0, 0); },
   cls(x) { ui.cls = x; pinta(); const n = $('nuevoHeroe'); if (n) n.scrollIntoView({ block: 'center', behavior: 'smooth' }); },
   crea() { const c = ui.cls, n = V('nombre'); ui.cls = null; limpiaCampo('nombre'); crea(c, n); },
   creaOtro() { const c = V('otraCls'), n = V('otroNom'); limpiaCampo('otroNom'); crea(c, n); },
@@ -3494,12 +3633,13 @@ document.addEventListener('visibilitychange', () => { if (sala) vela(); });
 function portada() {
   const ant = lee('mesa-sala', null), hay = ant && ant.cod;
   FX.ambiente('pueblo', 'pueblo');
-  $('app').innerHTML = `<section class="lienzo portada">${R.escena('pueblo')}<div class="tit"><h1>Mesa de Valdehondo</h1><p style="margin:6px 0 0">Rol para jugar juntos, cada uno con su móvil. Los dados, las cuentas y la mochila los lleva la mesa.</p></div></section>
+  $('app').innerHTML = `<section class="lienzo portada">${R.escena('pueblo')}<div class="tit"><h1>Mesa de Valdehondo</h1><p style="margin:6px 0 0">Rol de terror para jugar juntos, cada uno con su móvil. Los dados y las cuentas los lleva la mesa.</p></div></section>
   <div class="dos"><section class="pan"><h2>Crear una sala</h2><p>Hazlo en un solo aparato, mejor el que se quede enchufado. Los demás entran con el código.</p><button class="pri" data-a="crearSala">Crear sala</button>${hay ? `<button class="gris" data-a="volver">Volver a la sala ${SALA.limpiaCod(ant.cod)}</button>` : ''}</section>
-  <section class="pan"><h2>Entrar en una sala</h2><label>Código de seis caracteres<input id="cod" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="pri" data-a="unirse">Entrar</button><button class="gris" data-a="solo">Jugar con un solo aparato</button></section></div>${pie}`;
+  <section class="pan"><h2>Entrar en una sala</h2><label>Código de seis caracteres<input id="cod" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="pri" data-a="unirse">Entrar</button><button class="gris" data-a="solo">Jugar con un solo aparato</button></section></div>
+  <div class="dos"><section class="pan">${tusHeroes(1)}</section><section class="pan"><h2>Las cartas</h2><div class="abanico">${['arana', 'osgo', 'ogro'].map(k => R.lamina(k, true)).join('')}</div><button class="gris" data-a="galeria">Mirar las cartas</button></section></div>${pie}`;
 }
 ACC.volver = () => { const a = lee('mesa-sala', null); entra(SALA.limpiaCod(a.cod), a.dueno); };
-document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'cod') ACC.unirse(); });
+document.addEventListener('keydown', ev => { if (teclaVisor(ev)) return; if (ev.key === 'Enter' && ev.target.id === 'cod') ACC.unirse(); });
 { const s = lee('mesa-son', null); if (s) FX.pon(s.m, s.v); ponModo(); if (!s) pon('mesa-son', null);
   const h = SALA.limpiaCod(location.hash), a = lee('mesa-sala', null); if (h.length === 6) entra(h, !!(a && a.dueno && a.cod === h)); else portada(); }
 addEventListener('hashchange', () => { const h = SALA.limpiaCod(location.hash); if (h.length === 6 && (!sala || sala.cod !== h)) entra(h, false); });

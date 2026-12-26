@@ -114,9 +114,10 @@ details{background:var(--hondo);border-radius:12px;padding:4px 14px}summary{curs
 .hists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}.hist{padding:0;overflow:hidden;background:var(--hondo);border:1px solid var(--linea);display:grid;align-content:start}.hist img{width:100%;height:auto;aspect-ratio:2;object-fit:cover;display:block}.hist>span{display:grid;gap:4px;padding:12px 14px}.hist b{font:600 26px/1.05 "Grenze Gotisch",serif}.hist[aria-pressed=true]{outline:4px solid var(--cobre)}.llega{border:2px solid var(--patina)}
 .cas{display:grid;gap:12px}.ops.chicas{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.fallo{border:2px solid var(--cobre)}.aviso2{background:var(--hondo);border:1px solid var(--linea);border-radius:8px;padding:10px 12px}.chip.baja{background:#5a1a14}.chip.sube{background:#4a3a14}.diario .castigo{color:var(--mal)}
 .tresc{display:grid;gap:22px}@media(min-width:900px){.tresc{grid-template-columns:repeat(3,minmax(0,1fr))}}.tresc>div{display:grid;gap:8px;align-content:start}.aj{border-bottom:1px solid #3a2c1e;padding-bottom:6px;flex-wrap:nowrap}.aj .mas b{min-width:36px;font-size:19px}#personajes .cabe{margin-bottom:6px}
+.voz{margin:4px 0 10px}.voz:empty{display:none}.fr{border-radius:4px;transition:background .25s,color .25s}.fr.lee{background:#6b4a1c;color:#fff3dc;box-shadow:0 0 0 3px #6b4a1c}#pvoz{display:grid;gap:8px}#pvoz label:not(:first-child){display:grid;gap:4px}#pvoz input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--cobre);flex:none}#pson{max-height:calc(100dvh - 160px);overflow:auto}#pson>b{margin-top:4px}
 </style>
 <button id="bson" type="button" class="mudo" aria-label="Sonido" aria-expanded="false" aria-controls="pson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="o" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="x" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button>
-<div id="pson" hidden><b>Sonido en este aparato</b><label><input type="radio" name="son" value="todo" id="s1">Todo, con ambiente</label><label><input type="radio" name="son" value="mias" id="s2">Solo mis tiradas</label><label><input type="radio" name="son" value="nada" id="s3">Nada</label><label>Volumen<input type="range" id="vol" min="0" max="1" step="0.05"></label><small>Si estáis juntos, poned «Todo» solo en uno, mejor con un altavoz.</small><button class="pri" id="psonok" type="button">Listo</button></div>
+<div id="pson" hidden><b>Sonido en este aparato</b><label><input type="radio" name="son" value="todo" id="s1">Todo, con ambiente</label><label><input type="radio" name="son" value="mias" id="s2">Solo mis tiradas</label><label><input type="radio" name="son" value="nada" id="s3">Nada</label><label>Volumen<input type="range" id="vol" min="0" max="1" step="0.05"></label><small>Si estáis juntos, poned «Todo» solo en uno, mejor con un altavoz.</small><b>Narrador</b><div id="pvoz"></div><button class="pri" id="psonok" type="button">Listo</button></div>
 <div id="red" role="alert" hidden></div>
 <main id="app"><div class="carga"><h1>Mesa de Valdehondo</h1><p class="sub" style="margin:12px auto">Preparando la mesa…</p></div></main>
 <nav id="nav" hidden></nav>
@@ -3522,6 +3523,7 @@ const suena = (k, mia, ret) => { if (!cx || cx.state !== 'running' || modo === '
 const deTipo = (t, acto) => /arco|jabalina|ballesta|honda/i.test(acto) ? 'flecha' : { fuego: 'fuego', radiante: 'radiante', trueno: 'trueno', necrótico: 'sombra', 'psíquico': 'sombra', veneno: 'sombra', fuerza: 'magia', contundente: 'golpe', cura: 'cura', 'puntos de sueño': 'sueno' }[t] || 'espada';
 window.EFECTOS = {
   abre, SON, monta, leeModo: () => modo, leeVol: () => vol, pon(m, v) { if (m) modo = m; if (v != null) { vol = v; if (FX_g) FX_g.gain.value = v; } suenaAmb(); },
+  agacha(si) { if (cx && amB) { amB.gain.cancelScheduledValues(cx.currentTime); amB.gain.setTargetAtTime(si ? .14 : .5, cx.currentTime, .3); } },
   ambiente(k, dibuja) { ambPide = k; suenaAmb(); const n = dibuja ? TA[dibuja] : null; if (n !== tipoA) { tipoA = n; lluvia = []; } if (n && !quieto()) arr(); },
   tirada(x, mia) { // x: entrada del diario. El dado rueda ~0,55 s y luego se ve el resultado
     const hay = x.v != null, ret = hay ? .55 : 0; if (hay) suena('dado', mia);
@@ -3655,7 +3657,7 @@ function recibe(n) {
   if (st.combate) { const ks = [...new Set(st.combate.mon.map(m => m.k))].filter(k => M.MON[k]); marca(ks.map(k => 'c-' + k)); if (!primera && !habia && !ui.ed) aparece(ks); }
   let baja = false; const t = M.turnoDe(st), c = st.combate, clave = t ? c.ronda + '-' + c.i + '-' + t.id : '';
   if (clave !== turnoVisto) { ui.sel = null; ui.mm = null; ui.libre = 0; ui.pre = null; turnoVisto = clave; if (t && t.dueno === yo.id) { mio = t.id; baja = true; if (!primera) { avisa(`¡Te toca, ${t.nombre}!`); FX.evento('turno', true); ui.tab = 'mesa'; try { navigator.vibrate(120); } catch {} } } }
-  if (botin) FX.evento('botin', true); pinta(); saca();
+  if (botin) FX.evento('botin', true); pinta(); saca(); vozTras(st.log.filter(x => x.id > v), primera, habia);
   if (baja && $('acciones')) $('acciones').scrollIntoView({ block: 'start' });
 }
 
@@ -3880,6 +3882,62 @@ const ACC_GM = {
 };
 document.addEventListener('change', ev => { if (ev.target.id === 'casQ') pinta(); });
 
+// ---- narrador: lee la historia con la voz del propio aparato
+const SY = window.speechSynthesis, CV = () => lee('mesa-voz', null) || {}, VOZ = { cola: [], ult: null, frase: '', gen: 0, habla: false, prep: 0, u: null };
+const frases = t => (String(t).match(/[^.!?…]+[.!?…]+[»”")\]]*\s*|[^.!?…]+$/g) || [String(t)]).reduce((L, f) => { if (/[\p{L}\d]/u.test(f) || !L.length) L.push(f); else L[L.length - 1] += f; return L; }, []);
+const conFrases = t => frases(t).map(f => `<span class="fr">${f}</span>`).join('');
+const NATUR = /natural|neural|google|premium|enhanced|mejorad|siri/i;
+const voces = () => (SY ? SY.getVoices() : []).filter(v => /^es([-_]|$)/i.test(v.lang)).map(v => [v, (NATUR.test(v.name) ? 4 : 0) + (/^es[-_]ES/i.test(v.lang) ? 3 : 0) + (v.default ? 1 : 0)]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+const sinVoz = () => !SY || (SY.getVoices().length > 0 && !voces().length);
+// solo narra uno: el que creó la sala o el único aparato, salvo que se cambie a mano
+const narraAqui = () => { const c = CV(); return c.on != null ? !!c.on : modo === 'local' || !!(sala && sala.rol === 'anfitrion'); };
+function vozCalla() { VOZ.gen++; VOZ.cola = []; VOZ.habla = false; VOZ.frase = ''; clearTimeout(VOZ.prep); VOZ.prep = 0; clearTimeout(VOZ.guar); if (SY) SY.cancel(); FX.agacha(false); vozMarca(); }
+function vozDi(L, sigue) { // L: párrafos
+  if (sinVoz() || !L.length) return; const F = L.flatMap(frases).map(f => f.trim()).filter(Boolean); if (sigue && (VOZ.habla || VOZ.prep)) { VOZ.cola.push(...F); return; }
+  vozCalla(); VOZ.ult = L; VOZ.cola = F; const g = VOZ.gen; // antes de hablar, que terminen de rodar los dados
+  const va = () => { if (g !== VOZ.gen) return; if (reloj || cola.length) { VOZ.prep = setTimeout(va, 250); return; } VOZ.prep = 0; VOZ.habla = true; FX.agacha(true); vozSig(g); }; VOZ.prep = setTimeout(va, 120); vozMarca();
+}
+function vozSig(g) {
+  if (g !== VOZ.gen) return; clearTimeout(VOZ.guar); const f = VOZ.cola.shift(); if (!f) { VOZ.habla = false; VOZ.frase = ''; FX.agacha(false); vozMarca(); return; }
+  const c = CV(), u = VOZ.u = new SpeechSynthesisUtterance(f.replace(/[«»“”"]/g, '')), V = voces(), v = V.find(x => x.voiceURI === c.voz) || V[0]; if (v) u.voice = v; u.lang = v ? v.lang : 'es-ES'; u.rate = c.vel || .92; u.pitch = .8; u.volume = Math.min(1, .4 + FX.leeVol());
+  let ya = 0; const fin = () => { if (!ya) { ya = 1; vozSig(g); } }; u.onend = fin; u.onerror = ev => { if (ev.error === 'not-allowed' && g === VOZ.gen) return vozCalla(); fin(); };
+  VOZ.guar = setTimeout(() => { if (!ya && g === VOZ.gen) { SY.cancel(); fin(); } }, 6000 + f.length * 160); // algún navegador se olvida de avisar
+  VOZ.frase = f; SY.speak(u); vozMarca();
+}
+function vozMarca() {
+  let hecho = 0; document.querySelectorAll('.fr').forEach(n => { const on = !hecho && !!VOZ.frase && n.textContent.trim() === VOZ.frase; n.classList.toggle('lee', on); if (on) hecho = 1; });
+  const b = $('voz'), k = vozBarra(); if (b && b.dataset.k !== k) { b.dataset.k = k; b.innerHTML = k; }
+}
+const vozEscena = () => { const E = st && A.escenas[st.escena]; return E ? [...E.txt, ...(st.flags.fin ? [A.cierre] : [])] : []; };
+function vozBarra() {
+  if (sinVoz()) return ''; if (VOZ.habla || VOZ.prep) return '<button data-a="vozPara">Parar la voz</button>';
+  return `<button class="gris" data-a="vozEsc">${soyDm() ? 'Que lo lea la app' : 'Escuchar la escena'}</button>${VOZ.ult && !soyDm() ? '<button class="gris" data-a="vozRep">Repetir lo último</button>' : ''}`;
+}
+const vVoz = () => { const k = vozBarra(); return `<div class="fila voz" id="voz">${k}</div>`; };
+let vozVisto = '', vozFin = 0;
+function vozTras(nuevos, primera, habia) { // tras cada cambio: qué hay de nuevo que contar
+  const c = st.combate, cla = st.fase === 'juego' && st.escena ? st.hist + '/' + st.escena : '', cambia = cla !== vozVisto, acaba = !!(c && c.fin) && !vozFin, fin = !!(st.flags && st.flags.fin);
+  if (!c || !c.fin) vozFin = 0; else vozFin = 1; const finNuevo = fin && !VOZ.fin; VOZ.fin = fin; if (!c) vozVisto = cla;
+  if (primera) return; if (st.dm || !narraAqui()) { if ((cambia && !c) || (st.dm && !soyDm())) vozCalla(); return; }
+  const L = habia && c ? [] : nuevos.filter(x => x.k === 'relato' && !st.heroes.some(h => x.txt.startsWith(h.nombre + ': «'))).map(x => x.txt);
+  if (acaba) L.push(c.fin === 'gana' ? '¡Victoria!' : 'Habéis caído. Nadie queda en pie.');
+  if (cla && cambia && !c) L.push(...A.escenas[st.escena].txt); if (finNuevo && !c) L.push(A.cierre);
+  if (L.length) vozDi(L, !cambia && !c && nuevos.some(x => /llega a la aldea|paga \d/.test(x.txt || ''))); else if (cambia || (c && !habia)) vozCalla();
+}
+function vozPanel() { // dentro del panel de sonido
+  const p = $('pvoz'), V = voces(), c = CV(); if (!SY) { p.innerHTML = '<small>Este navegador no tiene voz para narrar.</small>'; return; }
+  if (sinVoz()) { p.innerHTML = '<small>Este aparato no tiene ninguna voz en español. Puedes instalarla en sus ajustes de voz o usar otro aparato.</small>'; return; }
+  const cual = V.find(x => x.voiceURI === c.voz) || V[0];
+  p.innerHTML = `<label><input type="checkbox" id="vozOn" ${narraAqui() ? 'checked' : ''}>Este aparato lee la historia</label><label>Voz<select id="vozCual">${V.length ? V.map(v => `<option value="${e(v.voiceURI)}" ${v === cual ? 'selected' : ''}>${e(v.name.replace(/^Microsoft |^Google /, m => m))}</option>`).join('') : '<option value="">La del aparato</option>'}</select></label><label>Velocidad<select id="vozVel">${[[.8, 'Lenta'], [.92, 'Normal'], [1.1, 'Rápida']].map(o => `<option value="${o[0]}" ${o[0] === (c.vel || .92) ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></label><button class="gris" type="button" data-a="vozProba">Probar la voz</button><small>Enciéndela solo en uno. Narra cuando no hay máster.</small>`;
+}
+const ACC_VOZ = {
+  vozPara: vozCalla, vozEsc() { vozDi(vozEscena()); }, vozRep() { if (VOZ.ult) vozDi(VOZ.ult); },
+  vozProba() { const u = VOZ.ult; vozDi(['La campana suena una vez. Debajo del agua, alguien contesta.']); VOZ.ult = u; }
+};
+if (SY) { SY.addEventListener && SY.addEventListener('voiceschanged', () => { if (st) vozMarca(); if (!$('pson').hidden) vozPanel(); }); addEventListener('pagehide', () => SY.cancel());
+  document.addEventListener('click', function abre() { document.removeEventListener('click', abre, true); if (!SY.speaking) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; SY.speak(u); } }, true); } // iPhone solo deja hablar si la primera vez es con un toque
+document.addEventListener('change', ev => { const t = ev.target, c = CV(); if (t.id === 'vozOn') { c.on = t.checked; pon('mesa-voz', c); if (!t.checked) vozCalla(); } if (t.id === 'vozCual') { c.voz = t.value; pon('mesa-voz', c); } if (t.id === 'vozVel') { c.vel = +t.value; pon('mesa-voz', c); } });
+
 // ---- vistas
 function vInicio() {
   const g = st.heroes.map(h => { const m = h.dueno === yo.id; return `<div class="fila">${`<div class="cre">${ficha(h, { tag: m ? '(tuyo)' : '' })}</div>`}<button class="gris" data-a="${m ? 'quita' : 'toma'}" data-x="${h.id}">${m ? 'Quitar' : 'Llevarlo yo'}</button></div>`; }).join('');
@@ -3908,10 +3966,10 @@ function vEscena() {
   }).join('');
   const fin = st.flags.fin;
   return `<section class="lienzo">${R.escena(E.arte)}<div class="tit"><h1>${E.titulo}</h1></div></section>${vFallo()}${vIdeas()}${pedidas()}${E.llegada ? vLlegada() : ''}
-  <div class="dos"><section class="pan">${rel.length ? `<div class="relato">${rel.map(x => `<p>${e(x.txt)}</p>`).join('')}</div>` : ''}
-  ${lector ? (dm ? '<small>Lee esto en voz alta</small>' : '') + `<div>${E.txt.map(t => `<p>${t}</p>`).join('')}</div>` : `<p class="sub">${e(st.dm.nombre)} está narrando. Di en voz alta qué quiere hacer tu héroe; si hace falta tirar, el botón aparecerá aquí.</p>${vTienda(E, h)}`}
+  <div class="dos"><section class="pan">${rel.length ? `<div class="relato">${rel.map(x => `<p>${conFrases(e(x.txt))}</p>`).join('')}</div>` : ''}
+  ${lector ? (dm ? '<small>Lee esto en voz alta</small>' : '') + vVoz() + `<div>${E.txt.map(t => `<p>${conFrases(t)}</p>`).join('')}</div>` : `<p class="sub">${e(st.dm.nombre)} está narrando. Di en voz alta qué quiere hacer tu héroe; si hace falta tirar, el botón aparecerá aquí.</p>${vTienda(E, h)}`}
   ${dm ? `<div class="guia"><b>Para ti:</b> ${E.dm}</div>` : ''}
-  ${fin ? '<h2>Fin</h2><p>${A.cierre}</p><div class="fila"><button class="pri" data-a="otra">Elegir otra historia</button><button data-a="escaramuza">Una pelea más</button><button class="gris" data-a="tab" data-x="grupo">Ver el diario completo</button></div>' : lector ? `<h3>${dm ? 'Qué puede pasar' : '¿Qué hacéis?'}</h3>${st.premio ? vPremio() : ui.libre && dm ? vLibreDm() : ui.libre && h ? vLibre(h) : ops + (dm ? boteMaster() : boteLibre(h))}` : st.premio ? vPremio() : !fin && h ? (ui.libre ? vLibre(h) : boteLibre(h)) : ''}
+  ${fin ? '<h2>Fin</h2><p>${conFrases(A.cierre)}</p><div class="fila"><button class="pri" data-a="otra">Elegir otra historia</button><button data-a="escaramuza">Una pelea más</button><button class="gris" data-a="tab" data-x="grupo">Ver el diario completo</button></div>' : lector ? `<h3>${dm ? 'Qué puede pasar' : '¿Qué hacéis?'}</h3>${st.premio ? vPremio() : ui.libre && dm ? vLibreDm() : ui.libre && h ? vLibre(h) : ops + (dm ? boteMaster() : boteLibre(h))}` : st.premio ? vPremio() : !fin && h ? (ui.libre ? vLibre(h) : boteLibre(h)) : ''}
   ${!st.dm && !h ? '<div class="guia">Este móvil no lleva a ningún héroe. En Grupo puedes tomar uno o crear otro.</div>' : ''}</section>
   <aside class="pan"><h3>El grupo</h3>${st.heroes.map(q => ficha(q, { a: q.dueno === yo.id ? 'activa' : '', tag: h === q && !dm ? '(tú)' : '' })).join('')}</aside></div>`;
 }
@@ -3999,9 +4057,9 @@ function pinta() {
   app.querySelectorAll('input[id],textarea[id],select[id]').forEach(i => { if (ui.f[i.id] != null && i.id !== 'salta') { const p = i.value; i.value = ui.f[i.id]; if (i.tagName === 'SELECT' && i.selectedIndex < 0) i.value = p; } });
   app.querySelectorAll('details[id]').forEach(d => { if (d.id in ab) d.open = ab[d.id]; });
   if (foco) { const n = foco.id ? $(foco.id) : [...app.querySelectorAll('[data-a]')].find(b => b.dataset.a === foco.a && b.dataset.x === foco.x && b.dataset.y === foco.y); if (n) { n.focus({ preventScroll: true }); if (foco.id && foco.s != null) try { n.setSelectionRange(foco.s, foco.s); } catch {} } }
-  ponNota(); const nav = $('nav'); nav.hidden = !juego || !!ui.ed; const N = Object.keys(ui.nuevos).length;
+  ponNota(); vozMarca(); const nav = $('nav'); nav.hidden = !juego || !!ui.ed; const N = Object.keys(ui.nuevos).length;
   const am = st.combate && !st.combate.fin ? 'combate' : juego && st.escena ? A.escenas[st.escena].arte : 'pueblo'; FX.ambiente(am, !ui.ed && app.querySelector('.lienzo') ? (st.combate ? st.combate.fin === 'gana' ? 'amanecer' : 'cripta' : am) : null);
-  const clave = (juego ? st.escena : 'i') + !!st.combate; if (clave !== ui.clave) { ui.clave = clave; app.classList.remove('entra'); void app.offsetWidth; app.classList.add('entra'); }
+  const clave = (juego ? st.escena : 'i') + !!st.combate; if (clave !== ui.clave) { if (ui.clave && ui.tab === 'mesa' && !st.combate) scrollTo(0, 0); ui.clave = clave; app.classList.remove('entra'); void app.offsetWidth; app.classList.add('entra'); }
   nav.innerHTML = [['mesa', st.combate ? 'Combate' : 'Aventura'], ['ficha', N ? `Ficha (${N})` : 'Ficha'], ['grupo', 'Grupo'], ['cartas', 'Cartas'], ['reglas', 'Reglas']].concat(soyDm() ? [['master', 'Máster']] : []).map(t => `<button data-a="tab" data-x="${t[0]}" aria-current="${ui.tab === t[0]}">${t[1]}</button>`).join('');
 }
 
@@ -4010,7 +4068,7 @@ const limpiaCampo = (...k) => k.forEach(i => { ui.f[i] = ''; if ($(i)) $(i).valu
 const V = i => ($(i) ? $(i).value : '').trim();
 function crea(c, n, d) { return haz(s => { const h = M.crear(s, c, n, yo.id, d); mio = h.id; }); }
 const ACC = {
-  ...ACC_CREADOR, ...ACC_LIBRE, ...ACC_HIST, ...ACC_GM,
+  ...ACC_CREADOR, ...ACC_LIBRE, ...ACC_HIST, ...ACC_GM, ...ACC_VOZ,
   crearSala() { entra(SALA.nuevoCod(), true); }, unirse() { const c = SALA.limpiaCod($('cod').value); if (c.length !== 6) return avisa('El código tiene seis letras o números.'); entra(c, false); }, solo() { quitaSala(); modo = 'local'; almacen = enLocal; ponModo('todo'); enLocal.escucha(recibe); },
   cede() { entra(sala.cod, false); },
   releva() { const c = sala.cod, s = sala.x.estado(); if (!s) return; sala.x.cierra(); almacen = null; entra(c, true, s); }, salir() { quitaSala(); pon('mesa-sala', null); location.hash = ''; location.reload(); },
@@ -4058,8 +4116,8 @@ document.addEventListener('change', ev => { const t = ev.target; if (t.dataset.p
 
 // ---- sonido
 function ponModo(m, v) { FX.pon(m, v); pon('mesa-son', { m: FX.leeModo(), v: FX.leeVol(), elegido: 1 }); document.querySelectorAll('[name=son]').forEach(r => r.checked = r.value === FX.leeModo()); $('vol').value = FX.leeVol(); $('bson').classList.toggle('mudo', FX.leeModo() === 'nada'); }
-$('bson').addEventListener('click', () => { FX.abre(); const p = $('pson'); p.hidden = !p.hidden; $('bson').setAttribute('aria-expanded', !p.hidden); });
-$('pson').addEventListener('input', ev => { FX.abre(); if (ev.target.name === 'son') ponModo(ev.target.value); if (ev.target.id === 'vol') ponModo(null, +ev.target.value); });
+$('bson').addEventListener('click', () => { FX.abre(); const p = $('pson'); p.hidden = !p.hidden; vozPanel(); $('bson').setAttribute('aria-expanded', !p.hidden); });
+$('pson').addEventListener('input', ev => { FX.abre(); if (ev.target.name === 'son') { ponModo(ev.target.value); if (ev.target.value === 'nada') { pon('mesa-voz', { ...CV(), on: false }); vozCalla(); vozPanel(); } } if (ev.target.id === 'vol') ponModo(null, +ev.target.value); });
 $('psonok').addEventListener('click', () => { $('pson').hidden = true; });
 
 // ---- salas

@@ -109,6 +109,8 @@ details{background:var(--hondo);border-radius:12px;padding:4px 14px}summary{curs
 @keyframes pres{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}@keyframes surge{from{transform:perspective(900px) rotateY(80deg) scale(.8);filter:brightness(0)}}
 @media(max-width:480px){nav button{font-size:15px;padding:8px 2px}.rej{grid-template-columns:repeat(2,minmax(0,1fr))}.rej.tres{grid-template-columns:repeat(3,minmax(0,1fr))}.cabe h1{font-size:34px}}
 .mini>.cara{flex:none}.mini.carta>.cara{flex:initial}
+.op.libre{border:1px dashed var(--patina);background:none}.libref{display:grid;gap:12px}.idea{border:2px solid var(--patina)}
+.diario .pelea{display:block}h3:has(+.libref){display:none}@media(max-width:480px){nav:has(button:nth-child(6)) button{font-size:13px;padding:8px 0}}
 </style>
 <button id="bson" type="button" class="mudo" aria-label="Sonido" aria-expanded="false" aria-controls="pson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="o" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="x" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button>
 <div id="pson" hidden><b>Sonido en este aparato</b><label><input type="radio" name="son" value="todo" id="s1">Todo, con ambiente</label><label><input type="radio" name="son" value="mias" id="s2">Solo mis tiradas</label><label><input type="radio" name="son" value="nada" id="s3">Nada</label><label>Volumen<input type="range" id="vol" min="0" max="1" step="0.05"></label><small>Si estáis juntos, poned «Todo» solo en uno, mejor con un altavoz.</small><button class="pri" id="psonok" type="button">Listo</button></div>
@@ -2821,7 +2823,7 @@ function usar(st, hid, oid, tid) {
 // ---- combate
 const turnoDe = st => { const c = st.combate; return c && !c.fin ? quien(st, c.orden[c.i].id) : null; };
 function luchar(st, enc) { // enc: {titulo, foes:[[clave,cuantos]], gana, sorpresa, practica, sinCampana}
-  st.pide = []; const antes = copia(st.heroes), n = st.heroes.filter(h => !h.muerto).length;
+  st.pide = []; st.ideas = []; delete st.premio; const antes = copia(st.heroes), n = st.heroes.filter(h => !h.muerto).length;
   st.heroes.forEach(h => { if (!h.muerto && h.hp < 1) { h.hp = 1; h.muerte = null; } h.pos = cls(h).pos; });
   const mon = [];
   enc.foes.forEach(([k, q]) => { for (let i = 1; i <= q; i++) { const M = MON[k], hp = M.porHeroe ? M.hp * Math.max(2, n) : M.hp; mon.push({ id: 'm' + (mon.length + 1), k, nombre: q > 1 ? M.n + ' ' + i : M.n, hp, max: hp, cond: {} }); } });
@@ -2835,6 +2837,7 @@ function luchar(st, enc) { // enc: {titulo, foes:[[clave,cuantos]], gana, sorpre
   siguiente(st);
 }
 function siguiente(st) {
+  delete st.premio; if (st.pide) st.pide = st.pide.filter(p => !p.libre);
   const c = st.combate;
   for (let g = 0; g < 200; g++) {
     if (fin(st)) return;
@@ -2848,6 +2851,7 @@ function siguiente(st) {
     }
     if (!vivo(x)) continue;
     delete x.cond.derribado;
+    if (x.cond.aturdido) { delete x.cond.aturdido; info(st, `${x.nombre} sigue aturdido y pierde el turno.`); continue; }
     if (x.cond.sorpresa) { delete x.cond.sorpresa; info(st, `${x.nombre} sigue sorprendido y pierde el turno.`); continue; }
     if (x.cond.dormido) { info(st, `${x.nombre} duerme.`); continue; }
     if (st.dm && !st.auto) return;
@@ -2901,7 +2905,7 @@ function limpia(h) { const a = h.cond.armadura, i = h.cond.insp; h.cond = {}; if
 function cierra(st, repetir) { // salir del combate terminado
   const c = st.combate; if (!c || (!c.fin && !repetir)) return false; const e = c.enc;
   if (e.practica || c.fin !== 'gana') { st.heroes = c.antes; st.usado = {}; if (!e.practica) st.heroes.forEach(h => { if (!h.muerto) h.hp = h.max; }); if (repetir && !e.practica) { st.combate = null; luchar(st, e); return true; } }
-  st.heroes.forEach(limpia); st.combate = null;
+  st.heroes.forEach(limpia); st.combate = null; delete st.premio; st.ideas = [];
   if (c.fin === 'gana' && !e.practica && e.gana) aplica(st, e.gana, null);
   return true;
 }
@@ -2910,6 +2914,65 @@ function dificultad(st, foes) {
   const hs = st.heroes.filter(h => !h.muerto), n = foes.reduce((s, f) => s + f[1], 0); if (!n || !hs.length) return '';
   const px = foes.reduce((s, [k, q]) => s + MON[k].px * q, 0) * (n < 2 ? 1 : n < 3 ? 1.5 : n < 7 ? 2 : n < 11 ? 2.5 : 3), u = i => hs.reduce((s, h) => s + UMB[h.lvl][i], 0);
   return px >= u(3) ? 'Mortal' : px >= u(2) ? 'Difícil' : px >= u(1) ? 'Normal' : 'Fácil';
+}
+
+// ---- hacer otra cosa: ideas de los jugadores que no estan en ninguna lista
+const cuenta = st => { const o = st.combate || st; return o.impro || (o.impro = { n: 0 }); };
+const HALLAZGOS = ['Diente envuelto en papel', 'Carta sin abrir, dirigida a uno de vosotros', 'Muñeca con el pelo de verdad', 'Reloj que anda hacia atrás', 'Llavero sin llaves', 'Vela que huele a casa'];
+const PREMIOS = {
+  preparar: { n: 'Preparar el terreno', d: 'Todo el grupo tiene ventaja en su próxima tirada.', run(st) { st.heroes.filter(enPie).forEach(h => h.cond.ventaja = 1); return 'El plan funciona. Todo el grupo tiene ventaja en su próxima tirada.'; } },
+  hallar: { n: 'Encontrar algo', d: 'Aparece un objeto útil, o algo que no debería estar ahí. Una vez por escena.', no: st => cuenta(st).hallado, run(st, h) { cuenta(st).hallado = 1; const k = rnd(4); dar(st, h, k < 3 ? ['pocion', 'agua'][k - 1] : HALLAZGOS[rnd(HALLAZGOS.length) - 1], 1); return `${h.nombre} encuentra algo donde nadie había mirado.`; } },
+  pista: { n: 'Descubrir algo', d: 'La escena os cuenta un secreto. Una vez por escena.', no: st => cuenta(st).pista || !root.AVENTURA.escenas[st.escena].pista, run(st) { cuenta(st).pista = 1; if (['tome', 'capilla'].includes(st.escena)) st.flags.nombre = 1; return root.AVENTURA.escenas[st.escena].pista; } },
+  acechar: { n: 'Que no os oigan', d: 'Si hay pelea en esta escena, la empezáis por sorpresa.', no: st => st.acecho === 'heroes', run(st) { st.acecho = 'heroes'; return 'Nadie os ha oído. Si hay pelea aquí, empezaréis vosotros.'; } },
+  aturdir: { c: 1, n: 'Dejarlo aturdido', d: 'Un enemigo pierde su próximo turno. Los jefes solo atacan peor.', obj: 'malo', run(st, h, t) { if (MON[t.k].solo) { t.cond.burlado = 1; return `${t.nombre} se tambalea: tendrá desventaja en su próximo ataque.`; } t.cond.aturdido = 1; return `${t.nombre} queda aturdido y perderá su próximo turno.`; } },
+  danar: { c: 1, n: 'Hacerle daño', d: '2d6 de daño a un enemigo.', obj: 'malo', run(st, h, t) { const D = tirar('2d6'), r = herir(st, t, D.tot, 'contundente'); apunta(st, { k: 'area', de: h.nombre, h: h.id, t: t.id, acto: 'La idea golpea a ' + t.nombre, dano: { dice: D.dice, mod: 0, tot: r.n, t: 'contundente' }, nota: r.nota }); trasHerir(st, t, r); return ''; } },
+  hueco: { c: 1, n: 'Abrir un hueco', d: 'Todo el grupo tiene ventaja en su próximo ataque.', run(st) { st.heroes.filter(enPie).forEach(h => h.cond.ventaja = 1); return 'Se abre un hueco. Todo el grupo tiene ventaja en su próximo ataque.'; } },
+  salvar: { c: 1, n: 'Poner a alguien a salvo', d: 'Le atacan con desventaja hasta su próximo turno. Si está caído, queda estable.', obj: 'amigo', run(st, h, t) { if (t.hp === 0) { t.muerte = { e: 0, f: 0, ok: 1 }; return `${t.nombre} queda estable y a cubierto.`; } t.cond.esquiva = 1; return `${t.nombre} queda a cubierto hasta su próximo turno.`; } }
+};
+Object.keys(PREMIOS).forEach(k => PREMIOS[k].id = k);
+function premios(st) { return Object.values(PREMIOS).filter(p => !!p.c === !!st.combate && !(p.no && p.no(st))); }
+function complica(st, h) {
+  const c = st.combate; let k = rnd(3);
+  if (c) {
+    if (k === 1) { h.cond.derribado = 1; return `Sale mal: ${h.nombre} acaba en el suelo hasta su próximo turno.`; }
+    if (k === 2) { const m = c.mon.filter(x => vivo(x) && !x.cond.dormido); if (m.length) { const q = azar(m); q.cond.ventaja = 1; return `Sale mal, y ${q.nombre} lo ha visto venir: tendrá ventaja en su próximo ataque.`; } }
+    const D = tirar('1d4'), r = herir(st, h, D.tot, 'contundente'); apunta(st, { k: 'area', de: h.nombre, malo: 1, t: h.id, acto: 'Se hace daño en el intento', dano: { dice: D.dice, mod: 0, tot: r.n, t: 'contundente' }, nota: r.nota }); trasHerir(st, h, r); return `Sale mal y ${h.nombre} lo paga con sangre.`;
+  }
+  if (k === 1 && st.acecho !== 'malos') { const antes = st.acecho; if (antes) { delete st.acecho; return 'El ruido llega lejos. Perdéis la ventaja de la sorpresa.'; } st.acecho = 'malos'; return 'El ruido llega lejos. Algo, cerca, deja de moverse para escuchar. Si hay pelea aquí, empezarán ellos.'; }
+  if (k === 2) { const o = ['pocion', 'agua'].find(q => tiene(h, q)); if (o) { if (--h.inv[o] < 1) delete h.inv[o]; return `Sale mal, y ${h.nombre} pierde algo por el camino: ${OBJ[o].n.toLowerCase()}.`; } if (h.oro > 0) { const n = Math.min(5, h.oro); h.oro -= n; return `Sale mal. Cuando ${h.nombre} revisa la bolsa, faltan ${n} monedas de oro.`; } }
+  aplica(st, { dano: ['1d4', 'contundente'] }, h); return `Sale mal, y ${h.nombre} se lleva un recuerdo.`;
+}
+const turnoLibre = (st, h) => !st.combate || (turnoDe(st) === h && st.combate.turno.ac > 0 && !st.combate.turno.muerte);
+function propone(st, hid, d) { // el jugador escribe lo que intenta
+  const h = heroe(st, hid), txt = String(d.txt || '').trim().slice(0, 200), cd0 = [10, 13, 15, 18].includes(d.cd) ? d.cd : 13;
+  if (!h || !enPie(h) || !SK[d.s] || txt.length < 3 || st.premio || !turnoLibre(st, h) || (!st.combate && !st.escena)) return false;
+  if (st.dm) { st.ideas = (st.ideas || []).filter(q => q.h !== hid).concat({ id: 'i' + st.rev, h: hid, txt, s: d.s, cd: cd0 }); info(st, `${h.nombre} le propone al máster: «${txt}»`); return true; }
+  const q = cuenta(st), dc = Math.min(25, cd0 + 2 * q.n); q.n++; if (st.combate) st.combate.turno.ac--;
+  info(st, `${h.nombre}: «${txt}»`, 'relato'); return resuelve(st, h, d.s, dc, txt);
+}
+function resuelve(st, h, s, dc, txt) {
+  const ok = prueba(st, h, s, dc, { txt }), v = st.log[st.log.length - 1].v;
+  if (ok) { st.premio = { h: h.id, n: v === 20 ? 2 : 1 }; if (st.dm) info(st, 'Lo consigue. El máster decide qué cambia.', 'relato'); else info(st, v === 20 ? 'Sale mejor de lo que nadie esperaba: elegid dos recompensas.' : 'Lo consigue. Elegid qué cambia.', 'bien'); }
+  else if (st.dm) info(st, 'No sale. El máster decide cómo se complica.', 'relato');
+  else { info(st, complica(st, h), 'relato'); if (v === 1 && enPie(h)) info(st, complica(st, h), 'relato'); }
+  if (st.combate) fin(st); return true;
+}
+function cobra(st, k, tid) { // elegir recompensa; k vacio = ninguna
+  const p = st.premio; if (!p) return false; const h = heroe(st, p.h);
+  if (!k) { delete st.premio; return true; }
+  const P = premios(st).find(q => q.id === k); if (!P || !h) return false; let t = null;
+  if (P.obj) { t = quien(st, tid); if (!t || (P.obj === 'malo' ? esHeroe(t) || !vivo(t) : !esHeroe(t) || t.muerto)) return false; }
+  const r = P.run(st, h, t); if (r) info(st, r, 'relato'); if (--p.n < 1 || !premios(st).length) delete st.premio;
+  if (st.combate && fin(st)) delete st.premio; return true;
+}
+function juzga(st, id, que, dc) { // respuesta del master: tira | si | no
+  const i = (st.ideas || []).find(q => q.id === id), h = i && heroe(st, i.h); if (!i) return false; st.ideas = st.ideas.filter(q => q !== i); if (!h || !enPie(h)) return true;
+  if (que === 'no') { info(st, `El máster dice que no se puede: «${i.txt}»`); return true; }
+  if (!turnoLibre(st, h)) { info(st, `Ya no es el turno de ${h.nombre}.`); return true; }
+  if (st.combate) st.combate.turno.ac--; info(st, `${h.nombre}: «${i.txt}»`, 'relato');
+  if (que === 'si') { st.premio = { h: h.id, n: 1 }; info(st, 'Lo consigue sin tirar.', 'relato'); }
+  else st.pide = (st.pide || []).concat({ id: 'p' + st.rev + 'x', h: h.id, s: i.s, cd: dc || i.cd, txt: i.txt, libre: 1 });
+  return true;
 }
 
 // ---- descansos y nivel
@@ -2928,6 +2991,7 @@ function descanso(st, largo) {
 function subir(st) { st.heroes.filter(h => h.lvl < 2).forEach(h => { h.lvl = 2; h.max = vidaMax(h, 2); }); descanso(st, true); info(st, '¡Subís a nivel 2! Más vida y habilidades nuevas: mirad vuestra ficha.', 'bien', 'nivel'); }
 
 // ---- aventura
+function sorpresa(st, s) { const a = st.acecho; delete st.acecho; return !a ? s : !s ? a : a === s ? s : null; }
 function aplica(st, r, h) {
   if (r.txt) info(st, r.txt, 'relato'); (r.set || []).forEach(f => st.flags[f] = 1);
   const v = st.heroes.filter(x => !x.muerto);
@@ -2936,21 +3000,21 @@ function aplica(st, r, h) {
   if (r.oro && v.length) { v.forEach(x => x.oro += r.oro); apunta(st, { k: 'botin', todos: 1, obj: r.oro + ' monedas de oro', q: 1, txt: `Cada uno guarda ${r.oro} monedas de oro.` }); }
   if (r.dano) { const [f, t, tod] = r.dano; (tod ? st.heroes.filter(enPie) : [h || st.heroes.find(enPie)]).forEach(x => { const D = tirar(f); const a = x.hp; x.hp = Math.max(1, x.hp - D.tot); apunta(st, { k: 'area', de: x.nombre, malo: 1, acto: 'Recibe daño', dano: { dice: D.dice, mod: D.mod, tot: a - x.hp, t } }); }); }
   if (r.descanso) descanso(st, r.descanso === 'largo'); if (r.nivel) subir(st);
-  if (r.a) { st.escena = r.a; st.usado = {}; }
-  if (r.lucha) { const n = Math.min(6, Math.max(1, st.heroes.filter(x => !x.muerto).length)), L = root.AVENTURA.luchas[r.lucha]; luchar(st, { titulo: L.titulo, gana: L.gana, sorpresa: r.sorpresa, sinCampana: r.sinCampana, foes: L.foes.map(([k, q]) => [k, Math.max(r.menos ? 1 : 0, q[n - 1] - (r.menos && q[n - 1] > 1 ? 1 : 0))]).filter(f => f[1] > 0) }); }
+  if (r.a) { st.escena = r.a; st.usado = {}; delete st.impro; delete st.acecho; delete st.premio; st.ideas = []; }
+  if (r.lucha) { const n = Math.min(6, Math.max(1, st.heroes.filter(x => !x.muerto).length)), L = root.AVENTURA.luchas[r.lucha]; luchar(st, { titulo: L.titulo, gana: L.gana, sorpresa: sorpresa(st, r.sorpresa), sinCampana: r.sinCampana, foes: L.foes.map(([k, q]) => [k, Math.max(r.menos ? 1 : 0, q[n - 1] - (r.menos && q[n - 1] > 1 ? 1 : 0))]).filter(f => f[1] > 0) }); }
 }
 const visible = (st, c, i) => !(c.si && !st.flags[c.si]) && !(c.sino && st.flags[c.sino]) && !(st.usado[i]);
 function elige(st, i, hid) {
   if (st.combate) return false; const c = root.AVENTURA.escenas[st.escena].op[i], h = heroe(st, hid);
   if (!c || !visible(st, c, i)) return false;
   if (c.prueba && (!h || !enPie(h))) return false;
-  if (!c.libre) st.usado[i] = 1; st.pide = [];
+  if (!c.libre) st.usado[i] = 1; st.pide = []; delete st.premio;
   if (!c.prueba) { aplica(st, c.r, h); return true; }
   const p = c.prueba, ok = prueba(st, h, p.s, p.cd, { txt: c.t, ven: p.ven && st.flags[p.ven], porque: p.ven && st.flags[p.ven] ? p.porque : '' });
   aplica(st, ok ? c.ok : c.ko, h); return true;
 }
 
-const API = { pronostico, RAZA, PASADO, ARTES, TONOS, COSTE, puntos, diseno, sugeridas, raza, sabe, vidaMax, caBase, AB, SK, OBJ, dar, pasar, CLS, MON, OP, PROF, partida, crear, prueba, usar, opciones, objetivos, luchar, siguiente, finTurno, salvaMuerte, monstruo, cierra, descanso, subir, elige, visible, turnoDe, quien, heroe, dificultad, ab, ca, cd, bonHab, signo, mod, copia, enPie, vivo, esHeroe, info, curar, tirar, apunta, lista, presas, aplica, setRnd: f => rnd = f };
+const API = { propone, resuelve, cobra, juzga, premios, cuenta, turnoLibre, pronostico, RAZA, PASADO, ARTES, TONOS, COSTE, puntos, diseno, sugeridas, raza, sabe, vidaMax, caBase, AB, SK, OBJ, dar, pasar, CLS, MON, OP, PROF, partida, crear, prueba, usar, opciones, objetivos, luchar, siguiente, finTurno, salvaMuerte, monstruo, cierra, descanso, subir, elige, visible, turnoDe, quien, heroe, dificultad, ab, ca, cd, bonHab, signo, mod, copia, enPie, vivo, esHeroe, info, curar, tirar, apunta, lista, presas, aplica, setRnd: f => rnd = f };
 root.MOTOR = API; if (typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -2958,6 +3022,7 @@ root.MOTOR = API; if (typeof module !== 'undefined') module.exports = API;
 <!-- Historia -->
 <script>
 // «La campana de Valdehondo»: aventura original para 2-6 héroes de nivel 1. Edita textos y dificultades aquí.
+// pista: lo que descubre quien improvisa y elige «Descubrir algo»
 // luchas.foes: [criatura, [cuántas con 1, 2, 3, 4, 5 y 6 héroes]]
 (function (root) {
 root.AVENTURA = {
@@ -2970,6 +3035,7 @@ luchas: {
 },
 escenas: {
 plaza: { titulo: 'La plaza de Valdehondo', arte: 'pueblo',
+  pista: 'En el pozo de la plaza hay una marca por cada vecino que falta. Alguien ha tallado ya la siguiente.',
   txt: ['Valdehondo duerme junto a un embalse negro. Debajo del agua está el pueblo viejo, inundado hace cien años con iglesia y todo.', 'Las tres últimas noches ha sonado una campana desde el fondo. Y cada vez que suena, un vecino sale de casa en camisón, camina hacia la presa y no vuelve.', 'La alcaldesa Brígida os espera con un farol. «Van tres. Cincuenta monedas de oro para cada uno si me los traéis antes de que suene la cuarta.»'],
   dm: 'Brígida es seca, cansada y honrada. Deja que cada jugador presente a su personaje: cómo es y por qué necesita el dinero. Si preguntan cosas que no están aquí, invéntalas: casi todo vale.',
   op: [
@@ -2978,6 +3044,7 @@ plaza: { titulo: 'La plaza de Valdehondo', arte: 'pueblo',
     { t: 'Pedir a Brígida algo de equipo', r: { txt: 'Brígida trae la caja de la botica: una poción para cada uno. «Eran para mi hijo. Fue el primero en bajar.»', items: [['pocion', 1]], todos: 1 } },
     { t: 'Salir hacia la presa', fin: 1, r: { txt: 'Brígida os presta su farol y tomáis el camino del pinar.', items: [['farol', 1]], a: 'pinar' } } ] },
 pinar: { titulo: 'El pinar', arte: 'bosque',
+  pista: 'Los zapatos están ordenados por fecha. Los más nuevos son de esta noche. Hay un gancho vacío a vuestra altura.',
   txt: ['El camino baja entre pinos. No hay grillos. Hay un carro volcado en mitad del sendero y, dentro, solo zapatos.', 'De las ramas cuelgan más, atados por los cordones. Cientos. Algunos son muy pequeños. Alguien, arriba, cuenta los vuestros en voz baja.'],
   dm: 'Son goblins asustados que roban a los sonámbulos. No quieren morir por unas botas: si caen la mitad, puedes hacer que huyan. Susurra sus voces: da más miedo que gritar.',
   op: [
@@ -2986,12 +3053,14 @@ pinar: { titulo: 'El pinar', arte: 'bosque',
     { t: 'Salir a hablar con ellos', prueba: { s: 'persuasion', cd: 14 }, ok: { txt: '«¡La campana también llama a los nuestros!», gimotea el jefe. Os cambia el paso libre por la promesa de callarla, y añade un frasco de agua bendita que a él le quema las manos.', items: [['agua', 1]], a: 'molino' }, ko: { txt: '«Bonitas botas», dice el jefe. Y desenvaina.', lucha: 'goblins' } },
     { t: 'Asustarlos a gritos', prueba: { s: 'intimidacion', cd: 14 }, ok: { txt: 'El eco multiplica el rugido. Los goblins huyen dejando atrás una poción y unas botas que no eran suyas.', items: [['pocion', 1], ['botas', 1]], a: 'molino' }, ko: { txt: 'Hay un silencio. Luego, alguien repite vuestro grito con vuestra misma voz. Luego, flechas.', lucha: 'goblins' } } ] },
 molino: { titulo: 'El molino de Tomé', arte: 'molino',
+  pista: 'Las ratas no quieren salir: están esperando a que alguien baje del altillo. Le tienen más miedo a la campana que a vosotros.',
   txt: ['El molino gira sin viento. Lo que cuelga de las aspas parecen sábanas, hasta que una da la vuelta. La puerta está arañada desde fuera, a la altura de la rodilla.', 'Una voz grita desde el altillo: «¡No tengo grano! ¡Díselo a las ratas!». Dentro se mueven bultos del tamaño de un perro.'],
   dm: 'Las ratas solo tienen hambre. Cualquier idea sensata (comida, fuego, ruido) merece una tirada con dificultad 12.',
   op: [
     { t: 'Entrar y limpiar el molino', r: { txt: 'Empujáis la puerta. Un montón de ojos rojos se gira hacia vosotros.', lucha: 'ratas' } },
     { t: 'Sacarlas fuera con comida', prueba: { s: 'animales', cd: 12 }, ok: { txt: 'Un rastro de cecina hasta el río. Salen en fila, sin prisa. La última lleva una vela.', a: 'tome' }, ko: { txt: 'Olfatean la cecina. Después os miran las manos.', lucha: 'ratas' } } ] },
 tome: { titulo: 'El altillo', arte: 'molino',
+  pista: 'Tomé habla en sueños. Repite un nombre, Anselmo, y le pide perdón.',
   txt: ['Tomé baja con las orejas taponadas de cera. «Por eso no me llamó. Es la campana de la iglesia vieja. El que la oye, va.»', 'Os da una llave de hierro. «Abre la cripta. Con el embalse tan bajo, se llega andando por la presa.»'],
   dm: 'Buen momento para respirar. Recuerda al grupo que el descanso corto cura y devuelve habilidades. Si nadie consiguió el nombre de Anselmo, Tomé lo sabe: que lo ganen hablando o curándole.',
   op: [
@@ -2999,12 +3068,14 @@ tome: { titulo: 'El altillo', arte: 'molino',
     { t: 'Descansar una hora junto a la muela', r: { descanso: 'corto' } },
     { t: 'Coger la llave y bajar a la presa', fin: 1, r: { cera: 1, txt: 'Tomé os da la llave y un taco de cera para cada uno. «Tapaos los oídos si suena.»', items: [['llave', 1]], set: ['llave'], a: 'presa' } } ] },
 presa: { titulo: 'El pueblo bajo el agua', arte: 'presa',
+  pista: 'Las huellas de los vecinos no tropiezan nunca. Bajan con los ojos cerrados y saben dónde está cada escalón.',
   txt: ['El embalse está tan bajo que asoman los tejados del pueblo viejo. Una escalera de piedra, verde y resbaladiza, baja hasta la iglesia.', 'Por el barro avanzan huellas de pies descalzos. Tres pares de ida. Ninguno de vuelta.'],
   dm: 'Es una escena corta de paisaje. Describe el silencio, los peces en los charcos, un columpio cubierto de algas. Que tire quien vaya primero.',
   op: [
     { t: 'Asegurar una cuerda y bajar todos', prueba: { s: 'atletismo', cd: 12 }, ok: { txt: 'La cuerda aguanta y llegáis abajo secos y enteros.', a: 'puerta' }, ko: { txt: 'La cuerda se escurre y el pueblo viejo os recibe de golpe.', dano: ['1d4', 'contundente', 1], a: 'puerta' } },
     { t: 'Saltar de tejado en tejado', prueba: { s: 'acrobacias', cd: 13 }, ok: { txt: 'Tres saltos. En una chimenea encontráis una poción y, debajo, un plato todavía puesto.', items: [['pocion', 1]], a: 'puerta' }, ko: { txt: 'El tercer tejado cede. Abajo hay una cuna llena de agua.', dano: ['1d6', 'contundente'], a: 'puerta' } } ] },
 puerta: { titulo: 'La puerta de la cripta', arte: 'cripta',
+  pista: 'El rostro de bronce vibra muy flojo, como si le quedara dentro el último toque. Convoca, y nunca va.',
   txt: ['Junto a la iglesia hundida hay una puerta de bronce sin pomo. Tiene unas palabras grabadas:', '«Sin lengua hablo y sin pies convoco. Quien me oye viene; yo nunca voy.»', 'El relieve es un rostro enorme con los ojos cerrados. No le han hecho boca.'],
   dm: 'La respuesta es la campana. Déjales pensar en voz alta. La llave de Tomé también sirve, así que nadie se queda atascado.',
   op: [
@@ -3013,18 +3084,21 @@ puerta: { titulo: 'La puerta de la cripta', arte: 'cripta',
     { t: 'Responder: «El río»', r: { txt: 'El bronce se enfría de golpe y os muerde la mano. No era eso.', dano: ['1d4', 'necrótico'] } },
     { t: 'Usar la llave de Tomé', si: 'llave', r: { txt: 'La llave gira con un chirrido que se oye en todo el valle.', a: 'osario' } } ] },
 osario: { titulo: 'El osario', arte: 'cripta',
+  pista: 'En los nichos hay fechas, pero falta un nombre: el del campanero. No está enterrado con los demás.',
   txt: ['Escalones, agua hasta el tobillo y nichos a los dos lados. Con la mudanza del pueblo, a estos muertos no se los llevó nadie.', 'Al oír vuestros pasos, los nichos empiezan a abrirse.'],
   dm: 'Los muertos vivientes son lentos y tristes, no malvados. Recuerda al grupo que la maza hace daño doble a los esqueletos y que el agua bendita quema.',
   op: [
     { t: 'Rezar por los olvidados', prueba: { s: 'religion', cd: 12 }, ok: { txt: 'Las palabras correctas, aunque lleguen cien años tarde. Varios nichos vuelven a cerrarse.', lucha: 'osario', menos: 1 }, ko: { txt: 'Os liais con las palabras. Alguien, dentro de un nicho, chasquea la mandíbula.', lucha: 'osario' } },
     { t: 'Desenvainar y avanzar', r: { lucha: 'osario' } } ] },
 capilla: { titulo: 'La capilla seca', arte: 'capilla',
+  pista: 'Bajo el altar hay un papel mojado: «Si oyes esto, Anselmo, ya estamos todos. Sube a casa».',
   txt: ['Una vela arde sin gastarse. El aire es tibio y, por primera vez en toda la noche, no se oye nada.', 'Más allá, una escalera de caracol sube al campanario hundido. Falta para la medianoche: hay tiempo de dormir.'],
   dm: 'Descanso largo y subida a nivel 2. Dedicad cinco minutos a leer las habilidades nuevas de cada ficha antes del final.',
   op: [
     { t: 'Registrar el altar', prueba: { s: 'investigacion', cd: 12 }, ok: { txt: 'Bajo el mantel hay una pila con agua bendita para llenar dos frascos.', items: [['agua', 2]] }, ko: { txt: 'Polvo y cera. En el banco de delante hay un hábito arrodillado. Dentro no hay nadie.' } },
     { t: 'Dormir y subir a nivel 2', fin: 1, r: { txt: 'Soñáis con un hombre que toca una campana mientras el agua le llega a la cintura.', nivel: 1, a: 'campana' } } ] },
 campana: { titulo: 'El campanario hundido', arte: 'campana',
+  pista: 'Anselmo cuenta en voz baja entre golpe y golpe. Está contando vecinos. Siempre le falta uno: él.',
   txt: ['La campana es más grande que una casa, y alguien le ha grabado una cara que duerme. Dos vecinos con los ojos en blanco tiran de la cuerda, y entre ellos hay un hombre hinchado de agua y cubierto de algas, con un badajo de bronce en la mano.', '«Hay que… avisar», gorgotea. «Todavía queda… gente abajo.» Levanta el brazo para el cuarto toque.'],
   dm: 'Anselmo no es un villano: es alguien a quien no relevaron. Si el grupo encuentra una forma bonita de decirle que ya terminó, acéptala aunque no esté en la lista. Los vecinos no luchan.',
   op: [
@@ -3032,6 +3106,7 @@ campana: { titulo: 'El campanario hundido', arte: 'campana',
     { t: 'Cortar la cuerda de la campana', prueba: { s: 'manos', cd: 13 }, ok: { txt: 'La cuerda cae al agua. Sin ella no podrá volver a tañer. Anselmo ruge.', lucha: 'campanero', sinCampana: 1 }, ko: { txt: 'La cuerda está empapada y no cede. Y ahora os ha visto.', lucha: 'campanero' } },
     { t: 'Atacar antes de que toque', r: { lucha: 'campanero' } } ] },
 final: { titulo: 'Amanece en Valdehondo', arte: 'amanecer',
+  pista: 'En el agua, por un momento, se ven encendidas todas las ventanas. Luego se apagan una a una.',
   txt: ['Los vecinos despiertan con los pies helados y muchas preguntas. Subís con ellos hacia la luz.', 'Brígida paga lo prometido y añade algo que no esperabais: «He hablado con el pueblo. Vamos a poner el nombre de Anselmo en la plaza. Ya era hora».'],
   dm: 'Pregunta a cada jugador qué hace su personaje con el dinero. Es la mejor manera de saber si queréis continuar.',
   op: [ { t: 'Cobrar la recompensa', r: { txt: 'Cincuenta monedas de oro para cada uno. Fin de la aventura.', oro: 50, set: ['fin'] } } ] }
@@ -3310,7 +3385,7 @@ function recibe(n) {
   if (st.fase === 'juego' && A.escenas[st.escena]) marca(['e-' + A.escenas[st.escena].arte]);
   if (st.combate) { const ks = [...new Set(st.combate.mon.map(m => m.k))].filter(k => M.MON[k]); marca(ks.map(k => 'c-' + k)); if (!primera && !habia && !ui.ed) aparece(ks); }
   let baja = false; const t = M.turnoDe(st), c = st.combate, clave = t ? c.ronda + '-' + c.i + '-' + t.id : '';
-  if (clave !== turnoVisto) { ui.sel = null; ui.mm = null; turnoVisto = clave; if (t && t.dueno === yo.id) { mio = t.id; baja = true; if (!primera) { avisa(`¡Te toca, ${t.nombre}!`); FX.evento('turno', true); ui.tab = 'mesa'; try { navigator.vibrate(120); } catch {} } } }
+  if (clave !== turnoVisto) { ui.sel = null; ui.mm = null; ui.libre = 0; ui.pre = null; turnoVisto = clave; if (t && t.dueno === yo.id) { mio = t.id; baja = true; if (!primera) { avisa(`¡Te toca, ${t.nombre}!`); FX.evento('turno', true); ui.tab = 'mesa'; try { navigator.vibrate(120); } catch {} } } }
   if (botin) FX.evento('botin', true); pinta(); saca();
   if (baja && $('acciones')) $('acciones').scrollIntoView({ block: 'start' });
 }
@@ -3343,7 +3418,7 @@ const mios = () => st.heroes.filter(h => h.dueno === yo.id && !h.muerto);
 const soyDm = () => st.dm && st.dm.id === yo.id;
 const activo = () => { const t = M.turnoDe(st); if (t && t.cls && t.dueno === yo.id) return t; return mios().find(h => h.id === mio) || mios()[0] || null; };
 const vida = (x, oculto) => { const p = Math.max(0, x.hp / x.max * 100); return `<span class="vida" style="display:block" ${oculto ? '' : ''}><i class="${p < 34 ? 'b' : p < 67 ? 'm' : ''}" style="width:${p}%"></i></span>`; };
-const COND = { bendito: 'Bendito', insp: 'Inspirado', ventaja: 'Con ayuda', oculto: 'Escondido', furia: 'En furia', temerario: 'Expuesto', esquiva: 'Esquivando', armadura: 'Armadura mágica', escudo: 'Escudo', derribado: 'En el suelo', burlado: 'Humillado', marca: 'Marcado', brillo: 'Iluminado', dormido: 'Dormido', sorpresa: 'Sorprendido' };
+const COND = { bendito: 'Bendito', insp: 'Inspirado', ventaja: 'Con ayuda', oculto: 'Escondido', furia: 'En furia', temerario: 'Expuesto', esquiva: 'Esquivando', armadura: 'Armadura mágica', escudo: 'Escudo', derribado: 'En el suelo', burlado: 'Humillado', marca: 'Marcado', brillo: 'Iluminado', dormido: 'Dormido', aturdido: 'Aturdido', sorpresa: 'Sorprendido' };
 const chips = x => Object.keys(COND).filter(k => x.cond[k]).map(k => `<span class="chip">${COND[k]}</span>`).join('') + (x.cond.conc ? `<span class="chip">Concentrado: ${e(x.cond.conc)}</span>` : '');
 function ficha(x, o) {
   o = o || {}; const h = !!x.cls, t = M.turnoDe(st) === x, num = h || soyDm();
@@ -3432,6 +3507,35 @@ const ACC_CREADOR = {
   ver(x) { abreCarta(x); }, cierraVisor, todas() { marca(['todo']); repinta(); }, galeria() { ui.fuera = 1; repinta(); scrollTo(0, 0); }
 };
 
+// ---- hacer otra cosa
+const ADIVINA = [['atletismo', /trep|escal|empuj|tir(o|ar|amos) (de|abajo|la)|romp|salt|nad|levant|carg|forz|arranc|derrib/], ['acrobacias', /equilibr|volter|esquiv|desliz|balance|column|cuelg/], ['sigilo', /escond|sigil|silenci|sin que|a escondidas|cuel(o|a)|sombra/], ['manos', /rob|cerradura|ganz|bolsillo|trampa|nudo|desat|cort(o|ar|amos)|at(o|ar|amos) /], ['persuasion', /convenc|negoci|pid|suplic|ofrec|calm|habl|perd(o|ó)n/], ['engano', /mient|ment|engañ|finj|fing|disfraz|imit/], ['intimidacion', /amenaz|asust|grit|rug|intimid/], ['interpretacion', /cant|bail|toc(o|ar|amos) (la|el|una|un|mi) |cuento|actu/], ['animales', /perro|rata|lobo|caball|animal|bestia/], ['medicina', /cur(o|ar)|vend|herid|puls|enferm/], ['religion', /rez|bendi|or(o|ar) por|dios|santo|entierr/], ['arcanos', /magia|conjuro|hechiz|runa|ritual|invoc/], ['supervivencia', /rastr|huella|fuego|hoguera|cazar|quem|encend|prend/], ['percepcion', /escuch|oler|huel|mir(o|ar|amos)|vigil|observ/], ['perspicacia', /mient(e|en)|siente|intencion|adivin/], ['investigacion', /busc|registr|examin|investig|revis|leo|leer/]];
+const adivina = t => { const q = t.toLowerCase(); const f = ADIVINA.find(a => a[1].test(q)); return f && f[0]; };
+const DIFS = [[10, 'Fácil: cualquiera podría'], [13, 'Normal: tiene su riesgo'], [15, 'Difícil: hace falta suerte'], [18, 'Una locura']];
+const boteLibre = (h, comb) => `<button class="op libre" data-a="libre"><b>Hacer otra cosa</b><small>${comb ? 'Gasta tu acción. ' : ''}Escribe lo que se te ocurra${h ? '' : ' (elige antes un héroe)'}.</small></button>`;
+const notaLibre = () => { const h = activo(), s = V('libS'), c = +V('libC'); if (!h || !M.SK[s]) return ''; const n = st.dm ? 0 : 2 * M.cuenta(M.copia(st)).n, cd = Math.min(25, c + n), b = M.bonHab(h, s), v = h.cond.ventaja; return `${M.signo(b)} en ${M.SK[s][0]}. Necesitas ${Math.max(1, cd - b)} o más: ${prob(cd - b, v)} %${v ? ' con ventaja' : ''}.${n ? ` Cada idea nueva ${st.combate ? 'en este combate' : 'en esta escena'} es más difícil: +${n}.` : ''}`; };
+function vLibre(h) {
+  return `<div class="libref"><h3>¿Qué hace ${e(h.nombre)}?</h3><label>Cuéntalo con tus palabras<textarea id="libT" rows="3" maxlength="200" placeholder="${st.combate ? 'Le tiro el farol a los pies para prender la maleza' : 'Ato una cuerda a la campana del molino para distraerlas'}"></textarea></label><div class="fila"><label class="cre">Con qué habilidad<select id="libS">${Object.keys(M.SK).map(k => `<option value="${k}" ${k === 'atletismo' ? 'selected' : ''}>${M.SK[k][0]} (${M.signo(M.bonHab(h, k))})</option>`).join('')}</select></label><label class="cre">Dificultad<select id="libC">${DIFS.map(d => `<option value="${d[0]}" ${d[0] === 13 ? 'selected' : ''}>${d[1]} (${d[0]})</option>`).join('')}</select></label></div><p class="sub" id="libN"></p><div class="fila"><button class="gris" data-a="noLibre">Cancelar</button><button class="pri cre" data-a="intenta">${st.dm ? 'Proponérselo al máster' : 'Intentarlo'}</button></div><small>${st.dm ? 'El máster decidirá si hace falta tirar.' : 'Sed sinceros con la dificultad: es más divertido. Si sale bien, elegís qué cambia. Si sale mal, algo se complica.'}</small></div>`;
+}
+function vPremio() {
+  const p = st.premio, h = p && M.heroe(st, p.h); if (!h) return ''; const mio_ = st.dm ? soyDm() : !st.combate || h.dueno === yo.id;
+  if (!mio_) return `<div class="guia">${st.dm ? 'El máster está decidiendo qué cambia.' : `${e(h.nombre)} está decidiendo qué cambia.`}</div>`;
+  const L = M.premios(st), s = L.find(q => q.id === ui.pre);
+  if (s) return `<div class="guia"><b>${s.n}.</b> ¿A quién?</div><div class="ops">${(s.obj === 'malo' ? st.combate.mon.filter(M.vivo) : st.heroes.filter(x => !x.muerto)).map(x => ficha(x, { a: 'preObj', obj: 1, carta: x.k })).join('')}</div><button class="gris" data-a="premio" data-x="">Elegir otra cosa</button>`;
+  return `<div class="guia"><b>${st.dm ? `${e(h.nombre)} lo consigue. ¿Qué cambia?` : 'Ha salido bien. ¿Qué cambia?'}</b>${p.n > 1 ? ' Elegid dos.' : ''} ${st.combate ? '' : 'Contad cómo ha ocurrido.'}</div><div class="ops">${L.map(q => `<button class="op" data-a="premio" data-x="${q.id}"><b>${q.n}</b><small>${q.d}</small></button>`).join('')}</div><button class="gris" data-a="sinPremio">${st.dm ? 'Nada de esto, lo narro yo' : 'Nada, solo por la historia'}</button>`;
+}
+function vIdeas() {
+  if (!soyDm()) { const m = (st.ideas || []).find(q => { const h = M.heroe(st, q.h); return h && h.dueno === yo.id; }); return m ? `<div class="guia">Tu idea está en manos del máster: «${e(m.txt)}»</div>` : ''; }
+  return (st.ideas || []).map(q => { const h = M.heroe(st, q.h); return h ? `<div class="pan idea"><p><b>${e(h.nombre)} quiere:</b> «${e(q.txt)}»</p><small>Propone ${M.SK[q.s][0]} (${M.signo(M.bonHab(h, q.s))}), dificultad ${q.cd}.</small><div class="fila">${DIFS.map(d => `<button class="${d[0] === q.cd ? 'pri' : ''}" data-a="juzga" data-x="${q.id}" data-y="${d[0]}">Que tire: ${d[0]}</button>`).join('')}<button data-a="juzga" data-x="${q.id}" data-y="si">Sale sin tirar</button><button class="gris" data-a="juzga" data-x="${q.id}" data-y="no">No es posible</button></div></div>` : ''; }).join('');
+}
+const ACC_LIBRE = {
+  libre() { if (!activo()) return avisa('Antes elige un héroe en Grupo.'); ui.libre = 1; ui.libToc = 0; ['libT', 'libS', 'libC'].forEach(k => delete ui.f[k]); ui.sel = null; pinta(); ponNota(); const t = $('libT'); if (t) { t.scrollIntoView({ block: 'center' }); t.focus({ preventScroll: true }); } }, noLibre() { ui.libre = 0; pinta(); },
+  intenta() { const h = activo(), d = { txt: V('libT'), s: V('libS'), cd: +V('libC') }; if (d.txt.length < 3) return avisa('Cuenta primero qué intentas.'); ui.libre = 0; limpiaCampo('libT'); const era = !!st.combate, esc = st.escena; haz(s => !!s.combate === era && s.escena === esc && M.propone(s, h.id, d)); },
+  premio(x) { const P = M.premios(st).find(q => q.id === x); if (!P || P.obj) { ui.pre = P ? x : null; pinta(); return; } ui.pre = null; haz(s => M.cobra(s, x)); }, preObj(x) { const k = ui.pre; ui.pre = null; haz(s => M.cobra(s, k, x)); }, sinPremio() { ui.pre = null; haz(s => M.cobra(s)); },
+  juzga: (x, y) => haz(s => M.juzga(s, x, y === 'si' || y === 'no' ? y : 'tira', +y || 0))
+};
+const ponNota = () => { if ($('libN')) $('libN').textContent = notaLibre(); };
+document.addEventListener('input', ev => { const t = ev.target; if (t.id === 'libS') ui.libToc = 1; if (t.id === 'libT' && !ui.libToc) { const k = adivina(t.value); if (k) $('libS').value = k; } if (/^lib/.test(t.id)) ponNota(); });
+
 // ---- vistas
 function vInicio() {
   const g = st.heroes.map(h => { const m = h.dueno === yo.id; return `<div class="fila">${`<div class="cre">${ficha(h, { tag: m ? '(tuyo)' : '' })}</div>`}<button class="gris" data-a="${m ? 'quita' : 'toma'}" data-x="${h.id}">${m ? 'Quitar' : 'Llevarlo yo'}</button></div>`; }).join('');
@@ -3459,11 +3563,11 @@ function vEscena() {
     return `<button class="op${c.fin ? ' gris' : ''}" data-a="elige" data-x="${i}"><b>${e(c.t)}</b>${em ? `<em>${em}</em>` : ''}</button>${dm && ui.sel === 'e' + i ? `<div class="fila">${st.heroes.filter(M.enPie).map(q => `<button class="pri" data-a="pideA" data-x="${q.id}" data-y="${i}">Que tire ${e(q.nombre)} (${M.signo(M.bonHab(q, c.prueba.s))})</button>`).join('')}</div>` : ''}`;
   }).join('');
   const fin = st.flags.fin;
-  return `<section class="lienzo">${R.escena(E.arte)}<div class="tit"><h1>${E.titulo}</h1></div></section>${pedidas()}
+  return `<section class="lienzo">${R.escena(E.arte)}<div class="tit"><h1>${E.titulo}</h1></div></section>${vIdeas()}${pedidas()}
   <div class="dos"><section class="pan">${rel.length ? `<div class="relato">${rel.map(x => `<p>${e(x.txt)}</p>`).join('')}</div>` : ''}
   ${lector ? (dm ? '<small>Lee esto en voz alta</small>' : '') + `<div>${E.txt.map(t => `<p>${t}</p>`).join('')}</div>` : `<p class="sub">${e(st.dm.nombre)} está narrando. Di en voz alta qué quiere hacer tu héroe; si hace falta tirar, el botón aparecerá aquí.</p>`}
   ${dm ? `<div class="guia"><b>Para ti:</b> ${E.dm}</div>` : ''}
-  ${fin ? '<h2>Fin</h2><p>Habéis callado la campana. Esta noche nadie bajará al agua. Si queréis seguir, quien haga de máster puede montar combates y pedir tiradas desde su pestaña.</p><div class="fila"><button data-a="escaramuza">Una pelea más</button><button class="gris" data-a="tab" data-x="grupo">Ver el diario completo</button></div>' : lector ? `<h3>${dm ? 'Qué puede pasar' : '¿Qué hacéis?'}</h3>${ops}` : ''}
+  ${fin ? '<h2>Fin</h2><p>Habéis callado la campana. Esta noche nadie bajará al agua. Si queréis seguir, quien haga de máster puede montar combates y pedir tiradas desde su pestaña.</p><div class="fila"><button data-a="escaramuza">Una pelea más</button><button class="gris" data-a="tab" data-x="grupo">Ver el diario completo</button></div>' : lector ? `<h3>${dm ? 'Qué puede pasar' : '¿Qué hacéis?'}</h3>${st.premio ? vPremio() : ui.libre && !dm && h ? vLibre(h) : ops + (dm ? '' : boteLibre(h))}` : st.premio ? vPremio() : !fin && h ? (ui.libre ? vLibre(h) : boteLibre(h)) : ''}
   ${!st.dm && !h ? '<div class="guia">Este móvil no lleva a ningún héroe. En Grupo puedes tomar uno o crear otro.</div>' : ''}</section>
   <aside class="pan"><h3>El grupo</h3>${st.heroes.map(q => ficha(q, { a: q.dueno === yo.id ? 'activa' : '', tag: h === q && !dm ? '(tú)' : '' })).join('')}</aside></div>`;
 }
@@ -3471,20 +3575,20 @@ function vCombate() {
   const c = st.combate, t = M.turnoDe(st), miT = t && t.cls && t.dueno === yo.id, dm = soyDm();
   if (c.fin) { const w = c.fin === 'gana'; return `<section class="lienzo">${R.escena(w ? 'amanecer' : 'cripta')}<div class="tit"><h1>${w ? '¡Victoria!' : 'Habéis caído'}</h1></div></section><div class="dos"><section class="pan"><p>${w ? `${e(c.titulo)}: superado en ${c.ronda} ${c.ronda > 1 ? 'rondas' : 'ronda'}. ${c.px} puntos de experiencia.` : 'Nadie queda en pie. Por suerte, esta mesa perdona: volvéis al momento anterior al combate, y esta vez con la vida completa.'}</p>${!w && !c.enc.practica ? '<button class="pri" data-a="repite">Repetir el combate</button>' : ''}<button class="${w ? 'pri' : 'gris'}" data-a="cierra">${c.enc.practica ? 'Terminar la práctica' : w ? 'Continuar' : 'Volver y probar otra cosa'}</button></section><aside class="pan">${diario(12)}</aside></div>`; }
   let acc = '', sel = ui.sel && miT ? M.opciones(st, t).find(q => q.o.id === ui.sel && !q.no) : null;
-  const objs = sel ? M.objetivos(st, t, sel.o) : [];
+  const libre = miT && !c.turno.muerte && !sel && (st.premio ? vPremio() : ui.libre && c.turno.ac > 0 ? vLibre(t) : ''); const objs = sel ? M.objetivos(st, t, sel.o) : [];
   if (miT && c.turno.muerte) acc = `<div class="guia"><b>${e(t.nombre)} está inconsciente.</b> Tira un d20: con 10 o más, éxito. Tres éxitos y se estabiliza; tres fallos y muere. Una cura de un compañero lo arregla al instante.</div><button class="pri" data-a="muerte" data-x="${t.id}">Tirar salvación de muerte</button>`;
   else if (miT) {
-    const O = M.opciones(st, t), q = (k, tit, sub) => { const l = O.filter(x => x.o.tipo === k); return l.length ? `<h3>${tit}</h3><small>${sub}</small><div class="ops">${l.sort((a, b) => !!a.no - !!b.no).map(x => boton(x, t)).join('')}</div>` : ''; };
+    const O = M.opciones(st, t), q = (k, tit, sub) => { const l = O.filter(x => x.o.tipo === k); return l.length ? `<h3>${tit}</h3><small>${sub}</small><div class="ops">${k === 'accion' && c.turno.ac > 0 ? boteLibre(t, 1) : ''}${l.sort((a, b) => !!a.no - !!b.no).map(x => boton(x, t)).join('')}</div>` : ''; };
     const cd = st.heroes.find(x => x.hp === 0 && !x.muerto && !(x.muerte && x.muerte.ok));
     const pista = sel ? `Elige objetivo para <b>${sel.o.n}</b>.` : cd ? `<b>${e(cd.nombre)} está en el suelo.</b> Cúralo con un conjuro o una poción antes de que falle tres tiradas.` : c.turno.ac ? 'Tienes <b>una acción</b>, <b>una adicional</b> y puedes <b>cambiar de línea</b>. Lo normal: atacar.' : O.some(x => x.o.tipo === 'adicional' && !x.no) ? 'Ya has actuado. Te queda la <b>acción adicional</b>, si quieres.' : 'No te queda nada importante: <b>termina el turno</b>.';
     acc = `<div class="fila"><h2 class="cre">Tu turno, ${e(t.nombre)}</h2><button class="${c.turno.ac ? 'gris' : 'pri'}" data-a="finTurno" data-x="${t.id}">Terminar turno</button></div><div class="guia">${pista}</div>
-    ${sel ? `<div class="ops">${objs.map(x => ficha(x, { a: 'objetivo', obj: 1, carta: x.k, pro: x.k ? M.pronostico(st, t, sel.o, x) : '' })).join('')}</div><button class="gris" data-a="nosel">Cancelar</button>` : q('accion', 'Acción', c.turno.ac ? 'Una por turno.' : 'Gastada.') + q('adicional', 'Acción adicional', c.turno.ad ? 'Rápida, además de la acción.' : 'Gastada.') + q('libre', 'Gratis', 'No gasta nada.')}`;
+    ${libre || (sel ? `<div class="ops">${objs.map(x => ficha(x, { a: 'objetivo', obj: 1, carta: x.k, pro: x.k ? M.pronostico(st, t, sel.o, x) : '' })).join('')}</div><button class="gris" data-a="nosel">Cancelar</button>` : q('accion', 'Acción', c.turno.ac ? 'Una por turno.' : 'Gastada.') + q('adicional', 'Acción adicional', c.turno.ad ? 'Rápida, además de la acción.' : 'Gastada.') + q('libre', 'Gratis', 'No gasta nada.'))}`;
   } else if (t && !t.cls) acc = dm ? turnoDm(t) : `<h2>Turno de ${e(t.nombre)}</h2><p class="sub">Lo mueve el máster.</p>`;
   else if (t) acc = `<h2>Turno de ${e(t.nombre)}</h2><p class="sub">Lo está jugando otro móvil. Si no está, puedes llevarlo tú.</p><button class="gris" data-a="toma" data-x="${t.id}">Jugar yo con ${e(t.nombre)}</button>`;
   const ord = c.orden.map(o => M.quien(st, o.id)).filter(x => x && !x.muerto && (x.cls || x.hp > 0));
   return `<section class="pan"><div class="fila"><h2 class="cre">${e(c.titulo)}</h2><span class="sub">Ronda ${c.ronda}</span></div><small>Orden: ${ord.map(x => x === t ? `<b style="color:var(--cobre)">${e(x.nombre)}</b>` : e(x.nombre)).join(' → ')}</small>
   <div class="pelea malos">${c.mon.map(x => ficha(x, { carta: 1 })).join('')}</div><div class="pelea">${st.heroes.map(x => ficha(x)).join('')}</div></section>
-  <div class="dos"><section class="pan" id="acciones">${acc}</section><aside class="pan"><div class="fila"><h3 class="cre">Diario</h3><button class="gris" data-a="deshaz" ${st.ant ? '' : 'disabled'}>Deshacer</button></div>${diario(16)}</aside></div>`;
+  <div class="dos"><section class="pan" id="acciones">${vIdeas()}${miT ? pedidas() : ''}${st.premio && !miT ? vPremio() : ''}${acc}</section><aside class="pan"><div class="fila"><h3 class="cre">Diario</h3><button class="gris" data-a="deshaz" ${st.ant ? '' : 'disabled'}>Deshacer</button></div>${diario(16)}</aside></div>`;
 }
 function boton({ o, no }, h) {
   let em = ''; if (o.arma) { const w = o.arma(h); em = `${M.signo(w.b)} al ataque, ${w.d.replace('+', ' + ').replace('-', ' − ')} de daño`; }
@@ -3524,6 +3628,7 @@ function vReglas() {
   return `<div class="dos"><section class="pan"><h2>Jugar en dos minutos</h2>
   <p><b>Casi todo es un d20.</b> Se tira el dado de veinte caras, se suma lo bueno que seas y se compara con una dificultad. Igualar ya vale. La mesa suma por vosotros y os explica cada resultado arriba.</p>
   <p><b>Fuera de combate</b> habláis: «quiero trepar por la fachada». Si puede salir mal, se tira una habilidad. No hace falta saberse nada: decid lo que haría vuestro personaje.</p>
+  <p><b>Las opciones son solo ideas.</b> Con «Hacer otra cosa» escribís lo que queráis, en la historia o en combate. Si sale bien, elegís qué cambia. Si sale mal, algo se complica. Cuanto más se repite en un mismo sitio, más difícil es.</p>
   <p><b>En combate</b> vais por turnos. En el vuestro tenéis una acción, quizá una acción adicional, y podéis cambiar de línea. Los enemigos juegan solos.</p>
   <h3>Primera línea y retaguardia</h3><p>En primera línea pegáis cuerpo a cuerpo y os pegan. En retaguardia disparáis y lanzáis conjuros a salvo, mientras quede alguien delante. Disparar desde primera línea tiene desventaja.</p>
   <h3>Tres consejos</h3><p>Atacad todos al mismo enemigo: uno herido pega igual que uno entero. Llevad a alguien delante. Levantad a los caídos en cuanto podáis: basta con un punto de curación.</p></section>
@@ -3532,7 +3637,7 @@ function vReglas() {
 }
 function vMaster() {
   const foes = Object.entries(ui.foes).filter(f => f[1] > 0), opH = st.heroes.filter(h => !h.muerto).map(h => `<option value="${h.id}">${e(h.nombre)}</option>`).join('');
-  return `<div class="dos"><section class="pan"><h2>Pedir una tirada</h2><div class="fila"><label class="cre">A quién<select id="pQ"><option value="*">A todos</option>${opH}</select></label><label class="cre">Habilidad<select id="pS">${Object.keys(M.SK).map(k => `<option value="${k}">${M.SK[k][0]}</option>`).join('')}</select></label><label class="cre">Dificultad<select id="pC"><option value="10">10, fácil</option><option value="13" selected>13, normal</option><option value="15">15, difícil</option><option value="18">18, muy difícil</option><option value="0">Sin dificultad</option></select></label></div><button class="pri" data-a="pide">Pedir</button>
+  return `${vIdeas()}${st.premio ? `<section class="pan">${vPremio()}</section>` : ''}<div class="dos"><section class="pan"><h2>Pedir una tirada</h2><div class="fila"><label class="cre">A quién<select id="pQ"><option value="*">A todos</option>${opH}</select></label><label class="cre">Habilidad<select id="pS">${Object.keys(M.SK).map(k => `<option value="${k}">${M.SK[k][0]}</option>`).join('')}</select></label><label class="cre">Dificultad<select id="pC"><option value="10">10, fácil</option><option value="13" selected>13, normal</option><option value="15">15, difícil</option><option value="18">18, muy difícil</option><option value="0">Sin dificultad</option></select></label></div><button class="pri" data-a="pide">Pedir</button>
   ${(st.pide || []).length ? `<small>Pendientes: ${st.pide.map(p => e((M.heroe(st, p.h) || {}).nombre) + ' (' + M.SK[p.s][0] + ')').join(', ')}</small><button class="gris" data-a="sinPide">Retirar las pendientes</button>` : ''}
   <h2>Dar objetos y oro</h2><div class="fila"><label class="cre">A quién<select id="gQ">${opH}<option value="*">A todos</option></select></label><label class="cre">Objeto<select id="gO">${Object.keys(M.OBJ).map(k => `<option value="${k}">${M.OBJ[k].n}</option>`).join('')}<option value="oro">Monedas de oro</option><option value="*">Otro (escríbelo)</option></select></label><label class="cre">Otro objeto<input id="gT" maxlength="60" placeholder="Mapa manchado de vino" autocomplete="off"></label><label class="cre">Cantidad<input id="gN" type="number" min="1" max="999" value="1"></label></div><button class="pri" data-a="da">Meter en la mochila</button>
   <h2>Narrar</h2><label>Texto para todos los móviles<textarea id="nT" rows="3" maxlength="600"></textarea></label><button data-a="narra">Enviar al diario</button></section>
@@ -3550,7 +3655,7 @@ function pinta() {
   app.querySelectorAll('input[id],textarea[id],select[id]').forEach(i => { if (ui.f[i.id] != null && i.id !== 'salta') { const p = i.value; i.value = ui.f[i.id]; if (i.tagName === 'SELECT' && i.selectedIndex < 0) i.value = p; } });
   app.querySelectorAll('details[id]').forEach(d => { if (d.id in ab) d.open = ab[d.id]; });
   if (foco) { const n = foco.id ? $(foco.id) : [...app.querySelectorAll('[data-a]')].find(b => b.dataset.a === foco.a && b.dataset.x === foco.x && b.dataset.y === foco.y); if (n) { n.focus({ preventScroll: true }); if (foco.id && foco.s != null) try { n.setSelectionRange(foco.s, foco.s); } catch {} } }
-  const nav = $('nav'); nav.hidden = !juego || !!ui.ed; const N = Object.keys(ui.nuevos).length;
+  ponNota(); const nav = $('nav'); nav.hidden = !juego || !!ui.ed; const N = Object.keys(ui.nuevos).length;
   const am = st.combate && !st.combate.fin ? 'combate' : juego && st.escena ? A.escenas[st.escena].arte : 'pueblo'; FX.ambiente(am, !ui.ed && app.querySelector('.lienzo') ? (st.combate ? st.combate.fin === 'gana' ? 'amanecer' : 'cripta' : am) : null);
   const clave = (juego ? st.escena : 'i') + !!st.combate; if (clave !== ui.clave) { ui.clave = clave; app.classList.remove('entra'); void app.offsetWidth; app.classList.add('entra'); }
   nav.innerHTML = [['mesa', st.combate ? 'Combate' : 'Aventura'], ['ficha', N ? `Ficha (${N})` : 'Ficha'], ['grupo', 'Grupo'], ['cartas', 'Cartas'], ['reglas', 'Reglas']].concat(soyDm() ? [['master', 'Máster']] : []).map(t => `<button data-a="tab" data-x="${t[0]}" aria-current="${ui.tab === t[0]}">${t[1]}</button>`).join('');
@@ -3561,7 +3666,7 @@ const limpiaCampo = (...k) => k.forEach(i => { ui.f[i] = ''; if ($(i)) $(i).valu
 const V = i => ($(i) ? $(i).value : '').trim();
 function crea(c, n, d) { return haz(s => { const h = M.crear(s, c, n, yo.id, d); mio = h.id; }); }
 const ACC = {
-  ...ACC_CREADOR,
+  ...ACC_CREADOR, ...ACC_LIBRE,
   crearSala() { entra(SALA.nuevoCod(), true); }, unirse() { const c = SALA.limpiaCod($('cod').value); if (c.length !== 6) return avisa('El código tiene seis letras o números.'); entra(c, false); }, solo() { quitaSala(); modo = 'local'; almacen = enLocal; ponModo('todo'); enLocal.escucha(recibe); },
   cede() { entra(sala.cod, false); },
   releva() { const c = sala.cod, s = sala.x.estado(); if (!s) return; sala.x.cierra(); almacen = null; entra(c, true, s); }, salir() { quitaSala(); pon('mesa-sala', null); location.hash = ''; location.reload(); },
@@ -3575,13 +3680,13 @@ const ACC = {
   toma: x => { mio = x; return haz(s => { const h = M.heroe(s, x); if (!h) return false; h.dueno = yo.id; }); },
   activa(x) { mio = x; ui.sel = null; pinta(); },
   dm: () => haz(s => { s.dm = { id: yo.id, nombre: 'El máster' }; M.info(s, 'Hay un nuevo máster en la mesa.'); }),
-  sinDm: () => haz(s => { if (!s.dm) return false; s.dm = null; s.pide = []; s.auto = true; M.info(s, 'La app se encarga de narrar.'); const t = M.turnoDe(s); if (t && !t.cls) M.monstruo(s, t.id, 'ia'); }),
+  sinDm: () => haz(s => { if (!s.dm) return false; s.dm = null; s.pide = []; s.ideas = []; s.auto = true; M.info(s, 'La app se encarga de narrar.'); const t = M.turnoDe(s); if (t && !t.cls) M.monstruo(s, t.id, 'ia'); }),
   empieza: () => { ui.tab = 'mesa'; return haz(s => { if (s.fase === 'juego') return false; s.fase = 'juego'; s.escena = 'plaza'; s.usado = {}; }); },
   practica: () => haz(s => { if (s.combate) return false; M.luchar(s, { titulo: 'Combate de práctica', foes: [['goblin', Math.max(1, s.heroes.length - 1)]], practica: 1 }); }),
   escaramuza: () => haz(s => { if (s.combate) return false; const n = s.heroes.filter(h => !h.muerto).length, L = [[['hobgoblin', Math.ceil(n / 2)], ['goblin', Math.ceil(n / 2)]], [['lobo', n + 1]], [['arana', 1], ['kobold', n]], [['osgo', 1], ['bandido', n]]]; M.luchar(s, { titulo: 'Escaramuza en el camino', foes: L[Math.floor(Math.random() * L.length)], gana: { txt: 'El camino vuelve a estar tranquilo.', items: [['pocion', 1]], oro: 10 } }); }),
   elige(x) { const c = A.escenas[st.escena].op[+x]; if (soyDm() && c.prueba) { ui.sel = ui.sel === 'e' + x ? null : 'e' + x; pinta(); return; } const h = activo(), esc = st.escena; if (c.prueba && !h) return avisa('Antes elige un héroe en Grupo.'); haz(s => s.escena === esc && M.elige(s, +x, h && h.id)); },
   pideA: (x, y) => { ui.sel = null; const esc = st.escena; return haz(s => { if (s.escena !== esc) return false; const c = A.escenas[esc].op[+y]; s.pide = [{ id: 'p' + s.rev, h: x, s: c.prueba.s, cd: c.prueba.cd, i: +y, txt: c.t + '.' }]; }); },
-  tiraPide: x => haz(s => { const p = (s.pide || []).find(q => q.id === x); if (!p) return false; s.pide = s.pide.filter(q => q !== p); const h = M.heroe(s, p.h); if (p.i != null) return M.elige(s, p.i, p.h); M.prueba(s, h, p.s, p.cd || null); }),
+  tiraPide: x => haz(s => { const p = (s.pide || []).find(q => q.id === x); if (!p) return false; s.pide = s.pide.filter(q => q !== p); const h = M.heroe(s, p.h); if (p.i != null) return M.elige(s, p.i, p.h); if (p.libre) return M.resuelve(s, h, p.s, p.cd, p.txt); M.prueba(s, h, p.s, p.cd || null); }),
   sinPide: () => haz(s => { s.pide = []; }),
   pide: () => { const q = V('pQ'), k = V('pS'), c = +V('pC'); return haz(s => { s.pide = (s.pide || []).concat(s.heroes.filter(h => M.enPie(h) && (q === '*' || h.id === q)).map((h, i) => ({ id: 'p' + s.rev + '-' + i, h: h.id, s: k, cd: c }))); }); },
   opcion(x) { const h = activo(), o = M.OP[x], T = M.objetivos(st, h, o); if (['malo', 'amigo', 'caido'].includes(o.obj) && T.length > (o.obj === 'malo' ? 0 : 1)) { ui.sel = x; pinta(); const z = $('acciones'); if (z && z.getBoundingClientRect().top < 0) z.scrollIntoView(); return; } ui.sel = null; haz(s => M.usar(s, h.id, x, T[0] && T[0].id)); },
@@ -3605,7 +3710,7 @@ const ACC = {
   narra: () => { const t = V('nT'); if (!t) return; limpiaCampo('nT'); return haz(s => { M.info(s, t, 'relato'); }); }
 };
 document.addEventListener('click', ev => { FX.abre(); const b = ev.target.closest('[data-a]'); if (b && !b.disabled && ACC[b.dataset.a]) { FX.clic(true); ACC[b.dataset.a](b.dataset.x, b.dataset.y); } });
-document.addEventListener('change', ev => { const t = ev.target; if (t.dataset.pasa && t.value) { const h = activo().id, k = t.dataset.pasa, a = t.value; haz(s => M.pasar(s, h, k, a)); } if (t.id === 'salta') { const v = t.value; ui.tab = 'mesa'; haz(s => { if (s.combate) return false; s.escena = v; s.usado = {}; s.pide = []; }); } });
+document.addEventListener('change', ev => { const t = ev.target; if (t.dataset.pasa && t.value) { const h = activo().id, k = t.dataset.pasa, a = t.value; haz(s => M.pasar(s, h, k, a)); } if (t.id === 'salta') { const v = t.value; ui.tab = 'mesa'; haz(s => { if (s.combate) return false; s.escena = v; s.usado = {}; s.pide = []; s.ideas = []; delete s.impro; delete s.acecho; delete s.premio; }); } });
 
 // ---- sonido
 function ponModo(m, v) { FX.pon(m, v); pon('mesa-son', { m: FX.leeModo(), v: FX.leeVol(), elegido: 1 }); document.querySelectorAll('[name=son]').forEach(r => r.checked = r.value === FX.leeModo()); $('vol').value = FX.leeVol(); $('bson').classList.toggle('mudo', FX.leeModo() === 'nada'); }
